@@ -1,0 +1,108 @@
+# Comparação com as fichas
+
+Este ficheiro compara o código do jogo com o método ensinado nas fichas 1 a 5 da cadeira. Serve para mostrar o que segue as fichas, o que foi adaptado e porquê. Os PDF das fichas não fazem parte do repositório.
+
+Comparação feita em 2026-11-05, sobre a fase 2.
+
+**Conclusão:** o jogo segue as fichas na estrutura, no ciclo de jogo, na física, no input, nos sprites, nos prefabs, no HUD e nas cenas. As diferenças têm uma razão de jogo, indicada em cada linha. As animações não vêm destas fichas, que só criam a pasta `src/Animation`, por isso foram feitas de raiz.
+
+| Estado | Significado |
+| --- | --- |
+| Igual | Segue o método da ficha |
+| Adaptado | Mesma técnica, alterada por uma razão indicada |
+| Por fazer | Ainda não existe no jogo |
+| Não usado | Decisão de desenho: não faz falta neste jogo |
+
+## Ficha 1: JavaScript
+
+| Tema | Estado | Onde |
+| --- | --- | --- |
+| Variáveis, ciclos, arrays e funções | Igual | Todo o código |
+| Objetos | Igual | Opções passadas às `Regras` |
+| Classes | Igual | `Player`, `Regras`, `ScoreManager` e outras |
+
+## Ficha 2: Cena, prefabs e física
+
+| Tema | Estado | Onde | Nota |
+| --- | --- | --- | --- |
+| Projeto Vite com `three`, `rapier2d-compat` e `lil-gui` | Igual | `package.json` | O `lil-gui` faltava e foi instalado |
+| Pastas `Materials`, `Prefabs`, `Scenes` e `Scripts` | Igual | `src` | |
+| Pastas `Animation` e `public/assets` | Igual | `src/Animation`, `public/assets/Sprites`, `public/assets/Sounds` | |
+| Cada cena é uma página HTML | Igual | `*.html`, `src/Scenes` | |
+| Renderer e câmara ortográfica | Adaptado | `Scripts/Nivel.js` | O tamanho da câmara garante que o nível inteiro cabe no ecrã |
+| `criarSprite` e `PIXEIS_POR_UNIDADE` | Igual | `Materials/sprite.js` | Acrescenta `criarBloco`, para imagens repetidas no chão e nos perigos |
+| Prefabs de plataforma e de fundo | Adaptado | `Prefabs/plataforma.js`, `Prefabs/fundo.js` | A plataforma é uma imagem repetida à medida, em vez de 3 imagens. O fundo é uma fotografia só |
+| Ordem por `z`: fundo, plataformas, personagens | Igual | Prefabs | |
+| Hierarquia `World`, `Background` e `Ground` | Igual | `Scripts/Nivel.js`, `Prefabs/fundo.js` | |
+| Impressão da hierarquia na consola | Igual | `Scripts/Nivel.js` | Só com `?debug` |
+| `addRigidbody` | Adaptado | `Scripts/Physics.js` | Acrescenta o bloqueio da rotação, para a personagem não cair de lado |
+| `addBoxCollider`, com sensor | Adaptado | `Scripts/Physics.js` | Acrescenta cantos redondos, para não prender nas juntas do chão |
+| Ciclo de jogo com passo fixo de 1/50 | Igual | `Scripts/Nivel.js` | Movido do nível para ser partilhado pelos dois |
+| `PhysicsDebug` | Igual | `Scripts/PhysicsDebug.js` | Só com `?debug` |
+| `intersectionPairsWith` nos sensores | Igual | `Scripts/Physics.js`, `Scripts/Regras.js` | |
+
+## Ficha 3: Movimento, menu e build
+
+| Tema | Estado | Onde | Nota |
+| --- | --- | --- | --- |
+| Script `Player`, com `start` e `update` | Igual | `Scripts/Player.js` | |
+| `#playerRb`, `#horizontal`, `movementSpeed`, `#handleMovement` | Igual | `Scripts/Player.js` | Os nomes foram alinhados com a ficha |
+| Ler o input no `update` e mover no `fixedUpdate` | Igual | `Scripts/Player.js` | |
+| `Input.getAxis` | Adaptado | `Scripts/Input.js` | Um eixo por personagem, em vez de `Horizontal` |
+| Painel Inspector | Igual | `Scripts/Nivel.js` | Só com `?debug` |
+| `MainMenu`, `SceneManager` e `menu.css` | Igual | `Scripts`, `Scenes` | |
+| `newGame` coloca o score a 0 | Adaptado | `Scripts/ScoreManager.js` | Passa a ser no início de cada nível, para valer também em «Repetir a cadeira» |
+| `vite.config.js` com a lista de cenas | Igual | `vite.config.js` | As 8 páginas estão na lista |
+| Desafio: página de créditos | Igual | `creditos.html` | Inclui também a fonte e a licença dos assets |
+| Desafio: imagens no menu | Igual | `Scenes/menu.css` | Fotografias da UBI como fundo |
+| Desafio: letra externa | Não usado | | Fica a letra do sistema, para não haver mais um asset |
+
+## Ficha 4: HUD e colecionáveis
+
+| Tema | Estado | Onde | Nota |
+| --- | --- | --- | --- |
+| `ScoreManager` static, com `localStorage` | Igual | `Scripts/ScoreManager.js` | Conta fichas `classes`. Recomeça a cada tentativa |
+| HUD em HTML por cima do canvas | Igual | `level1.html`, `level2.html`, `Scenes/hud.css` | |
+| `registerCollider`, `handleCollisions`, `destroyObject` | Igual | `Scripts/Physics.js` | |
+| `addCircleCollider` | Igual | `Scripts/Physics.js` | Usado nas fichas `classes` |
+| Prefab da moeda e `CoinPickup` | Adaptado | `Prefabs/ficha.js`, `Scripts/FichaPickup.js`, `Scripts/Sons.js` | A moeda é a ficha `classes`. O som passa por `Sons.js`, porque há vários no jogo |
+
+## Ficha 5: Salto e câmara
+
+| Tema | Estado | Onde | Nota |
+| --- | --- | --- | --- |
+| `Input.getButton` | Adaptado | `Scripts/Input.js` | Um botão de salto por personagem |
+| `applyImpulse` e deteção da tecla acabada de premir | Igual | `Scripts/Player.js` | |
+| Tag `platform` no prefab | Igual | `Prefabs/plataforma.js` | |
+| Segundo salto | Não usado | | Deixaria atravessar o buraco `null` pelo ar |
+| Chão com `onCollisionEnter` | Adaptado | `Scripts/Physics.js`, `estaApoiado` | Quem saísse da plataforma a andar continuava «no chão» e podia saltar no ar |
+| `MainCamera` e `lateUpdate` | Não usado | | Os dois jogam no mesmo ecrã, por isso a câmara não segue ninguém |
+| Desafio: fundo do ecrã e cena de derrota | Adaptado | `Prefabs/zona.js`, `derrota.html` | Os buracos têm uma zona `vazio` própria, porque o buraco de cima fica por cima do corredor de baixo |
+| Desafio: três vidas | Não usado | | Morrer abre logo «Vais ter que programar mais» |
+
+## O que não vem das fichas
+
+Estas partes foram acrescentadas por necessidade do jogo.
+
+| O quê | Onde | Porquê |
+| --- | --- | --- |
+| Herança nas regras | `Scripts/Regras*.js` | Evita repetir as regras comuns nos dois níveis |
+| Partilha do arranque e do ciclo | `Scripts/Nivel.js` | Com dois níveis, seriam cerca de 100 linhas repetidas |
+| Direção do contacto, com `contactPair` | `estaApoiado`, em `Physics.js` | Separa o chão de uma parede |
+| Personagem sem atrito | `Prefabs/personagem.js` | Com atrito, ficava colada à parede ao empurrá-la no ar |
+| Personagens que não colidem entre si | `ignorarOutrasPersonagens`, em `Physics.js` | Nenhum salta por cima do outro. Na zona final do Exame, podiam ficar trancados do lado errado |
+| Ligar e desligar colliders | `definirAtivo`, em `Physics.js` | É a base de `null` e `new`: pontes, portão, barreira e portas |
+| Animação por estados | `Animation/AnimadorPersonagem.js` | O enunciado pede idle, run e jump, e estas fichas não mostram como fazer |
+| Menu de pausa | `Scripts/Pausa.js`, `Scripts/Nivel.js` | O enunciado aceita-o como parte do HUD. O HTML e o CSS seguem o método do menu e do HUD das fichas 3 e 4 |
+
+## Erros corrigidos na sala base
+
+A comparação encontrou estes problemas no código anterior à fase 2.
+
+| Problema | Consequência | Correção |
+| --- | --- | --- |
+| O buraco era desenhado à frente da ponte | Com `p = new Ponte()`, a ponte existia mas não se via no buraco | A plataforma passa a `z = 1`, como na ficha 2, e o buraco fica atrás |
+| Qualquer contacto com uma plataforma contava como chão | Dava para voltar a saltar encostado a uma parede | `estaApoiado` só aceita contactos que empurram para cima |
+| A personagem colava às paredes | Empurrar uma parede no ar quase anulava a queda | Atrito 0, com a regra do mínimo |
+| O score era gravado, mas nada o contava nem mostrava | Código sem efeito | O `ScoreManager` da ficha 4 conta as fichas e mostra-as no HUD |
+| A derrota voltava sempre ao nível 1 | Com dois níveis, morrer no Exame recomeçava o jogo todo | O nível atual fica guardado no `localStorage` |

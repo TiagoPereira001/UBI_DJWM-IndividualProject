@@ -1,0 +1,113 @@
+/* HUD dos níveis (ficha 4). 1rem = 16px num ecrã de 1920x1080 e escala com o ecrã. */
+html {
+  font-size: min(100vw / 120, 100vh / 67.5);
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #1e2430;
+  font-family: sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 1; /* à frente do canvas do jogo */
+  pointer-events: none; /* os cliques passam para o jogo e para o Inspector */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem 1.5rem;
+  color: #f3efe6;
+  font-size: 1.25rem;
+}
+
+.hud-bloco {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+#nomeNivel {
+  font-size: 1.6rem;
+}
+
+code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  color: #9aa3b2;
+}
+
+/* Uma referência fica mais clara quando deixa de ser null. */
+code.instanciada {
+  color: #d5e8b0;
+}
+
+.marca {
+  padding: 0.15rem 0.7rem;
+  border-radius: 0.3rem;
+  color: #fff;
+}
+
+.marca.java {
+  background: #d64545;
+}
+
+.marca.matematica {
+  background: #2a9d8f;
+}
+
+/* A marca apaga-se quando essa personagem morre. */
+.marca.apagada {
+  opacity: 0.2;
+}
+
+.dica {
+  color: #9aa3b2;
+}
+
+/* Menu de pausa, por cima do jogo e do HUD. */
+#pausa {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgb(14 17 23 / 80%);
+  color: #f3efe6;
+}
+
+/* O display acima anularia o atributo hidden, por isso é preciso repor o efeito dele. */
+#pausa[hidden] {
+  display: none;
+}
+
+#pausa h2 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 500;
+}
+
+#pausa button {
+  width: 16rem;
+  height: 2.8rem;
+  font-size: 1.15rem;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #f3efe6;
+  color: #1e2430;
+}
+
+#pausa button:hover,
+#pausa button:focus-visible {
+  background: #fff;
+  outline: 0.2rem solid #f0d98a;
+}

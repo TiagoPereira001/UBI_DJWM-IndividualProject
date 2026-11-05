@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exame | tens que programar</title>
+  </head>
+  <body>
+    <div id="hud">
+      <div class="hud-bloco">
+        <strong id="nomeNivel">Exame</strong>
+        <code id="refP">p = null</code>
+        <code id="refQ">q = null</code>
+        <code id="refExame">exame = null</code>
+      </div>
+      <div class="hud-bloco">
+        <span class="dica">Esc: pausa</span>
+        <span id="marcaJava" class="marca java">Java</span>
+        <span id="marcaMatematica" class="marca matematica">Matemática</span>
+      </div>
+    </div>
+    <div id="pausa" hidden>
+      <h2>Pausa</h2>
+      <button id="btnContinuar" type="button">Continuar</button>
+      <button id="btnRepetirPausa" type="button">Repetir a cadeira</button>
+      <button id="btnMenuPausa" type="button">Voltar ao menu</button>
+    </div>
+    <script type="module" src="/src/Scenes/level2.js"></script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+# Referências
+
+O enunciado pede que as hiperligações das fontes consultadas e a fonte e licença de cada asset de terceiros sigam com o projeto. Este ficheiro reúne essa informação.
+
+## Bibliotecas
+
+Versões instaladas em 2026-11-05.
+
+| Biblioteca | Versão | Licença | Uso | Ligação |
+| --- | --- | --- | --- | --- |
+| Three.js | 0.187.0 | MIT | Gráficos | <https://threejs.org/> |
+| Rapier 2D (compat) | 0.21.0 | Apache-2.0 | Física | <https://rapier.rs/> |
+| lil-gui | 0.21.0 | MIT | Painel Inspector, em modo de depuração | <https://lil-gui.georgealways.com/> |
+| Vite | 8.3.6 | MIT | Servidor de desenvolvimento e build | <https://vite.dev/> |
+
+## Documentação consultada
+
+- Rapier, corpos rígidos: <https://rapier.rs/docs/user_guides/javascript/rigid_bodies>
+- Rapier, colliders, atrito e grupos de colisão: <https://rapier.rs/docs/user_guides/javascript/colliders>
+- Rapier, contactos e sensores: <https://rapier.rs/docs/user_guides/javascript/advanced_collision_detection_js>
+- Three.js: <https://threejs.org/docs/>
+- Vite: <https://vite.dev/guide/>
+
+## Assets
+
+Todos os assets vêm de ficheiros já publicados na internet. Nenhum foi gerado por IA. As fotografias foram tiradas em 2007 e os ficheiros dos pacotes têm datas entre 2013 e 2020, anteriores à divulgação de ferramentas de IA generativa de imagem e de som. Quem verificar pode confirmar as datas nas páginas das fotografias e dentro dos ZIP de cada pacote.
+
+### Fotografias da UBI
+
+Autor: Crazy_Murdoc, no Wikimedia Commons. Licença: [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Alteração: as fotografias aparecem escurecidas no jogo, por código. Os ficheiros não foram alterados.
+
+| Ficheiro em `public/assets/Sprites/Backgrounds` | Onde é usado | Fonte |
+| --- | --- | --- |
+| `UBI_Polo_Principal_02.jpg` | Nível Aulas | <https://commons.wikimedia.org/wiki/File:UBI_-_Polo_Principal_02.jpg> |
+| `UBI_Biblioteca_principal.jpg` | Nível Exame | <https://commons.wikimedia.org/wiki/File:UBI_-_Biblioteca_principal.jpg> |
+| `UBI_Polo_Principal_03.jpg` | Menu, Como jogar e Créditos | <https://commons.wikimedia.org/wiki/File:UBI_-_Polo_Principal_03.jpg> |
+| `UBI_Polo_Engenharias_01.jpg` | «Aulas concluídas» | <https://commons.wikimedia.org/wiki/File:UBI_-_Polo_Engenharias_01.jpg> |
+| `UBI_Rua_principal_e_museu.jpg` | Vitória | <https://commons.wikimedia.org/wiki/File:UBI_-_Rua_principal_e_museu.jpg> |
+| `UBI_Polo_I.jpg` | Derrota | <https://commons.wikimedia.org/wiki/File:UBI_-_Polo_I.jpg> |
+
+### Sprites
+
+Autor: Kenney Vleugels ([kenney.nl](https://kenney.nl)). Licença: [CC0](https://creativecommons.org/publicdomain/zero/1.0/), confirmada no `License.txt` de cada pacote.
+
+| Pacote | Fonte | Ficheiros usados, em `public/assets/Sprites` | Alteração |
+| --- | --- | --- | --- |
+| Platformer Characters | <https://kenney.nl/assets/platformer-characters> | `Player/Java/*.png`, a partir das poses de `Player`: `idle`, `walk1`, `walk2` e `jump` | Camisola verde mudada para vermelho |
+| Platformer Characters | <https://kenney.nl/assets/platformer-characters> | `Player/Matematica/*.png`, a partir das poses de `Female`: `idle`, `walk1`, `walk2` e `jump` | Camisola azul mudada para verde |
+| Platformer Art Deluxe, Base pack | <https://kenney.nl/assets/platformer-art-deluxe> | `Tiles/liquidLavaTop_mid.png` (fogo), `Tiles/liquidWaterTop_mid.png`, `Tiles/door_closedMid.png`, `Tiles/door_closedTop.png`, `Tiles/door_openMid.png`, `Tiles/door_openTop.png`, `Objects/coinGold.png` (ficha `classes`), `Objects/buttonYellow.png`, `Objects/buttonYellow_pressed.png`, `Objects/flagRed.png`, `Objects/flagGreen.png` | Nenhuma |
+| Platformer Art Deluxe, Request pack | <https://kenney.nl/assets/platformer-art-deluxe> | `Tiles/metalCenter.png` (chão e paredes), `Tiles/beamNarrow.png` (pontes), `Tiles/laserYellowVertical.png` (portão e barreira) | Nenhuma |
+
+A recoloração só muda a cor dos píxeis das camisolas, por um script simples. Não há frames desenhados de novo.
+
+### Sons
+
+Autor: Kenney Vleugels ([kenney.nl](https://kenney.nl)). Licença: [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Sem alterações.
+
+| Ficheiro em `public/assets/Sounds` | Onde é usado | Pacote |
+| --- | --- | --- |
+| `phaseJump1.ogg` | Salto | [Digital Audio](https://kenney.nl/assets/digital-audio) |
+| `threeTone1.ogg` | «Aulas concluídas» e vitória | [Digital Audio](https://kenney.nl/assets/digital-audio) |
+| `confirmation_001.ogg` | Apanhar uma ficha `classes` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
+| `switch_002.ogg` | Premir um botão | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
+| `open_001.ogg` | Abrir as portas | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
+| `error_004.ogg` | Morrer | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
+
+### Formas do código
+
+Os buracos `null` e o bloco por baixo do chão são retângulos de cor. Os textos dentro do nível são desenhados pelo código, com a letra do sistema.

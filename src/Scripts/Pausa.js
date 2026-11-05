@@ -1,0 +1,36 @@
+import { SceneManager } from "./SceneManager.js";
+
+/**
+ * Menu de pausa, aberto e fechado com a tecla Esc. O enunciado aceita-o como parte do HUD.
+ * Enquanto está ativo, o ciclo de jogo em Nivel.js deixa de avançar os scripts e a física.
+ */
+export class Pausa {
+  ativa = false;
+
+  /** @param {HTMLElement} elemento contentor do menu, em level1.html e level2.html */
+  constructor(elemento) {
+    this.element = elemento;
+  }
+
+  start() {
+    window.addEventListener("keydown", (evento) => {
+      // repeat: manter a tecla em baixo não deve abrir e fechar o menu sem parar.
+      if (evento.code === "Escape" && !evento.repeat) this.#alternar();
+    });
+
+    this.element.querySelector("#btnContinuar").addEventListener("click", () => this.#alternar());
+    this.element.querySelector("#btnRepetirPausa").addEventListener("click", () => {
+      SceneManager.loadScene(localStorage.getItem("nivelAtual") ?? "level1");
+    });
+    this.element.querySelector("#btnMenuPausa").addEventListener("click", () => {
+      SceneManager.loadScene("index");
+    });
+  }
+
+  #alternar() {
+    this.ativa = !this.ativa;
+    this.element.hidden = !this.ativa;
+    // O foco no primeiro botão permite continuar com Enter, sem usar o rato.
+    if (this.ativa) this.element.querySelector("#btnContinuar").focus();
+  }
+}
