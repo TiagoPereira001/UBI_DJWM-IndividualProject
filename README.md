@@ -4,7 +4,7 @@ Jogo 2D de plataformas para dois personagens, controlados pelo mesmo jogador no 
 
 O Java e a Matemática raramente passam. Desta vez têm de passar os dois.
 
-> **Estado:** fase 2, uma versão curta mas completa do ciclo de jogo, com personagens animadas, fotografias reais da UBI e sons. Os dois níveis ocupam um ecrã cada e ainda não chegam a 1 minuto. A secção [Trabalho em falta](#trabalho-em-falta) tem a lista.
+> **Estado:** três níveis num ecrã cada, com escadas que se sobem aos saltos. O terceiro é o Recurso. Um percurso sem erros demora cerca de 6 segundos por nível, por isso o minuto que o enunciado pede ainda não está garantido. A secção [Trabalho em falta](#trabalho-em-falta) tem a lista.
 
 ## Como executar
 
@@ -41,15 +41,15 @@ Acrescentar `?debug` ao endereço de um nível, por exemplo `http://localhost:51
 | Java (vermelho) | Corredor de cima | A e D | W | Água |
 | Matemática (verde) | Corredor de baixo | Setas | Seta para cima | Fogo |
 
-Os dois têm de chegar à porta da sua cor. Quem cai num buraco `null` também morre. A tecla Esc abre o menu de pausa, com Continuar, Repetir a cadeira e Voltar ao menu.
+Os dois têm de chegar à porta com o seu ícone. A chávena vermelha vai por cima do Java e a calculadora verde por cima da Matemática. Quem cai num buraco `null` também morre. No caminho de cada um há uma faixa do elemento que o mata e uma placa: a vermelha é uma pergunta de Java, a verde é uma conta. A resposta certa abre o muro. A errada deixa-o fechado. A tecla Esc abre o menu de pausa, com Continuar, Repetir a cadeira e Voltar ao menu. Jogar, no menu, pede primeiro uma conta e uma escolha de Java.
 
 ### Nível 1: Aulas
 
 Ensina o elemento de cada um, o salto e o botão premido.
 
-1. Cada um salta o poço do elemento que o mata e apanha uma ficha `classes`.
-2. A Matemática fica em cima de `submeterTPC()`, e o portão do Java abre.
-3. O Java passa e apanha a terceira ficha.
+1. Os dois começam juntos na laje de cima e descem o templo, de laje em laje.
+2. Cada um pisa a sua placa e responde. A certa abre o muro. A Matemática fica em cima de `submeterTPC()`, na sala do fundo, e o portão do Java abre.
+3. O Java passa o portão, apanha a terceira ficha e os dois saltam para a sua porta.
 4. Com as três fichas, as portas abrem.
 5. Com os dois lá dentro, aparece «Aulas concluídas», e o botão segue para o Exame.
 
@@ -58,11 +58,15 @@ Ensina o elemento de cada um, o salto e o botão premido.
 Traduz em jogo uma ideia de Programação Orientada a Objetos: uma referência `null` não aponta para nada, por isso não dá para lhe pisar em cima.
 
 1. A Matemática segura `p = new Ponte()`, e nasce a ponte do Java.
-2. O Java atravessa e segura `q = new Ponte()`, e nasce a ponte da Matemática.
-3. A Matemática atravessa. Ao chegar, o corredor do Java abre e ele pode descer.
-4. Os dois em cima de `implements TrabalhoDeGrupo` fazem `exame = new Exame()`, e as portas nascem.
+2. O Java atravessa, segura `q = new Ponte()`, e nasce a ponte da Matemática.
+3. Cada um responde à placa antes da porta. Com os dois já do outro lado, as portas abrem.
+4. Aparece «Ainda vais a recurso».
 
-O salto chega para os poços de água e de fogo, mas não para os buracos `null`. Foi testado com saltos em vários momentos, até ao último em que a personagem ainda pisa a borda (ver [Verificação](#verificação)).
+### Nível 3: Recurso
+
+A subida repete a ideia e acrescenta um salto. O degrau do meio da Matemática só existe enquanto o Java segura `s = new Escada()`. Se ele sair do botão antes de ela chegar ao chão do fim, o degrau desaparece.
+
+O salto chega para o intervalo entre degraus, mas não para os buracos `null`. Os três níveis foram jogados até ao fim por um bot (ver [Verificação](#verificação)).
 
 ## Arquitetura
 
@@ -70,16 +74,16 @@ O projeto segue a estrutura das fichas da cadeira: cada cena é uma página HTML
 
 ```text
 ├── index.html, comojogar.html, creditos.html    menu e páginas de apoio
-├── level1.html, level2.html                     níveis
-├── aulasconcluidas.html                         passagem entre os níveis
+├── level1.html, level2.html, level3.html        níveis
+├── aulasconcluidas.html, exameconcluido.html    passagem entre os níveis
 ├── vitoria.html, derrota.html                   fim de jogo
 ├── vite.config.js                               lista de cenas da build
 ├── public/assets
-│   ├── Sprites      fotografias, personagens, tiles e objetos
+│   ├── Sprites      personagens, tiles, ícones e fotografias que já não entram no jogo
 │   └── Sounds       efeitos sonoros
 └── src
     ├── Animation    estados de animação: idle, run e jump
-    ├── Materials    criam o aspeto: sprites, retângulos e texto
+    ├── Materials    criam o aspeto: sprites e retângulos
     ├── Prefabs      moldes: plataforma, zona, botão, porta, personagem, ficha, fundo
     ├── Scenes       uma cena por página, mais o CSS do menu e do HUD
     └── Scripts      comportamento e sistemas do jogo
@@ -89,14 +93,15 @@ O projeto segue a estrutura das fichas da cadeira: cada cena é uma página HTML
 
 | Ficheiro | Responsabilidade |
 | --- | --- |
-| `Nivel.js` | Renderer, câmara, cena, física e ciclo de jogo, comuns aos dois níveis |
+| `Nivel.js` | Renderer, câmara, cena, física e ciclo de jogo, comuns aos níveis |
 | `Physics.js` | Ligação entre o Three.js e o Rapier: corpos, colliders, eventos e sincronização |
 | `Input.js` | Leitura do teclado, com um eixo para cada personagem |
 | `Player.js` | Movimento e salto de uma personagem |
 | `Regras.js` | Regras comuns: quem morre em quê e quando o nível acaba |
-| `RegrasAulas.js`, `RegrasExame.js` | Puzzle de cada nível, por herança de `Regras` |
+| `RegrasAulas.js`, `RegrasExame.js`, `RegrasRecurso.js` | Puzzle de cada nível, por herança de `Regras` |
 | `ScoreManager.js`, `FichaPickup.js` | Contagem e recolha das fichas `classes` |
 | `Pausa.js` | Menu de pausa: com ele aberto, o ciclo de jogo não avança |
+| `Desafio.js` | Placa no chão e painel da pergunta. Enquanto está aberto, o ciclo também não avança |
 | `Sons.js` | Efeitos sonoros do jogo |
 | `Animation/AnimadorPersonagem.js` | Troca a imagem da personagem conforme o estado: idle, run ou jump |
 | `SceneManager.js`, `MainMenu.js` | Mudança de página e menu principal |
@@ -132,32 +137,25 @@ a cada frame
 
 ## Assets
 
-Tudo o que se vê e se ouve vem de ficheiros já publicados na internet, sem nada gerado por IA: fotografias reais da UBI de 2007, em CC BY 2.5, e sprites e sons da Kenney, em CC0. O autor, a ligação e a licença de cada ficheiro estão em [`REFERENCIAS.md`](REFERENCIAS.md) e, de forma resumida, na página de créditos do jogo.
+Tudo o que se vê e se ouve vem de ficheiros já publicados na internet, sem nada gerado por IA: sprites e sons da Kenney, em CC0, e os ícones de Delapouite, em CC BY 3.0. O fundo é o azulejo do chão. As fotografias da UBI de 2007 continuam na pasta, mas já não aparecem no jogo. O autor, a ligação e a licença de cada ficheiro estão em [`REFERENCIAS.md`](REFERENCIAS.md) e, de forma resumida, na página de créditos do jogo.
 
 ## Verificação
 
-Os percursos foram testados em 2026-11-05, com a lógica real do jogo a correr no browser e teclas simuladas. Parte correu em tempo real e parte com frames avançados um a um, porque o desenho no ecrã pára com a janela minimizada. Depois de entrarem os assets, repetiram-se os dois percursos completos, a barreira, o portão, a morte nos elementos e o salto no buraco `p`. Os saltos em vários momentos e o portão a fechar no vão foram testados antes dos assets, mas a caixa de colisão e a física não mudaram.
+Os níveis foram testados em 2026-11-10 com o código real do jogo, teclas simuladas e frames de 20 ms avançados um a um. Um bot fez cada percurso sem hesitar, por isso os tempos são o mínimo possível, não o tempo de quem joga pela primeira vez.
 
 | Teste | Resultado |
 | --- | --- |
-| Percurso completo das Aulas, até «Aulas concluídas» e ao Exame | Passa |
-| Percurso completo do Exame, até «Programaste bem» | Passa |
-| Java sem saltar o poço de água | Atravessa o fogo sem dano e morre na água |
-| Matemática sem saltar o poço de fogo | Atravessa a água sem dano e morre no fogo |
-| Java a saltar o buraco `p`, em 12 momentos diferentes | Morre nos 12 |
-| Matemática a saltar o buraco `q`, em 6 momentos diferentes | Morre nos 6 |
-| Java a saltar repetidamente encostado ao portão | Não sobe nem passa |
-| Portão a fechar com o Java no vão | É empurrado para fora, sem morrer |
-| Java a tentar descer antes de a Matemática chegar | A barreira trava-o |
-| «Repetir a cadeira» depois de morrer no Exame | Recomeça o Exame |
-| Esc durante o jogo | O jogo pára: 0 passos de física em 0,6 s, e a personagem fica no mesmo sítio |
-| Esc ou Continuar, com o jogo em pausa | O jogo continua de onde estava |
-| Repetir a cadeira e Voltar ao menu, na pausa | Recomeça o nível e abre o menu |
-| Animação do Java | Parado usa `idle`, a andar alterna `walk1` e `walk2`, no ar usa `jump`, e vira-se para o lado do movimento |
-| Imagens e sons do nível | Todos os pedidos respondidos pelo servidor, sem falhas |
-| Modo `?debug` | Caixas de colisão, Inspector e hierarquia aparecem |
-| Consola do browser | Sem erros nas páginas abertas no último teste |
-| `npm run build` | Sem erros, com as 8 páginas |
+| Percurso completo das Aulas | Chega a «Aulas concluídas», com 3/3 fichas, em 5,5 s |
+| Percurso completo do Exame | Chega a «Ainda vais a recurso» em 5,7 s |
+| Percurso completo do Recurso | Chega a «Programaste bem» em 6 s |
+| Saltar o buraco `null` do Exame sem ponte | A Matemática cai e morre |
+| Matemática a tentar chegar ao fim do Recurso sem o degrau `s` | Cai no fogo e morre |
+| Consola do browser | Sem erros |
+| `npm run build` | Sem erros, com as 10 páginas |
+
+Antes da correção de 2026-11-10, o Recurso não se completava: o buraco `null` do Java ficava tão perto do degrau `s` que a Matemática morria ao subir para ele. O corredor dela no Recurso desceu 1,2 unidades.
+
+Os testes de 2026-11-05 cobriram a pausa, a animação, a repetição do nível, o modo `?debug` e a física do salto. Essas partes não mudaram desde então.
 
 Os testes usaram um ficheiro temporário, que não faz parte do projeto. Por isso, não há testes automáticos para correr no repositório. Os sons foram confirmados como pedidos e sem erros, mas ninguém os ouviu ainda, e os ficheiros `.ogg` precisam de um Safari recente.
 
@@ -165,7 +163,7 @@ Os testes usaram um ficheiro temporário, que não faz parte do projeto. Por iss
 
 | Requisito do enunciado | O que falta |
 | --- | --- |
-| Cada nível com pelo menos 1 minuto | Construir os percursos de `MAPAS.md` e tornar os níveis mais difíceis. Hoje, um percurso direto demora menos de 10 segundos |
+| Cada nível com pelo menos 1 minuto | Um percurso sem erros demora cerca de 6 segundos. Falta alongar os níveis ou confirmar, com alguém a jogar pela primeira vez, quanto tempo demoram |
 | Créditos completos | Confirmar a lista de professores |
 | Assets não partilhados entre alunos | O enunciado considera plágio dois alunos usarem os mesmos assets, e os pacotes da Kenney são populares. Confirmar com o docente ou trocar por outros |
 | Entrega | Publicar o `dist` num servidor e submeter o link no Moodle |

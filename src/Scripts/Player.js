@@ -15,6 +15,7 @@ export class Player {
   #horizontal = 0;
   #grounded = false;
   #jumpPressed = false;
+  #tempoIcone = 0;
 
   movementSpeed = 5;
   jumpPower = 5;
@@ -53,7 +54,30 @@ export class Player {
     }
     this.#jumpPressed = salto;
 
-    this.object.userData.animador.atualizar(this.#escolherAnimacao(), this.#horizontal, dt);
+    const animacao = this.#escolherAnimacao();
+    this.object.userData.animador.atualizar(animacao, this.#horizontal, dt);
+    this.#animarIcone(animacao, dt);
+  }
+
+  // O ícone vai com a personagem e reage ao que ela está a fazer.
+  #animarIcone(estado, dt) {
+    const icone = this.object.userData.icone;
+    if (!icone) return;
+    this.#tempoIcone += dt;
+    const base = icone.userData.baseY;
+
+    if (estado === "jump") {
+      icone.position.y = base + 0.16;
+      icone.rotation.z = Math.sin(this.#tempoIcone * 16) * 0.4;
+      return;
+    }
+    if (estado === "run") {
+      icone.position.y = base + Math.abs(Math.sin(this.#tempoIcone * 14)) * 0.1;
+      icone.rotation.z = Math.sin(this.#tempoIcone * 14) * 0.22;
+      return;
+    }
+    icone.position.y = base + Math.sin(this.#tempoIcone * 3) * 0.045;
+    icone.rotation.z = Math.sin(this.#tempoIcone * 2) * 0.08;
   }
 
   #escolherAnimacao() {

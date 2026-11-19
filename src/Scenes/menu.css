@@ -1,7 +1,7 @@
 /* Páginas sem jogo: menu, como jogar, créditos, vitória e derrota (ficha 3).
    1rem = 16px num ecrã de 1920x1080 e escala com o ecrã. */
 html {
-  height: 100%; /* o conteúdo é fixed: sem isto, a fotografia de fundo não enche o ecrã */
+  height: 100%; /* o conteúdo é fixed: sem isto, o fundo não enche o ecrã */
   font-size: min(100vw / 120, 100vh / 67.5);
 }
 
@@ -10,33 +10,17 @@ body {
   margin: 0;
   font-family: sans-serif;
   color: #f3efe6;
-  background: #1e2430 center / cover no-repeat;
+  background: #161410 center / 7rem 7rem repeat;
 }
 
-/* Fotografias da UBI, escurecidas para o texto se ler. Fontes em REFERENCIAS.md. */
-.fundo-menu {
-  background-image: linear-gradient(rgb(20 24 32 / 65%), rgb(20 24 32 / 65%)),
-    url("/assets/Sprites/Backgrounds/UBI_Polo_Principal_03.jpg");
-}
-
-.fundo-apoio {
-  background-image: linear-gradient(rgb(20 24 32 / 88%), rgb(20 24 32 / 88%)),
-    url("/assets/Sprites/Backgrounds/UBI_Polo_Principal_03.jpg");
-}
-
-.fundo-aulas {
-  background-image: linear-gradient(rgb(20 24 32 / 65%), rgb(20 24 32 / 65%)),
-    url("/assets/Sprites/Backgrounds/UBI_Polo_Engenharias_01.jpg");
-}
-
-.fundo-vitoria {
-  background-image: linear-gradient(rgb(20 24 32 / 60%), rgb(20 24 32 / 60%)),
-    url("/assets/Sprites/Backgrounds/UBI_Rua_principal_e_museu.jpg");
-}
-
+/* O mesmo azulejo dos níveis, escurecido, para o menu não destoar do jogo. */
+.fundo-menu,
+.fundo-apoio,
+.fundo-aulas,
+.fundo-vitoria,
 .fundo-derrota {
-  background-image: linear-gradient(rgb(20 24 32 / 75%), rgb(20 24 32 / 75%)),
-    url("/assets/Sprites/Backgrounds/UBI_Polo_I.jpg");
+  background-image: linear-gradient(rgb(22 18 14 / 42%), rgb(16 14 12 / 58%)),
+    url("/assets/Sprites/Tiles/metalCenter.png");
 }
 
 #gui a {
@@ -54,7 +38,7 @@ body {
   gap: 1rem;
   padding: 1.5rem;
   text-align: center;
-  text-shadow: 0 0.1rem 0.5rem #000; /* mantém o texto legível por cima da fotografia */
+  text-shadow: 0 0.1rem 0.5rem #000; /* mantém o texto legível por cima do azulejo */
 }
 
 #gui h1 {
@@ -71,9 +55,26 @@ body {
 
 #gui p {
   margin: 0;
-  max-width: 44rem;
+  max-width: 40rem;
   font-size: 1.25rem;
   line-height: 1.45;
+}
+
+#prova[hidden] {
+  display: none;
+}
+
+#gui .opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+#gui .opcoes button {
+  width: auto;
+  min-width: 7rem;
+  padding: 0 1rem;
 }
 
 #gui code {
@@ -93,6 +94,13 @@ body {
 
 .lista dt {
   color: #9aa3b2;
+}
+
+.icone {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: 0.35rem;
+  vertical-align: -0.2rem;
 }
 
 .lista dd {

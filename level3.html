@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recurso | tens que programar</title>
+  </head>
+  <body>
+    <div id="hud">
+      <div class="hud-bloco">
+        <strong id="nomeNivel">Recurso</strong>
+      </div>
+      <div class="hud-bloco">
+        <span class="dica">Esc: pausa</span>
+        <span id="marcaJava" class="marca java"><img src="assets/Sprites/Icons/java.png" alt="Java"></span>
+        <span id="marcaMatematica" class="marca matematica"><img src="assets/Sprites/Icons/matematica.png" alt="Matemática"></span>
+      </div>
+    </div>
+    <div id="pausa" hidden>
+      <h2>Pausa</h2>
+      <button id="btnContinuar" type="button">Continuar</button>
+      <button id="btnRepetirPausa" type="button">Repetir a cadeira</button>
+      <button id="btnMenuPausa" type="button">Voltar ao menu</button>
+    </div>
+    <div id="desafio" hidden>
+      <p id="desafioQuem"></p>
+      <h2 id="desafioPergunta"></h2>
+      <div id="desafioOpcoes" class="opcoes"></div>
+      <p id="desafioAviso"></p>
+    </div>
+    <script type="module" src="/src/Scenes/level3.js"></script>
+  </body>
+</html>

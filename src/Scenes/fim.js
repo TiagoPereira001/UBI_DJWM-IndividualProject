@@ -11,6 +11,10 @@ document.querySelector("#btnExame")?.addEventListener("click", () => {
   SceneManager.loadScene("level2");
 });
 
+document.querySelector("#btnRecurso")?.addEventListener("click", () => {
+  SceneManager.loadScene("level3");
+});
+
 // «Repetir a cadeira» recomeça o nível em que se morreu, não o jogo todo.
 document.querySelector("#btnRepetir")?.addEventListener("click", () => {
   SceneManager.loadScene(localStorage.getItem("nivelAtual") ?? "level1");

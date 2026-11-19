@@ -1,116 +1,71 @@
-// Cena do nível 2, Exame. Versão curta, de um só ecrã, do percurso descrito em MAPAS.md.
-// Cada um segura o `new` da ponte do outro. No fim, os dois têm de juntar-se no mesmo botão.
-import { criarRetangulo } from "../Materials/retangulo.js";
-import { criarRotulo } from "../Materials/rotulo.js";
+// Cena do nível 2, Exame. O mesmo templo de lajes, com dois buracos null.
+// A Matemática segura a ponte do Java e segue pela esquerda.
+// O Java segura a ponte dela e segue pela direita.
 import { criarBotao } from "../Prefabs/botao.js";
+import { buraco, faixa, limites, macico, montarTemplo, muro, ponteInicial } from "../Prefabs/construcao.js";
 import { criarFundo } from "../Prefabs/fundo.js";
 import { criarPersonagem } from "../Prefabs/personagem.js";
-import { criarPlataforma } from "../Prefabs/plataforma.js";
 import { criarPorta } from "../Prefabs/porta.js";
-import { criarElemento, criarZona } from "../Prefabs/zona.js";
+import { criarZona } from "../Prefabs/zona.js";
 import { criarNivel, iniciarCiclo } from "../Scripts/Nivel.js";
-import { addBoxCollider, definirAtivo } from "../Scripts/Physics.js";
 import { Player } from "../Scripts/Player.js";
 import { RegrasExame } from "../Scripts/RegrasExame.js";
+import { Desafio, criarPlaca } from "../Scripts/Desafio.js";
 import "./hud.css";
 
-const COR_BURACO = 0x0b0d12;
-const IMAGEM_PONTE = "assets/Sprites/Tiles/beamNarrow.png";
-const IMAGEM_BARREIRA = "assets/Sprites/Tiles/laserYellowVertical.png";
+const ICONE_JAVA = "assets/Sprites/Icons/java.png";
+const ICONE_MATEMATICA = "assets/Sprites/Icons/matematica.png";
 
 const nivel = await criarNivel();
 const { fisica, mundo, chao } = nivel;
 
-mundo.add(
-  await criarFundo("UBI_Biblioteca_principal.jpg", "corredor do Java", "corredor da Matemática"),
-);
+mundo.add(await criarFundo(0x6a7580));
+await limites(fisica, chao, mundo);
 
-// ---------- Chão ----------
-chao.add(
-  ...(await Promise.all([
-    criarPlataforma("ChaoJavaA", -7.425, 1.6, 6.25, 0.4),
-    criarPlataforma("ChaoJavaB", 2.7, 1.6, 4.6, 0.4),
-    criarPlataforma("ChaoMatematicaA", -5.775, -2.8, 9.55, 1.6),
-    criarPlataforma("ChaoMatematicaB", 7.125, -2.8, 6.85, 1.6),
-    criarPlataforma("ParedeEsquerda", -10.7, 0, 0.3, 9.2),
-    criarPlataforma("ParedeDireita", 10.7, 0, 0.3, 9.2),
-  ])),
-);
-for (const plataforma of chao.children) addBoxCollider(fisica, plataforma);
+// 2_2 é a ponte do Java. 5_1 é a ponte da Matemática. O resto é pedra.
+await montarTemplo(fisica, chao, new Set(["2_2", "5_1", "6_0", "6_2"]));
 
-const base = criarRetangulo(80, 12, 0x14171d);
-base.position.set(0, -9.6, 1.2); // à frente das paredes, que descem mais do que o chão
-mundo.add(base);
+const ponteP = await ponteInicial(fisica, mundo, "PonteP", 2.58, 1.8, 4.91);
+buraco(fisica, mundo, "NullP", 2.58, 1.8, 4.2);
+const ponteQ = await ponteInicial(fisica, mundo, "PonteQ", -2.58, -2.7, 4.91);
+buraco(fisica, mundo, "NullQ", -2.58, -2.7, 4.2);
 
-// ---------- Buracos null: o sensor fica no fundo, por isso quem cai morre ----------
-mundo.add(
-  criarZona(fisica, "NullP", -1.95, 1.05, 4.7, 0.7, COR_BURACO, "vazio"),
-  criarZona(fisica, "NullQ", 1.35, -3.1, 4.7, 1, COR_BURACO, "vazio"),
-);
+await faixa(fisica, mundo, "AguaJava", 9.0, 0.3, 0.75, "agua");
+await faixa(fisica, mundo, "FogoMat", -8.2, 1.8, 0.8, "fogo");
+await faixa(fisica, mundo, "AguaJava2", 7.2, -2.7, 0.8, "agua");
+await faixa(fisica, mundo, "FogoMat2", -1.2, 0.3, 0.8, "fogo");
 
-// ---------- Elementos: cada um atravessa o seu sem dano ----------
-mundo.add(
-  await criarElemento(fisica, "FogoJava", -7.2, 1.975, 2, 0.35, "fogo"),
-  await criarElemento(fisica, "AguaMatematica", -7.6, -1.825, 2, 0.35, "agua"),
-);
+const muroJava = await muro(fisica, mundo, "MuroJava", 7.4, 0.3);
+criarPlaca(fisica, mundo, "PlacaJava", 6.2, 0.3, "desafio-java", 0xd64545, 1.3);
+const muroMat = await muro(fisica, mundo, "MuroMat", -8.4, 1.8);
+criarPlaca(fisica, mundo, "PlacaMat", -7.0, 1.8, "desafio-mat", 0x2a9d8f, 1.3);
 
-// ---------- Pontes: começam a null, e o script RegrasExame instancia-as ----------
-const ponteP = await criarPlataforma("PonteP", -1.95, 1.6, 4.7, 0.4, IMAGEM_PONTE, 4.7 / 0.7, 1);
-const ponteQ = await criarPlataforma("PonteQ", 1.35, -2.2, 4.7, 0.4, IMAGEM_PONTE, 4.7 / 0.7, 1);
-mundo.add(ponteP, ponteQ);
-addBoxCollider(fisica, ponteP);
-addBoxCollider(fisica, ponteQ);
-definirAtivo(ponteP, false);
-definirAtivo(ponteQ, false);
+const botaoP = await criarBotao(fisica, "BotaoP", -4.2, 3.3, 1.4, "botao-p");
+const botaoQ = await criarBotao(fisica, "BotaoQ", 3.6, -1.2, 1.4, "botao-q");
+mundo.add(botaoP, botaoQ);
 
-// ---------- Botões ----------
-const botaoQ = await criarBotao(fisica, "BotaoQ", 2.7, 1.8, 1.4, "botao-q");
-const botaoP = await criarBotao(fisica, "BotaoP", -3.6, -2, 1.4, "botao-p");
-const botaoGrupo = await criarBotao(fisica, "BotaoGrupo", 7.65, -2, 2.2, "botao-grupo");
-mundo.add(botaoP, botaoQ, botaoGrupo);
-
-// ---------- Fim do corredor do Java: abre quando a Matemática chega à zona final ----------
-const barreira = await criarPlataforma("Barreira", 4.85, 3, 0.3, 2.4, IMAGEM_BARREIRA, 1, 2.4 / 0.7);
-barreira.userData.tag = "barreira"; // tag própria: encostar aqui não é estar no chão
-mundo.add(barreira);
-addBoxCollider(fisica, barreira);
-
-const chegada = criarZona(fisica, "Chegada", 7.125, -1.3, 6.85, 1.4, 0x000000, "chegada");
+const sala = -5.15;
+await macico(fisica, chao, "SalaFinal", 0, sala, 20.4, 0.5);
+const chegada = criarZona(fisica, "Chegada", 0, sala + 0.6, 18, 1.2, 0x000000, "chegada");
 chegada.visible = false;
 mundo.add(chegada);
 
-// ---------- Portas: só nascem com exame = new Exame() ----------
-const portaJava = await criarPorta(fisica, "PortaJava", 5.5, -1.3, "porta-java", "flagRed");
+const portaJava = await criarPorta(fisica, "PortaJava", 8.4, sala + 0.7, "porta-java", ICONE_JAVA, 0xd64545);
 const portaMatematica = await criarPorta(
   fisica,
   "PortaMatematica",
-  9.5,
-  -1.3,
+  -8.2,
+  sala + 0.7,
   "porta-matematica",
-  "flagGreen",
+  ICONE_MATEMATICA,
+  0x2a9d8f,
 );
-definirAtivo(portaJava, false);
-definirAtivo(portaMatematica, false);
 mundo.add(portaJava, portaMatematica);
 
-// ---------- Rótulos ----------
-mundo.add(
-  criarRotulo("fogo", -7.2, 2.5),
-  criarRotulo("água", -7.6, -1.3),
-  criarRotulo("buraco p", -1.95, 2.5),
-  criarRotulo("buraco q", 1.35, -1.3),
-  criarRotulo("p = new Ponte()", -3.6, -0.75, 0.28),
-  criarRotulo("q = new Ponte()", 2.7, 3.05, 0.28),
-  criarRotulo("espera pela Matemática", 4.2, 4.5, 0.26),
-  criarRotulo("implements TrabalhoDeGrupo", 7.65, -0.25, 0.28),
-);
-
-// ---------- Personagens ----------
-const java = await criarPersonagem(fisica, "Java", -9.6, 2.35, "java");
-const matematica = await criarPersonagem(fisica, "Matematica", -9.6, -1.55, "matematica");
+const java = await criarPersonagem(fisica, "Java", -9.0, 4.8 + 0.55, "java");
+const matematica = await criarPersonagem(fisica, "Matematica", -7.6, 4.8 + 0.55, "matematica");
 mundo.add(java, matematica);
 
-// ---------- Scripts e ciclo de jogo ----------
 const javaScript = new Player(java, "Java", "JumpJava");
 const matematicaScript = new Player(matematica, "Matematica", "JumpMatematica");
 const regras = new RegrasExame({
@@ -121,13 +76,34 @@ const regras = new RegrasExame({
   portaMatematica,
   ponteP,
   ponteQ,
-  barreira,
   botaoP,
   botaoQ,
-  botaoGrupo,
   cenaAtual: "level2",
-  proximaCena: "vitoria",
+  proximaCena: "exameconcluido",
 });
-const scripts = [javaScript, matematicaScript, regras];
 
-iniciarCiclo(nivel, scripts, [javaScript, matematicaScript]);
+const desafio = new Desafio({
+  fisica,
+  java,
+  matematica,
+  perguntas: [
+    {
+      tag: "desafio-java",
+      dono: "java",
+      muro: muroJava,
+      pergunta: "O que é uma referência null?",
+      opcoes: ["o número zero", "não aponta para objeto nenhum", "uma lista vazia"],
+      certa: 1,
+    },
+    {
+      tag: "desafio-mat",
+      dono: "matematica",
+      muro: muroMat,
+      pergunta: "Quanto é 15 − 4 × 2?",
+      opcoes: ["22", "7", "11"],
+      certa: 1,
+    },
+  ],
+});
+
+iniciarCiclo(nivel, [javaScript, matematicaScript, regras, desafio], [javaScript, matematicaScript]);

@@ -1,102 +1,71 @@
-// Cena do nível 1, Aulas. Versão curta, de um só ecrã, do percurso descrito em MAPAS.md.
-// Cima: Java, pelo laboratório. Baixo: Matemática, pelo corredor das teóricas.
-import { criarRetangulo } from "../Materials/retangulo.js";
-import { criarRotulo } from "../Materials/rotulo.js";
+// Cena do nível 1, Aulas. Lajes em tijolo, a encher o ecrã: cada andar
+// está ao lado do de cima, não por baixo, para a pedra ser grossa e o salto
+// não bater no teto. Os dois começam juntos e descem em ziguezague.
+// A água mata o Java. O fogo mata a Matemática. O portão do fim só abre
+// enquanto ela segura submeterTPC().
 import { criarBotao } from "../Prefabs/botao.js";
+import { faixa, limites, macico, montarTemplo, muro } from "../Prefabs/construcao.js";
 import { criarFicha } from "../Prefabs/ficha.js";
 import { criarFundo } from "../Prefabs/fundo.js";
 import { criarPersonagem } from "../Prefabs/personagem.js";
-import { criarPlataforma } from "../Prefabs/plataforma.js";
 import { criarPorta } from "../Prefabs/porta.js";
-import { criarElemento } from "../Prefabs/zona.js";
 import { criarNivel, iniciarCiclo } from "../Scripts/Nivel.js";
-import { addBoxCollider } from "../Scripts/Physics.js";
 import { Player } from "../Scripts/Player.js";
 import { RegrasAulas } from "../Scripts/RegrasAulas.js";
 import { ScoreManager } from "../Scripts/ScoreManager.js";
+import { Desafio, criarPlaca } from "../Scripts/Desafio.js";
 import "./hud.css";
 
-const IMAGEM_PORTAO = "assets/Sprites/Tiles/laserYellowVertical.png";
+const ICONE_JAVA = "assets/Sprites/Icons/java.png";
+const ICONE_MATEMATICA = "assets/Sprites/Icons/matematica.png";
 
 const nivel = await criarNivel();
 const { fisica, mundo, chao } = nivel;
 
-mundo.add(await criarFundo("UBI_Polo_Principal_02.jpg", "laboratório", "teóricas"));
+mundo.add(await criarFundo(0x8d7b62));
+await limites(fisica, chao, mundo);
 
-// ---------- Chão ----------
-chao.add(
-  ...(await Promise.all([
-    criarPlataforma("ChaoJavaA", -7.275, 1.6, 6.55, 0.4),
-    criarPlataforma("ChaoJavaB", 4.075, 1.6, 12.95, 0.4),
-    criarPlataforma("ChaoMatematicaA", -7.275, -2.8, 6.55, 1.6),
-    criarPlataforma("ChaoMatematicaB", 4.075, -2.8, 12.95, 1.6),
-    criarPlataforma("ParedeEsquerda", -10.7, 0, 0.3, 9.2),
-    criarPlataforma("ParedeDireita", 10.7, 0, 0.3, 9.2),
-  ])),
-);
-for (const plataforma of chao.children) addBoxCollider(fisica, plataforma);
+// Quatro colunas, fenda estreita. A descida cai na coluna ao lado.
+await montarTemplo(fisica, chao, new Set(["6_0", "6_2"]));
 
-// O bloco só cobre o que fica por baixo do chão. Não tem collider, porque ninguém lá chega.
-const base = criarRetangulo(80, 12, 0x14171d);
-base.position.set(0, -9.6, 1.2); // à frente das paredes, que descem mais do que o chão
-mundo.add(base);
+// Faixas em cima da pedra: cada um salta a sua e pisa a do outro.
+await faixa(fisica, mundo, "FogoLaje", -3.4, 3.3, 0.8, "fogo");
+await faixa(fisica, mundo, "AguaLaje", 1.6, 1.8, 0.8, "agua");
+await faixa(fisica, mundo, "FogoLaje2", 3.4, -1.2, 0.75, "fogo");
+await faixa(fisica, mundo, "AguaLaje2", -1.6, -2.7, 0.8, "agua");
 
-// ---------- Perigos: cada um pisa o seu elemento e morre no do outro ----------
-mundo.add(
-  await criarElemento(fisica, "FogoJava", -6.6, 1.975, 2, 0.35, "fogo"),
-  await criarElemento(fisica, "PocoAguaJava", -3.2, 0.95, 1.6, 0.9, "agua"),
-  await criarElemento(fisica, "FogoJava2", 2.7, 1.975, 1.8, 0.35, "fogo"),
-  await criarElemento(fisica, "AguaMatematica", -6.6, -1.825, 2, 0.35, "agua"),
-  await criarElemento(fisica, "PocoFogoMatematica", -3.2, -3.1, 1.6, 1, "fogo"),
-);
+const muroJava = await muro(fisica, mundo, "MuroJava", 3.8, 1.8);
+criarPlaca(fisica, mundo, "PlacaJava", 2.0, 1.8, "desafio-java", 0xd64545, 1.4);
+const muroMat = await muro(fisica, mundo, "MuroMat", -3.4, -2.7);
+criarPlaca(fisica, mundo, "PlacaMat", -1.3, -2.7, "desafio-mat", 0x2a9d8f, 1.4);
 
-// ---------- Botão e portão ----------
-const botaoTPC = await criarBotao(fisica, "BotaoTPC", 2, -2, 1.4, "botao-tpc");
+await macico(fisica, chao, "SalaFinal", 0, -5.15, 20.4, 0.5);
+const portao = await muro(fisica, mundo, "Portao", 4.6, -5.15);
+const botaoTPC = await criarBotao(fisica, "BotaoTPC", -2.4, -5.15, 1.4, "botao-tpc");
 mundo.add(botaoTPC);
 
-const portao = await criarPlataforma("Portao", 0.6, 3, 0.3, 2.4, IMAGEM_PORTAO, 1, 2.4 / 0.7);
-portao.userData.tag = "portao"; // tag própria: encostar ao portão não é estar no chão
-mundo.add(portao);
-addBoxCollider(fisica, portao);
-
-// ---------- Fichas classes: uma em cada caminho, a terceira atrás do portão ----------
 mundo.add(
-  await criarFicha(fisica, "class Main", -1.2, 2.3),
-  await criarFicha(fisica, "class Aluno", -1.2, -1.5),
-  await criarFicha(fisica, "class Exame", 5, 2.3),
+  await criarFicha(fisica, "class Main", -9.3, 4.8 + 0.55),
+  await criarFicha(fisica, "class Aluno", 3.6, 1.8 + 0.55),
+  await criarFicha(fisica, "class Exame", -4.4, -2.7 + 0.55),
 );
 
-// ---------- Portas: fechadas e sem efeito até haver três fichas ----------
-const portaJava = await criarPorta(fisica, "PortaJava", 9.2, 2.5, "porta-java", "flagRed");
+const portaJava = await criarPorta(fisica, "PortaJava", 8.5, -5.15 + 0.7, "porta-java", ICONE_JAVA, 0xd64545);
 const portaMatematica = await criarPorta(
   fisica,
   "PortaMatematica",
-  9.2,
-  -1.3,
+  1.1,
+  -5.15 + 0.7,
   "porta-matematica",
-  "flagGreen",
+  ICONE_MATEMATICA,
+  0x2a9d8f,
 );
 mundo.add(portaJava, portaMatematica);
 
-// ---------- Rótulos: dizem o que é cada coisa ----------
-mundo.add(
-  criarRotulo("fogo", -6.6, 2.5),
-  criarRotulo("água", -3.2, 2.5),
-  criarRotulo("fogo", 2.7, 2.5),
-  criarRotulo("água", -6.6, -1.3),
-  criarRotulo("fogo", -3.2, -1.3),
-  criarRotulo("submeterTPC()", 2, -0.95),
-  criarRotulo("portão", 0.6, 4.5),
-  criarRotulo("porta do Java", 8.9, 3.5),
-  criarRotulo("porta da Matemática", 8.3, -0.3),
-);
-
-// ---------- Personagens ----------
-const java = await criarPersonagem(fisica, "Java", -9.6, 2.35, "java");
-const matematica = await criarPersonagem(fisica, "Matematica", -9.6, -1.55, "matematica");
+const java = await criarPersonagem(fisica, "Java", -9.2, 4.8 + 0.55, "java");
+const matematica = await criarPersonagem(fisica, "Matematica", -7.8, 4.8 + 0.55, "matematica");
 mundo.add(java, matematica);
 
-// ---------- Scripts e ciclo de jogo ----------
 const javaScript = new Player(java, "Java", "JumpJava");
 const matematicaScript = new Player(matematica, "Matematica", "JumpMatematica");
 const regras = new RegrasAulas({
@@ -110,11 +79,33 @@ const regras = new RegrasAulas({
   cenaAtual: "level1",
   proximaCena: "aulasconcluidas",
 });
-const scripts = [
-  javaScript,
-  matematicaScript,
-  regras,
-  new ScoreManager(document.querySelector("#scoreValue")),
-];
 
-iniciarCiclo(nivel, scripts, [javaScript, matematicaScript]);
+const desafio = new Desafio({
+  fisica,
+  java,
+  matematica,
+  perguntas: [
+    {
+      tag: "desafio-java",
+      dono: "java",
+      muro: muroJava,
+      pergunta: "Qual destas linhas cria um objeto?",
+      opcoes: ["Conta c;", "c = new Conta();", "c = null;"],
+      certa: 1,
+    },
+    {
+      tag: "desafio-mat",
+      dono: "matematica",
+      muro: muroMat,
+      pergunta: "Quanto é 9 × 6?",
+      opcoes: ["45", "54", "56", "63"],
+      certa: 1,
+    },
+  ],
+});
+
+iniciarCiclo(
+  nivel,
+  [javaScript, matematicaScript, regras, desafio, new ScoreManager(document.querySelector("#scoreValue"))],
+  [javaScript, matematicaScript],
+);

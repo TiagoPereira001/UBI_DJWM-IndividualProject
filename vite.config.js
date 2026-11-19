@@ -13,6 +13,8 @@ export default defineConfig({
         level1: "level1.html",
         aulasconcluidas: "aulasconcluidas.html",
         level2: "level2.html",
+        exameconcluido: "exameconcluido.html",
+        level3: "level3.html",
         vitoria: "vitoria.html",
         derrota: "derrota.html",
       },

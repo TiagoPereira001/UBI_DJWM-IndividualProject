@@ -81,6 +81,16 @@ export class Regras {
   }
 
   /**
+   * A porta a abrir é desenho, não física, por isso corre no frame e não no passo fixo.
+   *
+   * @param {number} dt segundos desde o último frame
+   */
+  update(dt) {
+    this.portaJava.userData.atualizar?.(dt);
+    this.portaMatematica.userData.atualizar?.(dt);
+  }
+
+  /**
    * Mostra um botão premido ou solto. Só toca o som quando alguém acaba de o premir.
    *
    * @param {THREE.Mesh} botao botão criado pelo prefab

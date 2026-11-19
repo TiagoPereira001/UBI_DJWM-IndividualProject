@@ -15,7 +15,9 @@ export class Pausa {
   start() {
     window.addEventListener("keydown", (evento) => {
       // repeat: manter a tecla em baixo não deve abrir e fechar o menu sem parar.
-      if (evento.code === "Escape" && !evento.repeat) this.#alternar();
+      // Com uma pergunta aberta, Esc não mete a pausa por cima.
+      const perguntaAberta = document.querySelector("#desafio")?.hidden === false;
+      if (evento.code === "Escape" && !evento.repeat && !perguntaAberta) this.#alternar();
     });
 
     this.element.querySelector("#btnContinuar").addEventListener("click", () => this.#alternar());

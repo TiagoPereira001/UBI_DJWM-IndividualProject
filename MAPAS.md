@@ -1,6 +1,6 @@
 # Mapas em papel
 
-Proposta para aprovação. Ainda não é decisão fechada. A fase 2 já joga uma versão curta de cada nível, descrita [mais abaixo](#versão-curta-da-fase-2). As salas completas ainda não estão construídas.
+Proposta para aprovação. Ainda não é decisão fechada. O jogo já tem uma versão de um ecrã por nível, com escadas, descrita [mais abaixo](#versão-de-um-ecrã-com-escadas). As salas compridas ainda não estão construídas.
 
 Este ficheiro descreve o percurso de cada nível. Os passos numerados mandam. O desenho de lado ajuda a ler.
 
@@ -20,7 +20,7 @@ Legenda do chão:
 
 Salto normal: atravessa dois tiles de buraco. Cair para baixo do ecrã mata os dois, seja qual for o elemento. Cada porta só deixa entrar a sua personagem.
 
-O fundo de cada sala é uma fotografia real da UBI. As fotografias já usadas estão em `REFERENCIAS.md`. Os fundos previstos abaixo podem mudar quando as salas forem construídas.
+O fundo construído é o azulejo das plataformas, escurecido. As fotografias previstas abaixo eram da proposta longa e já não entram no jogo. A lista está em `REFERENCIAS.md`.
 
 Um percurso cuidadoso fica acima de 1 minuto. A primeira tentativa fica mais longa.
 
@@ -28,7 +28,7 @@ Um percurso cuidadoso fica acima de 1 minuto. A primeira tentativa fica mais lon
 
 Quatro salas. Cerca de 80 segundos num percurso seguro. Ensina o salto, o elemento de cada um, o botão premido e as três fichas. Não há buracos `null`. Isso aparece no Exame.
 
-Entre este nível e o Exame aparece a frase «Aulas concluídas». Não é o ecrã de vitória. A vitória «Programaste bem» só existe no fim do Exame.
+Entre este nível e o Exame aparece a frase «Aulas concluídas». Não é o ecrã de vitória. A vitória «Programaste bem» só existe no fim do último nível, hoje o Recurso.
 
 ### Sala 1 — Entrada do Polo
 
@@ -195,54 +195,45 @@ Quando `exame = new Exame()`, aparecem duas portas de pedra, sem troca de água 
 - Morrer abre o ecrã «Vais ter que programar mais», com «Não te preocupes que a universidade não fecha» por baixo. «Repetir a cadeira» recomeça o nível atual, não o jogo todo.
 - Esc pausa. O menu de pausa tem Continuar, Repetir a cadeira e Voltar ao menu.
 - No HUD das Aulas: nome do nível e fichas `0/3`, `1/3`, `2/3`, `3/3`.
-- No HUD do Exame: nome do nível e as referências `p`, `q`, `e` e `exame`, cada uma como `null` ou `new`.
+- O HUD já não escreve `null`. O nome do nível e, nas Aulas, as fichas ficam em pastilhas escuras.
 - Nos dois: marca pequena do Java e da Matemática. A marca apaga-se se essa personagem morrer, no instante antes do ecrã de derrota.
 
-## Versão curta da fase 2
+## Versão de um ecrã, com escadas
 
-O que está construído hoje: um ecrã por nível, para se ver a ideia do jogo, com o Polo Principal nas Aulas e a biblioteca no Exame. Junta as partes principais das salas acima. Um percurso direto demora menos de 10 segundos, por isso estes ecrãs ainda não cumprem o minuto por nível.
+O que está construído: um templo por nível. Quatro colunas de lajes, alternadas, a encher o ecrã. A fenda entre colunas é estreita e a laje seguinte está um andar mais abaixo, porque o salto não chega para subir uma laje que esteja por cima. As salas compridas desta proposta, com várias divisões e elevador, não estão feitas.
 
-### Aulas, num ecrã
+### Aulas
 
-```text
-Laboratório, em cima
-J . ^ ^ . ~ ~ . [class Main] [portão] . ^ ^ . [class Exame] . . [PORTA JAVA]
-# # # # #     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+O Java sobe em cima e a Matemática em baixo. Há água nos intervalos do Java e fogo nos da Matemática. Cada um atravessa o seu elemento no patamar.
 
-Teóricas, em baixo
-M . ~ ~ . ^ ^ . [class Aluno] . [submeterTPC()] . . . . . [PORTA MATEMÁTICA]
-# # # # #     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-```
+1. Dois saltos até ao patamar.
+2. A Matemática fica em `submeterTPC()` e o portão do Java abre.
+3. O Java passa o portão, apanha a terceira ficha e os dois saltam para a sua porta.
+4. Com as três fichas e os dois nas portas, aparece «Aulas concluídas».
 
-1. Cada um salta o poço que o mata e apanha a sua ficha.
-2. A Matemática fica em cima de `submeterTPC()`, e o portão abre.
-3. O Java passa e apanha `class Exame`.
-4. Com as três fichas, as portas abrem. Cada um entra na sua.
-5. Aparece «Aulas concluídas», e o botão segue para o Exame.
+### Exame
 
-### Exame, num ecrã
+Cada corredor tem um salto e depois um buraco `null`. A ponte só existe enquanto o outro está no botão. O botão da Matemática fica no início do corredor dela. O do Java fica na plataforma do outro lado.
 
-```text
-Java, em cima
-J . ^ ^ . . [buraco p] . . [q = new Ponte()] . [barreira]
-# # # # # #            # # # # # # # # # # # # #
-                                                  o Java desce aqui
+1. A Matemática segura `p = new Ponte()` e o Java atravessa.
+2. O Java segura `q = new Ponte()` e a Matemática atravessa.
+3. Com os dois já do outro lado, nasce `exame = new Exame()` e as portas abrem.
+4. Aparece «Ainda vais a recurso».
 
-Matemática, em baixo
-M . ~ ~ . [p = new Ponte()] . [buraco q] . [PORTA JAVA] [implements TrabalhoDeGrupo] [PORTA MATEMÁTICA]
-# # # # # # # # # # # # # # #            # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-```
+A plataforma do outro lado é sólida. Largar o botão depois de o outro ter chegado não o deixa preso. Por isso a barreira antiga saiu.
 
-1. A Matemática segura `p = new Ponte()`. O Java atravessa o fogo e a ponte, e segura `q = new Ponte()`.
-2. A Matemática atravessa a ponte `q` até à zona final. A barreira abre e o Java desce.
-3. Os dois ficam em cima de `implements TrabalhoDeGrupo`. Nasce `exame = new Exame()`, com as duas portas.
-4. Cada um entra na sua porta, e aparece «Programaste bem».
+### Recurso
 
-A barreira é nova e está à espera de sim ou não. Sem ela, se o Java descesse cedo, já ninguém podia segurar `q` e a Matemática ficava presa sem solução.
+Igual ao Exame, com duas diferenças. O Java, depois do `null`, ainda tem de saltar para a porta. O degrau do meio da Matemática só existe enquanto o Java segura `s`. Se ele sair do botão antes de ela chegar ao chão do fim, o degrau desaparece e ela cai.
+
+1. A Matemática segura `r = new Ponte()` e o Java atravessa.
+2. O Java segura `s = new Escada()` e a Matemática sobe o degrau que apareceu, até ao chão sólido.
+3. Com os dois no fim, nasce `recurso = new Recurso()` e as portas abrem.
+4. Aparece «Programaste bem».
 
 ## O que este mapa acrescenta, à espera de sim ou não
 
 - Os buracos `null` e os botões `new` no lugar da troca entre chuva e aquecimento.
-- Quatro salas nas Aulas e três no Exame, com os fundos indicados acima.
+- Quatro salas nas Aulas e três no Exame, com os fundos indicados acima. Isto não está construído.
 
-A frase «Aulas concluídas» e o menu de pausa já estão no jogo.
+A frase «Aulas concluídas», o menu de pausa e as escadas de um ecrã estão no jogo. O terceiro nível chama-se Recurso.

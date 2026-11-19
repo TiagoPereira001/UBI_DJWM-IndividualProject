@@ -9,12 +9,12 @@
     <div id="hud">
       <div class="hud-bloco">
         <strong id="nomeNivel">Aulas</strong>
-        <span><code id="scoreTitle">classes</code> <span id="scoreValue">0</span>/3</span>
+        <span id="fichas"><span id="scoreTitle">fichas</span> <span id="scoreValue">0</span>/3</span>
       </div>
       <div class="hud-bloco">
         <span class="dica">Esc: pausa</span>
-        <span id="marcaJava" class="marca java">Java</span>
-        <span id="marcaMatematica" class="marca matematica">Matemática</span>
+        <span id="marcaJava" class="marca java"><img src="assets/Sprites/Icons/java.png" alt="Java"></span>
+        <span id="marcaMatematica" class="marca matematica"><img src="assets/Sprites/Icons/matematica.png" alt="Matemática"></span>
       </div>
     </div>
     <div id="pausa" hidden>
@@ -22,6 +22,12 @@
       <button id="btnContinuar" type="button">Continuar</button>
       <button id="btnRepetirPausa" type="button">Repetir a cadeira</button>
       <button id="btnMenuPausa" type="button">Voltar ao menu</button>
+    </div>
+    <div id="desafio" hidden>
+      <p id="desafioQuem"></p>
+      <h2 id="desafioPergunta"></h2>
+      <div id="desafioOpcoes" class="opcoes"></div>
+      <p id="desafioAviso"></p>
     </div>
     <script type="module" src="/src/Scenes/level1.js"></script>
   </body>

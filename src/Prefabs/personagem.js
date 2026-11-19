@@ -11,6 +11,14 @@ const AJUSTE_Y = 0.818;
 // Os pés da imagem têm de coincidir com a base da caixa de colisão.
 const SUBIDA_DA_IMAGEM = 0.1;
 
+// O ícone entra depois da caixa de colisão, para ela não o medir.
+const ICONES = {
+  Java: { caminho: "assets/Sprites/Icons/java.png", cor: 0xd64545 },
+  Matematica: { caminho: "assets/Sprites/Icons/matematica.png", cor: 0x2a9d8f },
+};
+const LADO_ICONE = 0.72;
+const ALTURA_ICONE = 1.15;
+
 /**
  * Prefab de personagem: Group, sprite, corpo dinâmico, collider e animador.
  *
@@ -45,5 +53,18 @@ export async function criarPersonagem(fisica, nome, x, y, tag) {
   ignorarOutrasPersonagens(collider);
 
   personagem.userData.animador = await AnimadorPersonagem.criar(sprite, pasta);
+  personagem.userData.icone = await criarIcone(nome);
+  personagem.add(personagem.userData.icone);
   return personagem;
+}
+
+// Chávena ou calculadora, por cima da cabeça. A cor distingue quem é quem.
+async function criarIcone(nome) {
+  const icone = await criarSprite(ICONES[nome].caminho);
+  const escala = LADO_ICONE / Math.max(icone.geometry.parameters.width, icone.geometry.parameters.height);
+  icone.scale.set(escala, escala, 1);
+  icone.position.set(0, ALTURA_ICONE, 0.3);
+  icone.material.color.set(ICONES[nome].cor);
+  icone.userData.baseY = ALTURA_ICONE;
+  return icone;
 }

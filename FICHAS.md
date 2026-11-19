@@ -31,7 +31,7 @@ Comparação feita em 2026-11-05, sobre a fase 2.
 | Cada cena é uma página HTML | Igual | `*.html`, `src/Scenes` | |
 | Renderer e câmara ortográfica | Adaptado | `Scripts/Nivel.js` | O tamanho da câmara garante que o nível inteiro cabe no ecrã |
 | `criarSprite` e `PIXEIS_POR_UNIDADE` | Igual | `Materials/sprite.js` | Acrescenta `criarBloco`, para imagens repetidas no chão e nos perigos |
-| Prefabs de plataforma e de fundo | Adaptado | `Prefabs/plataforma.js`, `Prefabs/fundo.js` | A plataforma é uma imagem repetida à medida, em vez de 3 imagens. O fundo é uma fotografia só |
+| Prefabs de plataforma e de fundo | Adaptado | `Prefabs/plataforma.js`, `Prefabs/fundo.js` | A plataforma é uma imagem repetida à medida, em vez de 3 imagens. O fundo repete o mesmo azulejo, escurecido |
 | Ordem por `z`: fundo, plataformas, personagens | Igual | Prefabs | |
 | Hierarquia `World`, `Background` e `Ground` | Igual | `Scripts/Nivel.js`, `Prefabs/fundo.js` | |
 | Impressão da hierarquia na consola | Igual | `Scripts/Nivel.js` | Só com `?debug` |
@@ -54,7 +54,7 @@ Comparação feita em 2026-11-05, sobre a fase 2.
 | `newGame` coloca o score a 0 | Adaptado | `Scripts/ScoreManager.js` | Passa a ser no início de cada nível, para valer também em «Repetir a cadeira» |
 | `vite.config.js` com a lista de cenas | Igual | `vite.config.js` | As 8 páginas estão na lista |
 | Desafio: página de créditos | Igual | `creditos.html` | Inclui também a fonte e a licença dos assets |
-| Desafio: imagens no menu | Igual | `Scenes/menu.css` | Fotografias da UBI como fundo |
+| Desafio: imagens no menu | Adaptado | `Scenes/menu.css`, `Scenes/menu.js` | O fundo é o azulejo do jogo. Jogar abre uma prova antes da sala |
 | Desafio: letra externa | Não usado | | Fica a letra do sistema, para não haver mais um asset |
 
 ## Ficha 4: HUD e colecionáveis
@@ -91,9 +91,13 @@ Estas partes foram acrescentadas por necessidade do jogo.
 | Direção do contacto, com `contactPair` | `estaApoiado`, em `Physics.js` | Separa o chão de uma parede |
 | Personagem sem atrito | `Prefabs/personagem.js` | Com atrito, ficava colada à parede ao empurrá-la no ar |
 | Personagens que não colidem entre si | `ignorarOutrasPersonagens`, em `Physics.js` | Nenhum salta por cima do outro. Na zona final do Exame, podiam ficar trancados do lado errado |
-| Ligar e desligar colliders | `definirAtivo`, em `Physics.js` | É a base de `null` e `new`: pontes, portão, barreira e portas |
+| Ligar e desligar colliders | `definirAtivo`, em `Physics.js` | É a base de `null` e `new`: pontes, portão, degrau `s` e portas |
 | Animação por estados | `Animation/AnimadorPersonagem.js` | O enunciado pede idle, run e jump, e estas fichas não mostram como fazer |
+| Construção dos níveis em escada | `Prefabs/construcao.js` | Degraus, poços, muros, pontes e buracos repetem-se nos três níveis, por isso ficam em funções |
+| Templo de lajes | `montarTemplo`, em `Prefabs/construcao.js` | As lajes alternadas são iguais nos três níveis. Cada nível só escolhe quais ficam de fora, para a ponte ou o degrau |
 | Menu de pausa | `Scripts/Pausa.js`, `Scripts/Nivel.js` | O enunciado aceita-o como parte do HUD. O HTML e o CSS seguem o método do menu e do HUD das fichas 3 e 4 |
+| Pergunta no meio do nível | `Scripts/Desafio.js`, `level1.html`, `level2.html`, `level3.html` | O painel é HTML por cima do canvas, como o HUD da ficha 4. Enquanto está aberto, o ciclo trata-o como a pausa |
+| Porta a abrir | `Prefabs/porta.js`, `Scripts/Regras.js` | O collider continua a ser ligado em `fixedUpdate`. A subida das metades corre em `update`, porque é desenho |
 
 ## Erros corrigidos na sala base
 

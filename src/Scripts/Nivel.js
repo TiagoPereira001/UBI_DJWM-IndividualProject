@@ -10,9 +10,9 @@ import { PhysicsDebug } from "./PhysicsDebug.js";
 
 const PASSO_FIXO = 1 / 50; // 50 vezes por segundo, como na ficha 2
 
-// Metades da área do jogo. A ficha usa só a altura (5) porque a câmara segue o jogador.
-// Aqui os dois jogam no mesmo ecrã e a câmara fica parada, com o nível sempre todo à vista.
-const MEIA_ALTURA_MINIMA = 4.6;
+// Metades mínimas da área visível. O nível é uma subida, por isso a câmara
+// mostra pelo menos 13 de altura e 23 de largura, com o nível todo à vista.
+const MEIA_ALTURA_MINIMA = 6.6;
 const MEIA_LARGURA_MINIMA = 11.6;
 
 /**
@@ -95,7 +95,8 @@ export function iniciarCiclo({ renderer, camera, scene, fisica }, scripts, jogad
 
     // Em pausa, o jogo fica parado. O tempo acima continua a contar, para não haver um salto
     // ao voltar, e continua a desenhar, porque mudar o tamanho da janela limpa o canvas.
-    if (pausa.ativa) {
+    // A pausa e uma pergunta aberta param o mesmo: scripts, física e input deixam de avançar.
+    if (pausa.ativa || scripts.some((script) => script.parado)) {
       renderer.render(scene, camera);
       return;
     }
