@@ -1,5 +1,5 @@
-// Cena do nível 3, Recurso. O templo fica mais partido: a ponte do Java
-// e o degrau da Matemática só existem enquanto o outro segura o botão.
+// Cena do nível 3, Recurso. Ponte e degrau temporários, duas alavancas,
+// duas caixas e quatro provas — o recurso pede coordenação e paciência.
 import { criarBotao } from "../Prefabs/botao.js";
 import { criarCaixa } from "../Prefabs/caixa.js";
 import { buraco, faixa, limites, macico, montarTemplo, muro, ponteInicial } from "../Prefabs/construcao.js";
@@ -33,31 +33,41 @@ const degrauS = await macico(fisica, chao, "DegrauS", -7.75, -1.2, 4.91, 0.55);
 definirAtivo(degrauS, false);
 buraco(fisica, mundo, "NullS", -7.75, -1.2, 4.2);
 
-// Faixas sozinhas no meio da laje. O botão e a placa ficam noutras lajes.
 await faixa(fisica, mundo, "AguaPonte", 3.6, 1.8, 0.6, "agua");
 await faixa(fisica, mundo, "FogoCaminho", -7.8, 1.8, 0.7, "fogo");
 await faixa(fisica, mundo, "FogoMeio", -2.6, 0.3, 0.65, "fogo");
 await faixa(fisica, mundo, "AguaFim", 8.4, -2.7, 0.6, "agua");
+await faixa(fisica, mundo, "AguaExtra", 7.2, 4.8, 0.5, "agua");
+await faixa(fisica, mundo, "FogoExtra", 1.2, -2.7, 0.55, "fogo");
 
-// O Java: placa, muro e, atrás do muro, o botão que segura o degrau.
+// Provas no caminho dos botões.
 const muroJava = await muro(fisica, mundo, "MuroJava", 8.15, 0.3);
 criarPlaca(fisica, mundo, "PlacaJava", 6.7, 0.3, "desafio-java", 0xd64545, 1);
-// A Matemática: placa e muro na laje que leva à sala, da esquerda para a direita.
 const muroMat = await muro(fisica, mundo, "MuroMat", -2.0, -2.7);
 criarPlaca(fisica, mundo, "PlacaMat", -3.6, -2.7, "desafio-mat", 0x2a9d8f, 1);
+
+// Mais duas provas no meio do templo.
+const muroJava2 = await muro(fisica, mundo, "MuroJava2", -1.1, 4.8);
+criarPlaca(fisica, mundo, "PlacaJava2", -2.5, 4.8, "desafio-java-2", 0xd64545, 1);
+const muroMat2 = await muro(fisica, mundo, "MuroMat2", 4.0, 3.3);
+criarPlaca(fisica, mundo, "PlacaMat2", 2.7, 3.3, "desafio-mat-2", 0x2a9d8f, 1);
 
 const botaoR = await criarBotao(fisica, "BotaoR", -4.3, 3.3, 1, "botao-r");
 const botaoS = await criarBotao(fisica, "BotaoS", 9.25, 0.3, 1, "botao-s");
 mundo.add(botaoR, botaoS);
 
-// A sala começa à direita da coluna da esquerda. Cair do degrau para o fundo
-// é o abismo. A descida certa é para a laje do meio e, daí, para a sala.
 const sala = -5.15;
 const salaCentro = 2.65;
 await macico(fisica, chao, "SalaFinal", salaCentro, sala, 15.1, 0.5);
-const muroSala = await muro(fisica, mundo, "MuroSala", -2.9, sala);
-const alavancaMesh = criarAlavanca(fisica, mundo, "Alavanca", -1.6, sala, "alavanca");
-await criarCaixa(fisica, mundo, "Caixa", 7.2, sala);
+
+// Duas alavancas: uma abre o muro da Matemática, outra o do Java na sala.
+const muroSalaMat = await muro(fisica, mundo, "MuroSalaMat", -2.9, sala);
+const muroSalaJava = await muro(fisica, mundo, "MuroSalaJava", 5.2, sala);
+const alavancaMat = criarAlavanca(fisica, mundo, "AlavancaMat", -1.6, sala, "alavanca-mat");
+const alavancaJava = criarAlavanca(fisica, mundo, "AlavancaJava", 3.4, sala, "alavanca-java");
+await criarCaixa(fisica, mundo, "Caixa1", 7.2, sala);
+await criarCaixa(fisica, mundo, "Caixa2", 0.8, sala);
+
 const chegada = criarZona(fisica, "Chegada", salaCentro, sala + 0.6, 14.4, 1.2, 0x000000, "chegada");
 chegada.visible = false;
 mundo.add(chegada);
@@ -100,16 +110,29 @@ const desafio = new Desafio({
   matematica,
   perguntas: [
     perguntaParaPlaca({ tag: "desafio-java", dono: "java", muro: muroJava }, "java"),
+    perguntaParaPlaca({ tag: "desafio-java-2", dono: "java", muro: muroJava2 }, "java"),
     perguntaParaPlaca({ tag: "desafio-mat", dono: "matematica", muro: muroMat }, "matematica"),
+    perguntaParaPlaca({ tag: "desafio-mat-2", dono: "matematica", muro: muroMat2 }, "matematica"),
   ],
 });
 
-const alavanca = new Alavanca({
+const alavanca1 = new Alavanca({
   fisica,
   pessoas: [java, matematica],
-  tag: "alavanca",
-  alvo: muroSala,
-  alavanca: alavancaMesh,
+  tag: "alavanca-mat",
+  alvo: muroSalaMat,
+  alavanca: alavancaMat,
+});
+const alavanca2 = new Alavanca({
+  fisica,
+  pessoas: [java, matematica],
+  tag: "alavanca-java",
+  alvo: muroSalaJava,
+  alavanca: alavancaJava,
 });
 
-iniciarCiclo(nivel, [javaScript, matematicaScript, regras, desafio, alavanca], [javaScript, matematicaScript]);
+iniciarCiclo(
+  nivel,
+  [javaScript, matematicaScript, regras, desafio, alavanca1, alavanca2],
+  [javaScript, matematicaScript],
+);
