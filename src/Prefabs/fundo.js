@@ -1,6 +1,9 @@
 import * as THREE from "three";
 import { carregarTextura } from "../Materials/sprite.js";
 
+// Escurece o azulejo de fundo face às plataformas sólidas para melhorar a leitura em jogo.
+const FATOR_CONTRASTE_FUNDO = 0.66;
+
 /**
  * Prefab do fundo (ficha 2). Em vez da fotografia, repete o mesmo azulejo
  * do chão, escurecido. Assim o cenário combina com as plataformas e o HUD
@@ -20,9 +23,11 @@ export async function criarFundo(tom = 0x6e675c) {
   textura.repeat.set(22, 16);
   textura.colorSpace = THREE.SRGBColorSpace;
 
+  const corFundo = new THREE.Color(tom).multiplyScalar(FATOR_CONTRASTE_FUNDO);
+
   const imagem = new THREE.Mesh(
     new THREE.PlaneGeometry(46, 34),
-    new THREE.MeshBasicMaterial({ map: textura, color: tom }),
+    new THREE.MeshBasicMaterial({ map: textura, color: corFundo }),
   );
   imagem.position.set(0, 0.4, 0);
   fundos.add(imagem);

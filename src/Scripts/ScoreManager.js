@@ -37,5 +37,6 @@ export class ScoreManager {
   static #guardar() {
     localStorage.setItem("score", ScoreManager.#score);
     ScoreManager.#scoreText.textContent = `${ScoreManager.#score}`;
+    ScoreManager.#scoreText.closest("#fichas")?.classList.toggle("completo", ScoreManager.#score >= 3);
   }
 }

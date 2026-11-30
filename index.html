@@ -4,21 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tens que programar</title>
+    <link rel="stylesheet" href="assets/Fonts/fonts.css" />
   </head>
   <body class="fundo-menu">
     <div id="gui">
-      <h1>tens que programar</h1>
-      <p>Dois alunos. Uma sala. Ou passam os dois, ou repetem a cadeira.</p>
-      <div id="entrada">
-        <button id="btnPlay" type="button">Jogar</button>
-        <button id="btnComoJogar" type="button">Como jogar</button>
-        <button id="btnCreditos" type="button">Créditos</button>
-      </div>
-      <div id="prova" hidden>
-        <h2>Prova de acesso</h2>
-        <p id="provaPergunta"></p>
-        <div id="provaOpcoes" class="opcoes"></div>
-        <p id="provaAviso"></p>
+      <div class="painel">
+        <div class="emblemas" aria-hidden="true">
+          <span class="emblema emblema-java"><img src="assets/Sprites/Icons/java.png" alt="" /></span>
+          <span class="emblema emblema-mat"><img src="assets/Sprites/Icons/matematica.png" alt="" /></span>
+        </div>
+        <h1>tens que programar</h1>
+        <p>Dois alunos. Uma sala. Ou passam os dois, ou repetem a cadeira.</p>
+        <div id="entrada">
+          <button id="btnPlay" class="btn-primario" type="button">Jogar</button>
+          <button id="btnComoJogar" type="button">Como jogar</button>
+          <button id="btnCreditos" type="button">Créditos</button>
+        </div>
+        <div id="prova" hidden>
+          <h2>Prova de acesso</h2>
+          <div class="prova-topo">
+            <span id="provaEtiqueta" class="prova-etiqueta"></span>
+            <span id="provaTentativas" class="prova-tentativas"></span>
+          </div>
+          <p id="provaPergunta"></p>
+          <div id="provaOpcoes" class="opcoes"></div>
+          <p id="provaAviso" role="alert"></p>
+          <button id="btnVoltarMenu" class="btn-pequeno" type="button">Voltar</button>
+        </div>
       </div>
     </div>
     <script type="module" src="/src/Scenes/menu.js"></script>

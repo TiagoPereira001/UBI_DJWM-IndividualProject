@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa | tens que programar</title>
+    <link rel="stylesheet" href="assets/Fonts/fonts.css" />
+  </head>
+  <body class="fundo-menu">
+    <div id="gui">
+      <div class="painel">
+        <h1>Mapa</h1>
+        <p>Escolham a sala. As três contam para passar.</p>
+        <div id="mapa">
+          <button id="btnAulas" data-sala="level1" type="button">
+            <span class="no-conteudo">
+              <span class="no-num">01</span>
+              <span class="no-nome">Aulas</span>
+              <span class="no-estado"></span>
+            </span>
+          </button>
+          <span class="ramo" aria-hidden="true"></span>
+          <button id="btnExame" data-sala="level2" type="button">
+            <span class="no-conteudo">
+              <span class="no-num">02</span>
+              <span class="no-nome">Exame</span>
+              <span class="no-estado"></span>
+            </span>
+          </button>
+          <span class="ramo" aria-hidden="true"></span>
+          <button id="btnRecurso" data-sala="level3" type="button">
+            <span class="no-conteudo">
+              <span class="no-num">03</span>
+              <span class="no-nome">Recurso</span>
+              <span class="no-estado"></span>
+            </span>
+          </button>
+        </div>
+        <button id="btnMenu" type="button">Voltar ao menu</button>
+      </div>
+    </div>
+    <script type="module" src="/src/Scenes/mapa.js"></script>
+  </body>
+</html>

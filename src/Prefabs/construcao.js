@@ -265,6 +265,8 @@ export function buraco(fisica, mundo, nome, x, superficie, largura) {
   const altura = 0.7;
   const topo = superficie - 0.6;
   const vazio = criarZona(fisica, nome, x, topo - altura / 2, largura, altura, 0x0b0d12, "vazio");
+  // O buraco já se lê pela laje em falta. O retângulo preto parecia mais uma plataforma.
+  vazio.visible = false;
   mundo.add(vazio);
   return vazio;
 }

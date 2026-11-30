@@ -1,0 +1,57 @@
+/* Fontes locais (SIL OFL 1.1) e caminho relativo do azulejo de fundo.
+   Carregado via <link href="assets/Fonts/fonts.css"> em cada cena HTML para que
+   os URLs relativos funcionem tanto em vite dev como em builds com base: "./". */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./SpaceGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./SpaceGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./SpaceGrotesk-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./JetBrainsMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --fonte-ui: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-codigo: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --tile-fundo: url("../Sprites/Tiles/metalCenter.png");
+  --cor-texto: #f3efe6;
+  --cor-texto-suave: #cfc9bc;
+  --cor-destaque: #f0d98a;
+  --cor-java: #d64545;
+  --cor-java-claro: #f28b8b;
+  --cor-mat: #2a9d8f;
+  --cor-mat-claro: #67d9ca;
+  --cor-erro: #f49b9b;
+}

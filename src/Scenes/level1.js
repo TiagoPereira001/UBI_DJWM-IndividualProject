@@ -28,33 +28,36 @@ await limites(fisica, chao, mundo);
 // Quatro colunas, fenda estreita. A descida cai na coluna ao lado.
 await montarTemplo(fisica, chao, new Set(["6_0", "6_2"]));
 
-// Faixas em cima da pedra: cada um salta a sua e pisa a do outro.
-await faixa(fisica, mundo, "FogoLaje", -3.4, 3.3, 0.8, "fogo");
-await faixa(fisica, mundo, "AguaLaje", 1.6, 1.8, 0.8, "agua");
-await faixa(fisica, mundo, "FogoLaje2", 3.4, -1.2, 0.75, "fogo");
-await faixa(fisica, mundo, "AguaLaje2", -1.6, -2.7, 0.8, "agua");
+// Cada faixa fica no meio do caminho, com chão livre antes e depois.
+// A placa nunca fica em cima da faixa: o dono morreria ao responder.
+await faixa(fisica, mundo, "FogoLaje", -2.6, 3.3, 0.7, "fogo");
+await faixa(fisica, mundo, "AguaLaje", 1.15, 1.8, 0.65, "agua");
+await faixa(fisica, mundo, "FogoLaje2", 2.6, -1.2, 0.7, "fogo");
+await faixa(fisica, mundo, "AguaLaje2", -1.7, -2.7, 0.6, "agua");
 
-const muroJava = await muro(fisica, mundo, "MuroJava", 3.8, 1.8);
-criarPlaca(fisica, mundo, "PlacaJava", 2.0, 1.8, "desafio-java", 0xd64545, 1.4);
-const muroMat = await muro(fisica, mundo, "MuroMat", -3.4, -2.7);
-criarPlaca(fisica, mundo, "PlacaMat", -1.3, -2.7, "desafio-mat", 0x2a9d8f, 1.4);
+// Laje do Java, da esquerda para a direita: água, placa, muro, ficha.
+const muroJava = await muro(fisica, mundo, "MuroJava", 3.7, 1.8);
+criarPlaca(fisica, mundo, "PlacaJava", 2.5, 1.8, "desafio-java", 0xd64545, 1);
+// Laje da Matemática, da direita para a esquerda: água, placa, muro, ficha.
+const muroMat = await muro(fisica, mundo, "MuroMat", -3.95, -2.7);
+criarPlaca(fisica, mundo, "PlacaMat", -2.9, -2.7, "desafio-mat", 0x2a9d8f, 1);
 
 await macico(fisica, chao, "SalaFinal", 0, -5.15, 20.4, 0.5);
-const portao = await muro(fisica, mundo, "Portao", 4.6, -5.15);
-const botaoTPC = await criarBotao(fisica, "BotaoTPC", -2.4, -5.15, 1.4, "botao-tpc");
+const portao = await muro(fisica, mundo, "Portao", 4.2, -5.15);
+const botaoTPC = await criarBotao(fisica, "BotaoTPC", -3.6, -5.15, 1, "botao-tpc");
 mundo.add(botaoTPC);
 
 mundo.add(
-  await criarFicha(fisica, "class Main", -9.3, 4.8 + 0.55),
-  await criarFicha(fisica, "class Aluno", 3.6, 1.8 + 0.55),
-  await criarFicha(fisica, "class Exame", -4.4, -2.7 + 0.55),
+  await criarFicha(fisica, "class Main", -6.0, 4.8 + 0.55),
+  await criarFicha(fisica, "class Aluno", 4.5, 1.8 + 0.55),
+  await criarFicha(fisica, "class Exame", -4.7, -2.7 + 0.55),
 );
 
-const portaJava = await criarPorta(fisica, "PortaJava", 8.5, -5.15 + 0.7, "porta-java", ICONE_JAVA, 0xd64545);
+const portaJava = await criarPorta(fisica, "PortaJava", 8.4, -5.15 + 0.7, "porta-java", ICONE_JAVA, 0xd64545);
 const portaMatematica = await criarPorta(
   fisica,
   "PortaMatematica",
-  1.1,
+  0.4,
   -5.15 + 0.7,
   "porta-matematica",
   ICONE_MATEMATICA,
@@ -63,7 +66,7 @@ const portaMatematica = await criarPorta(
 mundo.add(portaJava, portaMatematica);
 
 const java = await criarPersonagem(fisica, "Java", -9.2, 4.8 + 0.55, "java");
-const matematica = await criarPersonagem(fisica, "Matematica", -7.8, 4.8 + 0.55, "matematica");
+const matematica = await criarPersonagem(fisica, "Matematica", -7.5, 4.8 + 0.55, "matematica");
 mundo.add(java, matematica);
 
 const javaScript = new Player(java, "Java", "JumpJava");

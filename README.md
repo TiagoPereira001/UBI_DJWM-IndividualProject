@@ -4,7 +4,7 @@ Jogo 2D de plataformas para dois personagens, controlados pelo mesmo jogador no 
 
 O Java e a Matemática raramente passam. Desta vez têm de passar os dois.
 
-> **Estado:** três níveis num ecrã cada, com escadas que se sobem aos saltos. O terceiro é o Recurso. Um percurso sem erros demora cerca de 6 segundos por nível, por isso o minuto que o enunciado pede ainda não está garantido. A secção [Trabalho em falta](#trabalho-em-falta) tem a lista.
+> **Estado:** três salas num templo de lajes. Depois da prova de acesso abre-se um mapa para escolher Aulas, Exame ou Recurso. No Recurso há uma alavanca e uma caixa. A segunda resposta errada manda repetir.
 
 ## Como executar
 
@@ -29,6 +29,10 @@ npm run build
 ```bash
 npm run preview
 ```
+
+### Site temporário (`jogo.tiago.md`)
+
+A build usa caminhos relativos (`base: "./"` em `vite.config.js`). O `Dockerfile` faz `npm run build` e serve o `dist` com nginx na porta 8080. No servidor pessoal, o Coolify constrói a partir deste repositório e o túnel Cloudflare publica `https://jogo.tiago.md` (sem login). É temporário: sai quando a cadeira acabar.
 
 ### Modo de depuração
 
@@ -101,7 +105,8 @@ O projeto segue a estrutura das fichas da cadeira: cada cena é uma página HTML
 | `RegrasAulas.js`, `RegrasExame.js`, `RegrasRecurso.js` | Puzzle de cada nível, por herança de `Regras` |
 | `ScoreManager.js`, `FichaPickup.js` | Contagem e recolha das fichas `classes` |
 | `Pausa.js` | Menu de pausa: com ele aberto, o ciclo de jogo não avança |
-| `Desafio.js` | Placa no chão e painel da pergunta. Enquanto está aberto, o ciclo também não avança |
+| `Desafio.js` | Placa no chão e painel da pergunta. A segunda resposta errada abre a derrota. Enquanto a pergunta está aberta, o ciclo não avança |
+| `Alavanca.js` | Sensor que, uma vez, abre um muro |
 | `Sons.js` | Efeitos sonoros do jogo |
 | `Animation/AnimadorPersonagem.js` | Troca a imagem da personagem conforme o estado: idle, run ou jump |
 | `SceneManager.js`, `MainMenu.js` | Mudança de página e menu principal |

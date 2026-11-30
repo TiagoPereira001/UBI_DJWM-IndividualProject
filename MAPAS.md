@@ -229,7 +229,8 @@ Igual ao Exame, com duas diferenças. O Java, depois do `null`, ainda tem de sal
 1. A Matemática segura `r = new Ponte()` e o Java atravessa.
 2. O Java segura `s = new Escada()` e a Matemática sobe o degrau que apareceu, até ao chão sólido.
 3. Com os dois no fim, nasce `recurso = new Recurso()` e as portas abrem.
-4. Aparece «Programaste bem».
+4. Na sala do fundo, uma alavanca abre o muro da Matemática e uma caixa no caminho do Java empurra-se para o lado.
+5. Aparece «Programaste bem».
 
 ## O que este mapa acrescenta, à espera de sim ou não
 

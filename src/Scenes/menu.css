@@ -1,32 +1,52 @@
-/* Páginas sem jogo: menu, como jogar, créditos, vitória e derrota (ficha 3).
-   1rem = 16px num ecrã de 1920x1080 e escala com o ecrã. */
+/* Páginas sem jogo: menu, mapa, como jogar, créditos, entre níveis, vitória e derrota (ficha 3).
+   1rem = 16px num ecrã de 1920x1080 e escala com o ecrã, com mínimo legível via clamp(). */
 html {
-  height: 100%; /* o conteúdo é fixed: sem isto, o fundo não enche o ecrã */
-  font-size: min(100vw / 120, 100vh / 67.5);
+  height: 100%;
+  font-size: clamp(11px, min(100vw / 120, 100vh / 67.5), 18px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   min-height: 100%;
   margin: 0;
-  font-family: sans-serif;
-  color: #f3efe6;
+  font-family: var(--fonte-ui, system-ui, sans-serif);
+  color: var(--cor-texto, #f3efe6);
   background: #161410 center / 7rem 7rem repeat;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* O mesmo azulejo dos níveis, escurecido, para o menu não destoar do jogo. */
-.fundo-menu,
-.fundo-apoio,
-.fundo-aulas,
-.fundo-vitoria,
+/* O mesmo azulejo dos níveis, escurecido e com atmosfera própria por estado da cena. */
+.fundo-menu {
+  background-image: radial-gradient(circle at 50% 35%, rgb(24 20 16 / 52%), rgb(10 11 15 / 86%)),
+    var(--tile-fundo);
+}
+
+.fundo-apoio {
+  background-image: linear-gradient(rgb(14 16 21 / 78%), rgb(10 11 15 / 90%)),
+    var(--tile-fundo);
+}
+
+.fundo-aulas {
+  background-image: radial-gradient(circle at 50% 30%, rgb(31 84 74 / 45%), rgb(11 14 18 / 88%)),
+    var(--tile-fundo);
+}
+
+.fundo-vitoria {
+  background-image: radial-gradient(circle at 50% 25%, rgb(168 134 54 / 36%), rgb(12 14 18 / 88%)),
+    var(--tile-fundo);
+}
+
 .fundo-derrota {
-  background-image: linear-gradient(rgb(22 18 14 / 42%), rgb(16 14 12 / 58%)),
-    url("/assets/Sprites/Tiles/metalCenter.png");
+  background-image: radial-gradient(circle at 50% 30%, rgb(128 32 32 / 44%), rgb(12 12 16 / 90%)),
+    var(--tile-fundo);
 }
 
-#gui a {
-  color: #f0d98a;
-}
-
+/* Contentor fixo com scroll seguro: não corta Como jogar nem Créditos em ecrãs baixos. */
 #gui {
   position: fixed;
   inset: 0;
@@ -34,66 +54,235 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem;
+  overflow-y: auto;
   text-align: center;
-  text-shadow: 0 0.1rem 0.5rem #000; /* mantém o texto legível por cima do azulejo */
+}
+
+.painel {
+  margin: auto;
+  width: min(100%, 40rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 2.2rem 2.4rem;
+  border-radius: 1rem;
+  background: rgb(14 17 23 / 82%);
+  border: 1px solid rgb(243 239 230 / 16%);
+  box-shadow: 0 1.4rem 3.5rem rgb(0 0 0 / 55%);
+  backdrop-filter: blur(6px);
+}
+
+.painel-largo {
+  width: min(100%, 54rem);
+}
+
+.painel-vitoria {
+  border-top: 3px solid var(--cor-destaque, #f0d98a);
+}
+
+.painel-derrota {
+  border-top: 3px solid var(--cor-java, #d64545);
+}
+
+.painel-aulas {
+  border-top: 3px solid var(--cor-mat, #2a9d8f);
+}
+
+.emblemas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.emblema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0.42rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgb(243 239 230 / 24%);
+  box-shadow: 0 0.35rem 1rem rgb(0 0 0 / 35%);
+}
+
+.emblema img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.emblema-java {
+  background: var(--cor-java, #d64545);
+}
+
+.emblema-mat {
+  background: var(--cor-mat, #2a9d8f);
+}
+
+#gui a {
+  color: var(--cor-destaque, #f0d98a);
+  text-underline-offset: 0.2rem;
+}
+
+#gui a:hover {
+  color: #fff3c4;
+}
+
+#gui a:focus-visible {
+  outline: 0.16rem solid var(--cor-destaque, #f0d98a);
+  outline-offset: 0.15rem;
+  border-radius: 0.2rem;
 }
 
 #gui h1 {
   margin: 0;
-  font-size: 3.2rem;
-  font-weight: 500;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 #gui h2 {
   margin: 0;
-  font-size: 2.2rem;
-  font-weight: 500;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 #gui p {
   margin: 0;
-  max-width: 40rem;
-  font-size: 1.25rem;
-  line-height: 1.45;
+  max-width: 38rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--cor-texto-suave, #cfc9bc);
 }
 
+#entrada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+#entrada[hidden],
 #prova[hidden] {
   display: none;
+}
+
+#prova {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgb(243 239 230 / 12%);
+}
+
+.prova-topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.prova-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f3efe6;
+  background: rgb(243 239 230 / 12%);
+}
+
+.prova-etiqueta.tag-java {
+  background: rgb(214 69 69 / 26%);
+  border: 1px solid rgb(214 69 69 / 65%);
+  color: #ffd4d4;
+}
+
+.prova-etiqueta.tag-matematica {
+  background: rgb(42 157 143 / 26%);
+  border: 1px solid rgb(42 157 143 / 65%);
+  color: #ccf7f1;
+}
+
+.prova-tentativas {
+  font-size: 0.9rem;
+  font-family: var(--fonte-codigo, monospace);
+  color: var(--cor-texto-suave, #cfc9bc);
+}
+
+#provaPergunta {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--cor-texto, #f3efe6);
+}
+
+#provaAviso {
+  min-height: 1.5rem;
+  font-size: 0.98rem;
+  color: var(--cor-erro, #f49b9b);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
 }
 
 #gui .opcoes {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
 }
 
 #gui .opcoes button {
   width: auto;
-  min-width: 7rem;
-  padding: 0 1rem;
+  min-width: 7.5rem;
+  padding: 0 1.2rem;
+  font-family: var(--fonte-codigo, monospace);
+  font-weight: 600;
 }
 
 #gui code {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  color: #f0d98a;
+  font-family: var(--fonte-codigo, monospace);
+  font-size: 0.94em;
+  padding: 0.08rem 0.35rem;
+  border-radius: 0.3rem;
+  background: rgb(240 217 138 / 12%);
+  color: var(--cor-destaque, #f0d98a);
 }
 
 .lista {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.6rem 1.5rem;
-  margin: 0.5rem 0 1rem;
-  font-size: 1.25rem;
+  grid-template-columns: minmax(9.5rem, auto) 1fr;
+  gap: 0.75rem 1.4rem;
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
   text-align: left;
-  max-width: 50rem;
+  width: 100%;
 }
 
 .lista dt {
-  color: #9aa3b2;
+  color: #e4e8f0;
+  font-weight: 700;
+  padding-top: 0.1rem;
 }
 
 .icone {
@@ -105,27 +294,193 @@ body {
 
 .lista dd {
   margin: 0;
+  color: var(--cor-texto-suave, #cfc9bc);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgb(243 239 230 / 8%);
+}
+
+.lista dd:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .java {
-  color: #f07b7b;
+  color: var(--cor-java-claro, #f28b8b);
 }
 
 .matematica {
-  color: #5fd0c1;
+  color: var(--cor-mat-claro, #67d9ca);
 }
 
+/* Botões: hierarquia entre ação primária e secundária + foco consistente no teclado. */
 #gui button {
-  width: 16rem;
-  height: 2.8rem;
-  font-size: 1.15rem;
+  width: 16.5rem;
+  min-height: 2.9rem;
+  padding: 0.55rem 1.2rem;
+  font-family: var(--fonte-ui, system-ui, sans-serif);
+  font-size: 1.08rem;
+  font-weight: 500;
   cursor: pointer;
-  border: 0;
-  border-radius: 0.4rem;
-  background: #f3efe6;
-  color: #1e2430;
+  border: 1px solid rgb(243 239 230 / 24%);
+  border-radius: 0.55rem;
+  background: rgb(243 239 230 / 10%);
+  color: var(--cor-texto, #f3efe6);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
 }
 
 #gui button:hover {
-  background: #fff;
+  background: rgb(243 239 230 / 18%);
+  border-color: rgb(243 239 230 / 48%);
+  transform: translateY(-1px);
+}
+
+#gui button:active {
+  transform: translateY(0);
+}
+
+#gui button:focus-visible {
+  outline: 0.2rem solid var(--cor-destaque, #f0d98a);
+  outline-offset: 0.16rem;
+}
+
+#gui button.btn-primario {
+  border-color: transparent;
+  background: var(--cor-destaque, #f0d98a);
+  color: #161410;
+  font-weight: 700;
+  box-shadow: 0 0.45rem 1.2rem rgb(240 217 138 / 22%);
+}
+
+#gui button.btn-primario:hover {
+  background: #f8e7a8;
+}
+
+#gui button.btn-pequeno {
+  width: auto;
+  min-width: 9.5rem;
+  min-height: 2.4rem;
+  font-size: 0.98rem;
+}
+
+/* Três salas ligadas, para escolher o nível. Formas de código, sem arte de outro jogo.
+   A margem nos botões acomoda a diagonal do quadrado rodado a 45° sem sobrepor .ramo. */
+#mapa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem 0.5rem;
+}
+
+#mapa button {
+  position: relative;
+  width: 6.4rem;
+  height: 6.4rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0 1.45rem;
+  border-radius: 1rem;
+  border: 2px solid rgb(243 239 230 / 28%);
+  transform: rotate(45deg);
+  color: #f3efe6;
+  box-shadow: 0 0.7rem 1.6rem rgb(0 0 0 / 42%);
+}
+
+#mapa button:hover {
+  transform: rotate(45deg) scale(1.05);
+}
+
+#mapa button:active {
+  transform: rotate(45deg) scale(0.99);
+}
+
+#mapa #btnAulas {
+  background: #1f6f62;
+}
+
+#mapa #btnAulas:hover {
+  background: #278a7a;
+}
+
+#mapa #btnExame {
+  background: #295973;
+}
+
+#mapa #btnExame:hover {
+  background: #337091;
+}
+
+#mapa #btnRecurso {
+  background: #7c3838;
+}
+
+#mapa #btnRecurso:hover {
+  background: #984646;
+}
+
+#mapa button.concluida {
+  border-color: var(--cor-destaque, #f0d98a);
+  box-shadow: 0 0 0 2px rgb(240 217 138 / 25%), 0 0.7rem 1.6rem rgb(0 0 0 / 45%);
+}
+
+#mapa button .no-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  transform: rotate(-45deg);
+}
+
+#mapa button .no-num {
+  font-family: var(--fonte-codigo, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+#mapa button .no-nome {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#mapa button .no-estado {
+  font-size: 0.72rem;
+  color: var(--cor-destaque, #f0d98a);
+  min-height: 0.95rem;
+}
+
+.ramo {
+  width: 2.6rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(240 217 138 / 45%), rgb(240 217 138 / 85%), rgb(240 217 138 / 45%));
+}
+
+@media (max-width: 640px) {
+  .painel {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .lista {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .lista dt {
+    margin-top: 0.55rem;
+  }
+
+  #mapa {
+    flex-direction: column;
+    padding: 0.8rem 0;
+  }
+
+  #mapa button {
+    margin: 1.35rem 0;
+  }
+
+  .ramo {
+    width: 0.3rem;
+    height: 2rem;
+  }
 }

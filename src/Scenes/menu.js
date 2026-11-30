@@ -1,19 +1,19 @@
-// Cena do menu principal (ficha 3): liga cada botão à sua ação.
+// Cena do menu principal (ficha 3): liga cada botão à sua ação e conduz a prova de acesso.
 import "./menu.css";
-import { MainMenu } from "../Scripts/MainMenu.js";
 import { SceneManager } from "../Scripts/SceneManager.js";
-
-const menu = new MainMenu();
-menu.levelToLoad = "level1";
 
 const provas = [
   {
+    tema: "matematica",
+    rotulo: "Matemática",
     pergunta: "Quanto é 6 × 7?",
     opcoes: ["36", "42", "48", "56"],
     certa: 1,
     erro: "Conta errada. A sala não abre.",
   },
   {
+    tema: "java",
+    rotulo: "Java",
     pergunta: "Em Java, o que cria um objeto novo?",
     opcoes: ["null", "new", "return"],
     certa: 1,
@@ -22,23 +22,40 @@ const provas = [
 ];
 
 let passo = 0;
+let falhas = 0;
 const entrada = document.querySelector("#entrada");
 const prova = document.querySelector("#prova");
+const etiqueta = document.querySelector("#provaEtiqueta");
+const tentativas = document.querySelector("#provaTentativas");
 const pergunta = document.querySelector("#provaPergunta");
 const opcoes = document.querySelector("#provaOpcoes");
 const aviso = document.querySelector("#provaAviso");
+const btnPlay = document.querySelector("#btnPlay");
 
-document.querySelector("#btnPlay").addEventListener("click", () => {
+btnPlay.addEventListener("click", () => {
   passo = 0;
+  falhas = 0;
   entrada.hidden = true;
   prova.hidden = false;
   mostrarProva();
 });
 document.querySelector("#btnComoJogar").addEventListener("click", () => SceneManager.loadScene("comojogar"));
 document.querySelector("#btnCreditos").addEventListener("click", () => SceneManager.loadScene("creditos"));
+document.querySelector("#btnVoltarMenu").addEventListener("click", () => {
+  prova.hidden = true;
+  entrada.hidden = false;
+  btnPlay.focus();
+});
+
+function atualizarTentativas() {
+  tentativas.textContent = falhas === 0 ? "Tentativa 1 de 2" : "Última tentativa";
+}
 
 function mostrarProva() {
   const atual = provas[passo];
+  etiqueta.textContent = `Pergunta ${passo + 1} de ${provas.length} · ${atual.rotulo}`;
+  etiqueta.className = `prova-etiqueta tag-${atual.tema}`;
+  atualizarTentativas();
   pergunta.textContent = atual.pergunta;
   aviso.textContent = "";
   opcoes.replaceChildren();
@@ -55,7 +72,16 @@ function mostrarProva() {
 function responder(indice) {
   const atual = provas[passo];
   if (indice !== atual.certa) {
-    aviso.textContent = atual.erro;
+    falhas += 1;
+    if (falhas > 1) {
+      passo = 0;
+      falhas = 0;
+      mostrarProva();
+      aviso.textContent = "Duas falhas. A prova recomeça.";
+      return;
+    }
+    atualizarTentativas();
+    aviso.textContent = `${atual.erro} Mais uma e recomeçam.`;
     return;
   }
   passo += 1;
@@ -63,5 +89,5 @@ function responder(indice) {
     mostrarProva();
     return;
   }
-  menu.newGame();
+  SceneManager.loadScene("mapa");
 }

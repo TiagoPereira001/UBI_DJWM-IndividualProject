@@ -8,6 +8,7 @@ export default defineConfig({
       // Lista de cenas. Uma página que não esteja aqui não entra na build (ficha 3).
       input: {
         menu: "index.html",
+        mapa: "mapa.html",
         comojogar: "comojogar.html",
         creditos: "creditos.html",
         level1: "level1.html",

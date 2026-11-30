@@ -73,6 +73,15 @@ Autor: Kenney Vleugels ([kenney.nl](https://kenney.nl)). Licença: [CC0](https:/
 | `open_001.ogg` | Abrir as portas | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
 | `error_004.ogg` | Morrer | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
 
+### Fontes
+
+Licença: [SIL Open Font License 1.1](https://openfontlicense.org/). Ambas publicadas originalmente antes de ferramentas de IA generativa (2018–2020) e servidas localmente em `public/assets/Fonts` (apenas os ficheiros `.woff2` usados).
+
+| Fonte | Autor | Ficheiros em `public/assets/Fonts` | Fonte |
+| --- | --- | --- | --- |
+| Space Grotesk | Florian Karsten | `SpaceGrotesk-Regular.woff2`, `SpaceGrotesk-Medium.woff2`, `SpaceGrotesk-Bold.woff2` | <https://github.com/floriankarsten/space-grotesk> |
+| JetBrains Mono | JetBrains | `JetBrainsMono-Regular.woff2`, `JetBrainsMono-SemiBold.woff2` | <https://www.jetbrains.com/lp/mono/> |
+
 ### Formas do código
 
-Os buracos `null` e o bloco por baixo do chão são retângulos de cor. O HUD e os menus usam a letra do sistema. Os níveis já não desenham nomes por cima dos objetos.
+Os buracos `null` e o bloco por baixo do chão são retângulos de cor. O HUD e os menus usam as fontes locais acima (`Space Grotesk` e `JetBrains Mono`). Os níveis já não desenham nomes por cima dos objetos.

@@ -96,7 +96,9 @@ Estas partes foram acrescentadas por necessidade do jogo.
 | Construção dos níveis em escada | `Prefabs/construcao.js` | Degraus, poços, muros, pontes e buracos repetem-se nos três níveis, por isso ficam em funções |
 | Templo de lajes | `montarTemplo`, em `Prefabs/construcao.js` | As lajes alternadas são iguais nos três níveis. Cada nível só escolhe quais ficam de fora, para a ponte ou o degrau |
 | Menu de pausa | `Scripts/Pausa.js`, `Scripts/Nivel.js` | O enunciado aceita-o como parte do HUD. O HTML e o CSS seguem o método do menu e do HUD das fichas 3 e 4 |
-| Pergunta no meio do nível | `Scripts/Desafio.js`, `level1.html`, `level2.html`, `level3.html` | O painel é HTML por cima do canvas, como o HUD da ficha 4. Enquanto está aberto, o ciclo trata-o como a pausa |
+| Pergunta no meio do nível | `Scripts/Desafio.js` | A segunda resposta errada abre a derrota |
+| Mapa das salas | `mapa.html`, `Scenes/mapa.js` | Página nova no `vite.config.js`. Cada botão chama `SceneManager.loadScene` |
+| Alavanca e caixa | `Scripts/Alavanca.js`, `Prefabs/caixa.js` | A alavanca é um sensor. A caixa é um corpo dinâmico, como as personagens |
 | Porta a abrir | `Prefabs/porta.js`, `Scripts/Regras.js` | O collider continua a ser ligado em `fixedUpdate`. A subida das metades corre em `update`, porque é desenho |
 
 ## Erros corrigidos na sala base

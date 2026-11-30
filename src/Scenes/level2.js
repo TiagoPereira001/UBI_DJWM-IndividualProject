@@ -30,23 +30,30 @@ buraco(fisica, mundo, "NullP", 2.58, 1.8, 4.2);
 const ponteQ = await ponteInicial(fisica, mundo, "PonteQ", -2.58, -2.7, 4.91);
 buraco(fisica, mundo, "NullQ", -2.58, -2.7, 4.2);
 
-await faixa(fisica, mundo, "AguaJava", 9.0, 0.3, 0.75, "agua");
-await faixa(fisica, mundo, "FogoMat", -8.2, 1.8, 0.8, "fogo");
-await faixa(fisica, mundo, "AguaJava2", 7.2, -2.7, 0.8, "agua");
-await faixa(fisica, mundo, "FogoMat2", -1.2, 0.3, 0.8, "fogo");
+// A água fica na ponte do Java, para ele saltar. O fogo fica no meio da laje
+// da Matemática, longe da placa. Nada partilha o mesmo sítio.
+await faixa(fisica, mundo, "AguaPonte", 3.6, 1.8, 0.6, "agua");
+await faixa(fisica, mundo, "FogoMat", -7.8, 1.8, 0.7, "fogo");
+await faixa(fisica, mundo, "FogoMat2", -2.6, 0.3, 0.65, "fogo");
+await faixa(fisica, mundo, "AguaFim", 8.2, -2.7, 0.65, "agua");
 
-const muroJava = await muro(fisica, mundo, "MuroJava", 7.4, 0.3);
-criarPlaca(fisica, mundo, "PlacaJava", 6.2, 0.3, "desafio-java", 0xd64545, 1.3);
-const muroMat = await muro(fisica, mundo, "MuroMat", -8.4, 1.8);
-criarPlaca(fisica, mundo, "PlacaMat", -7.0, 1.8, "desafio-mat", 0x2a9d8f, 1.3);
+// A placa e o muro da Matemática cortam a passagem para a ponte.
+const muroMat = await muro(fisica, mundo, "MuroMat", -1.2, 3.3);
+criarPlaca(fisica, mundo, "PlacaMat", -2.6, 3.3, "desafio-mat", 0x2a9d8f, 1);
+// A placa e o muro do Java cortam a passagem para o botão dele.
+const muroJava = await muro(fisica, mundo, "MuroJava", 2.5, -1.2);
+criarPlaca(fisica, mundo, "PlacaJava", 3.7, -1.2, "desafio-java", 0xd64545, 1);
 
-const botaoP = await criarBotao(fisica, "BotaoP", -4.2, 3.3, 1.4, "botao-p");
-const botaoQ = await criarBotao(fisica, "BotaoQ", 3.6, -1.2, 1.4, "botao-q");
+const botaoP = await criarBotao(fisica, "BotaoP", -4.3, 3.3, 1, "botao-p");
+const botaoQ = await criarBotao(fisica, "BotaoQ", 1.05, -1.2, 1, "botao-q");
 mundo.add(botaoP, botaoQ);
 
+// A sala não chega debaixo da coluna da esquerda. Cair dali é o abismo.
+// A ponte da Matemática é que leva à sala.
 const sala = -5.15;
-await macico(fisica, chao, "SalaFinal", 0, sala, 20.4, 0.5);
-const chegada = criarZona(fisica, "Chegada", 0, sala + 0.6, 18, 1.2, 0x000000, "chegada");
+const salaCentro = 2.52;
+await macico(fisica, chao, "SalaFinal", salaCentro, sala, 15.35, 0.5);
+const chegada = criarZona(fisica, "Chegada", salaCentro, sala + 0.6, 14.6, 1.2, 0x000000, "chegada");
 chegada.visible = false;
 mundo.add(chegada);
 
@@ -54,7 +61,7 @@ const portaJava = await criarPorta(fisica, "PortaJava", 8.4, sala + 0.7, "porta-
 const portaMatematica = await criarPorta(
   fisica,
   "PortaMatematica",
-  -8.2,
+  -4.0,
   sala + 0.7,
   "porta-matematica",
   ICONE_MATEMATICA,

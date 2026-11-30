@@ -4,12 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ainda vais a recurso | tens que programar</title>
+    <link rel="stylesheet" href="assets/Fonts/fonts.css" />
   </head>
-  <body class="fundo-aulas" data-som="sucesso">
+  <body class="fundo-aulas" data-som="sucesso" data-concluiu="level2">
     <div id="gui">
-      <h1>Ainda vais a recurso</h1>
-      <p>Ainda há uma sala. Esta é a mais apertada.</p>
-      <button id="btnRecurso" type="button">Seguir para o Recurso</button>
+      <div class="painel painel-aulas">
+        <h1>Ainda vais a recurso</h1>
+        <p>Ainda há uma sala. Esta é a mais apertada.</p>
+        <div class="acoes">
+          <button id="btnRecurso" class="btn-primario" type="button">Seguir para o Recurso</button>
+          <button id="btnMapa" type="button">Mapa</button>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/Scenes/fim.js"></script>
   </body>

@@ -7,7 +7,7 @@ import { SceneManager } from "./SceneManager.js";
 export class Pausa {
   ativa = false;
 
-  /** @param {HTMLElement} elemento contentor do menu, em level1.html e level2.html */
+  /** @param {HTMLElement} elemento contentor do menu, em level1.html, level2.html e level3.html */
   constructor(elemento) {
     this.element = elemento;
   }
@@ -23,6 +23,9 @@ export class Pausa {
     this.element.querySelector("#btnContinuar").addEventListener("click", () => this.#alternar());
     this.element.querySelector("#btnRepetirPausa").addEventListener("click", () => {
       SceneManager.loadScene(localStorage.getItem("nivelAtual") ?? "level1");
+    });
+    this.element.querySelector("#btnMapaPausa")?.addEventListener("click", () => {
+      SceneManager.loadScene("mapa");
     });
     this.element.querySelector("#btnMenuPausa").addEventListener("click", () => {
       SceneManager.loadScene("index");

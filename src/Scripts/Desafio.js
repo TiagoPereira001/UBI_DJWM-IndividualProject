@@ -1,5 +1,6 @@
 import { criarZona } from "../Prefabs/zona.js";
 import { definirAtivo, percorrerIntersecoes } from "./Physics.js";
+import { SceneManager } from "./SceneManager.js";
 import { tocar } from "./Sons.js";
 
 /**
@@ -45,17 +46,22 @@ export class Desafio {
     this.matematica = matematica;
     this.perguntas = perguntas;
     this.elemento = document.querySelector("#desafio");
+    this.#modal = this.elemento.querySelector(".modal");
     this.#quem = this.elemento.querySelector("#desafioQuem");
+    this.#tentativas = this.elemento.querySelector("#desafioTentativas");
     this.#texto = this.elemento.querySelector("#desafioPergunta");
     this.#opcoes = this.elemento.querySelector("#desafioOpcoes");
     this.#aviso = this.elemento.querySelector("#desafioAviso");
   }
 
+  #modal;
   #quem;
+  #tentativas;
   #texto;
   #opcoes;
   #aviso;
   #aberta = null;
+  #falhas = 0;
 
   fixedUpdate() {
     if (this.#aberta) return;
@@ -78,10 +84,28 @@ export class Desafio {
     return achou;
   }
 
+  #atualizarTentativas() {
+    if (!this.#tentativas) return;
+    this.#tentativas.textContent = this.#falhas === 0 ? "Tentativa 1 de 2" : "Última tentativa";
+    this.#tentativas.classList.toggle("critico", this.#falhas > 0);
+  }
+
   #abrir(pergunta) {
     this.#aberta = pergunta;
     this.parado = true;
-    this.#quem.textContent = pergunta.dono === "java" ? "Prova de Java" : "Prova de Matemática";
+
+    const eJava = pergunta.dono === "java";
+    if (this.#modal) {
+      this.#modal.classList.toggle("tema-java", eJava);
+      this.#modal.classList.toggle("tema-matematica", !eJava);
+    }
+
+    const icone = document.createElement("img");
+    icone.src = eJava ? "assets/Sprites/Icons/java.png" : "assets/Sprites/Icons/matematica.png";
+    icone.alt = "";
+    this.#quem.replaceChildren(icone, document.createTextNode(eJava ? "Prova de Java" : "Prova de Matemática"));
+
+    this.#atualizarTentativas();
     this.#texto.textContent = pergunta.pergunta;
     this.#aviso.textContent = "";
     this.#opcoes.replaceChildren();
@@ -101,8 +125,15 @@ export class Desafio {
   #responder(indice) {
     const pergunta = this.#aberta;
     if (indice !== pergunta.certa) {
-      this.#aviso.textContent = "Essa não. A porta continua fechada.";
+      this.#falhas += 1;
       tocar("derrota");
+      // A primeira falha avisa. A segunda acaba a sala: têm de a repetir.
+      if (this.#falhas > 1) {
+        SceneManager.loadScene("derrota");
+        return;
+      }
+      this.#atualizarTentativas();
+      this.#aviso.textContent = "Mais uma e repetem a cadeira.";
       return;
     }
 

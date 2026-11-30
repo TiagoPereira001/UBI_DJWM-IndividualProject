@@ -4,30 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aulas | tens que programar</title>
+    <link rel="stylesheet" href="assets/Fonts/fonts.css" />
   </head>
   <body>
     <div id="hud">
       <div class="hud-bloco">
         <strong id="nomeNivel">Aulas</strong>
-        <span id="fichas"><span id="scoreTitle">fichas</span> <span id="scoreValue">0</span>/3</span>
+        <span id="fichas">
+          <img class="icone-ficha" src="assets/Sprites/Objects/coinGold.png" alt="" />
+          <span id="scoreTitle">fichas</span> <span id="scoreValue">0</span>/3
+        </span>
       </div>
       <div class="hud-bloco">
-        <span class="dica">Esc: pausa</span>
+        <span class="dica"><kbd>Esc</kbd> pausa</span>
         <span id="marcaJava" class="marca java"><img src="assets/Sprites/Icons/java.png" alt="Java"></span>
         <span id="marcaMatematica" class="marca matematica"><img src="assets/Sprites/Icons/matematica.png" alt="Matemática"></span>
       </div>
     </div>
     <div id="pausa" hidden>
-      <h2>Pausa</h2>
-      <button id="btnContinuar" type="button">Continuar</button>
-      <button id="btnRepetirPausa" type="button">Repetir a cadeira</button>
-      <button id="btnMenuPausa" type="button">Voltar ao menu</button>
+      <div class="modal modal-pausa">
+        <h2>Pausa</h2>
+        <button id="btnContinuar" class="btn-primario" type="button">Continuar</button>
+        <button id="btnRepetirPausa" type="button">Repetir a cadeira</button>
+        <button id="btnMapaPausa" type="button">Mapa</button>
+        <button id="btnMenuPausa" type="button">Voltar ao menu</button>
+      </div>
     </div>
     <div id="desafio" hidden>
-      <p id="desafioQuem"></p>
-      <h2 id="desafioPergunta"></h2>
-      <div id="desafioOpcoes" class="opcoes"></div>
-      <p id="desafioAviso"></p>
+      <div class="modal">
+        <div id="desafioTopo">
+          <p id="desafioQuem"></p>
+          <span id="desafioTentativas"></span>
+        </div>
+        <h2 id="desafioPergunta"></h2>
+        <div id="desafioOpcoes" class="opcoes"></div>
+        <p id="desafioAviso" role="alert"></p>
+      </div>
     </div>
     <script type="module" src="/src/Scenes/level1.js"></script>
   </body>

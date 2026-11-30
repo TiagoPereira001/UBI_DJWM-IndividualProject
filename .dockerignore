@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.DS_Store
+Fichas pratica
+*.pdf
+*.code-workspace
+MAPAS.md
+FICHAS.md
+REFERENCIAS.md
+GUIA.md
