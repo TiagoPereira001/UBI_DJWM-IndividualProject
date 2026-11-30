@@ -11,6 +11,7 @@ import { criarNivel, iniciarCiclo } from "../Scripts/Nivel.js";
 import { Player } from "../Scripts/Player.js";
 import { RegrasExame } from "../Scripts/RegrasExame.js";
 import { Desafio, criarPlaca } from "../Scripts/Desafio.js";
+import { perguntaParaPlaca } from "../Scripts/Perguntas.js";
 import "./hud.css";
 
 const ICONE_JAVA = "assets/Sprites/Icons/java.png";
@@ -94,22 +95,8 @@ const desafio = new Desafio({
   java,
   matematica,
   perguntas: [
-    {
-      tag: "desafio-java",
-      dono: "java",
-      muro: muroJava,
-      pergunta: "O que é uma referência null?",
-      opcoes: ["o número zero", "não aponta para objeto nenhum", "uma lista vazia"],
-      certa: 1,
-    },
-    {
-      tag: "desafio-mat",
-      dono: "matematica",
-      muro: muroMat,
-      pergunta: "Quanto é 15 − 4 × 2?",
-      opcoes: ["22", "7", "11"],
-      certa: 1,
-    },
+    perguntaParaPlaca({ tag: "desafio-java", dono: "java", muro: muroJava }, "java"),
+    perguntaParaPlaca({ tag: "desafio-mat", dono: "matematica", muro: muroMat }, "matematica"),
   ],
 });
 

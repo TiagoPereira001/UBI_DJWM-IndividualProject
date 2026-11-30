@@ -1,28 +1,19 @@
 // Cena do menu principal (ficha 3): liga cada botão à sua ação e conduz a prova de acesso.
 import "./menu.css";
 import { SceneManager } from "../Scripts/SceneManager.js";
+import { sortearPergunta } from "../Scripts/Perguntas.js";
 
-const provas = [
-  {
-    tema: "matematica",
-    rotulo: "Matemática",
-    pergunta: "Quanto é 6 × 7?",
-    opcoes: ["36", "42", "48", "56"],
-    certa: 1,
-    erro: "Conta errada. A sala não abre.",
-  },
-  {
-    tema: "java",
-    rotulo: "Java",
-    pergunta: "Em Java, o que cria um objeto novo?",
-    opcoes: ["null", "new", "return"],
-    certa: 1,
-    erro: "Essa escolha não abre a sala.",
-  },
+/** Ordem da prova: uma de Matemática e uma de Java, textos sorteados a cada tentativa. */
+const ORDEM = [
+  { tema: "matematica", rotulo: "Matemática", erro: "Conta errada. A sala não abre." },
+  { tema: "java", rotulo: "Java", erro: "Essa escolha não abre a sala." },
 ];
 
 let passo = 0;
 let falhas = 0;
+/** @type {{ pergunta: string, opcoes: string[], certa: number } | null} */
+let atual = null;
+
 const entrada = document.querySelector("#entrada");
 const prova = document.querySelector("#prova");
 const etiqueta = document.querySelector("#provaEtiqueta");
@@ -52,9 +43,10 @@ function atualizarTentativas() {
 }
 
 function mostrarProva() {
-  const atual = provas[passo];
-  etiqueta.textContent = `Pergunta ${passo + 1} de ${provas.length} · ${atual.rotulo}`;
-  etiqueta.className = `prova-etiqueta tag-${atual.tema}`;
+  const meta = ORDEM[passo];
+  atual = sortearPergunta(meta.tema);
+  etiqueta.textContent = `Pergunta ${passo + 1} de ${ORDEM.length} · ${meta.rotulo}`;
+  etiqueta.className = `prova-etiqueta tag-${meta.tema}`;
   atualizarTentativas();
   pergunta.textContent = atual.pergunta;
   aviso.textContent = "";
@@ -70,7 +62,7 @@ function mostrarProva() {
 }
 
 function responder(indice) {
-  const atual = provas[passo];
+  const meta = ORDEM[passo];
   if (indice !== atual.certa) {
     falhas += 1;
     if (falhas > 1) {
@@ -81,11 +73,11 @@ function responder(indice) {
       return;
     }
     atualizarTentativas();
-    aviso.textContent = `${atual.erro} Mais uma e recomeçam.`;
+    aviso.textContent = `${meta.erro} Mais uma e recomeçam.`;
     return;
   }
   passo += 1;
-  if (passo < provas.length) {
+  if (passo < ORDEM.length) {
     mostrarProva();
     return;
   }

@@ -14,6 +14,7 @@ import { Player } from "../Scripts/Player.js";
 import { RegrasAulas } from "../Scripts/RegrasAulas.js";
 import { ScoreManager } from "../Scripts/ScoreManager.js";
 import { Desafio, criarPlaca } from "../Scripts/Desafio.js";
+import { perguntaParaPlaca } from "../Scripts/Perguntas.js";
 import "./hud.css";
 
 const ICONE_JAVA = "assets/Sprites/Icons/java.png";
@@ -88,22 +89,8 @@ const desafio = new Desafio({
   java,
   matematica,
   perguntas: [
-    {
-      tag: "desafio-java",
-      dono: "java",
-      muro: muroJava,
-      pergunta: "Qual destas linhas cria um objeto?",
-      opcoes: ["Conta c;", "c = new Conta();", "c = null;"],
-      certa: 1,
-    },
-    {
-      tag: "desafio-mat",
-      dono: "matematica",
-      muro: muroMat,
-      pergunta: "Quanto é 9 × 6?",
-      opcoes: ["45", "54", "56", "63"],
-      certa: 1,
-    },
+    perguntaParaPlaca({ tag: "desafio-java", dono: "java", muro: muroJava }, "java"),
+    perguntaParaPlaca({ tag: "desafio-mat", dono: "matematica", muro: muroMat }, "matematica"),
   ],
 });
 

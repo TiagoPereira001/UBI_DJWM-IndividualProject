@@ -36,7 +36,7 @@ A build usa caminhos relativos (`base: "./"` em `vite.config.js`). O `Dockerfile
 
 ### Modo de depuração
 
-Acrescentar `?debug` ao endereço de um nível, por exemplo `http://localhost:5173/level1.html?debug`. Aparecem as ferramentas das fichas: as caixas de colisão a verde, o painel Inspector para alterar a velocidade e o salto, e a hierarquia da cena na consola. Sem `?debug`, nada disto aparece.
+Acrescentar `?debug` ao endereço de um nível, por exemplo `http://localhost:5173/scenes/level1.html?debug`. Aparecem as ferramentas das fichas: as caixas de colisão a verde, o painel Inspector para alterar a velocidade e o salto, e a hierarquia da cena na consola. Sem `?debug`, nada disto aparece.
 
 ## Como se joga
 
@@ -77,19 +77,21 @@ O salto chega para o intervalo entre degraus, mas não para os buracos `null`. O
 O projeto segue a estrutura das fichas da cadeira: cada cena é uma página HTML com o seu ficheiro JavaScript, e o comportamento está em scripts ligados aos objetos do jogo.
 
 ```text
-├── index.html, comojogar.html, creditos.html    menu e páginas de apoio
-├── level1.html, level2.html, level3.html        níveis
-├── aulasconcluidas.html, exameconcluido.html    passagem entre os níveis
-├── vitoria.html, derrota.html                   fim de jogo
-├── vite.config.js                               lista de cenas da build
+├── index.html           redireciona para scenes/index.html
+├── scenes/              uma página HTML por cena (ficha 3)
+│   ├── index.html       menu e prova de acesso
+│   ├── mapa.html …      mapa, níveis, entre-níveis, vitória, derrota, apoio
+├── docs/                MAPAS, FICHAS, REFERENCIAS
+├── vite.config.js       lista de cenas da build
 ├── public/assets
-│   ├── Sprites      personagens, tiles, ícones e fotografias que já não entram no jogo
+│   ├── Fonts        Space Grotesk e JetBrains Mono (OFL)
+│   ├── Sprites      personagens, tiles, ícones
 │   └── Sounds       efeitos sonoros
 └── src
     ├── Animation    estados de animação: idle, run e jump
     ├── Materials    criam o aspeto: sprites e retângulos
     ├── Prefabs      moldes: plataforma, zona, botão, porta, personagem, ficha, fundo
-    ├── Scenes       uma cena por página, mais o CSS do menu e do HUD
+    ├── Scenes       lógica por página, mais o CSS do menu e do HUD
     └── Scripts      comportamento e sistemas do jogo
 ```
 
@@ -142,7 +144,7 @@ a cada frame
 
 ## Assets
 
-Tudo o que se vê e se ouve vem de ficheiros já publicados na internet, sem nada gerado por IA: sprites e sons da Kenney, em CC0, e os ícones de Delapouite, em CC BY 3.0. O fundo é o azulejo do chão. As fotografias da UBI de 2007 continuam na pasta, mas já não aparecem no jogo. O autor, a ligação e a licença de cada ficheiro estão em [`REFERENCIAS.md`](REFERENCIAS.md) e, de forma resumida, na página de créditos do jogo.
+Tudo o que se vê e se ouve vem de ficheiros já publicados na internet, sem nada gerado por IA: sprites e sons da Kenney, em CC0, e os ícones de Delapouite, em CC BY 3.0. O fundo é o azulejo do chão. As fotografias da UBI de 2007 continuam na pasta, mas já não aparecem no jogo. O autor, a ligação e a licença de cada ficheiro estão em [`docs/REFERENCIAS.md`](docs/REFERENCIAS.md) e, de forma resumida, na página de créditos do jogo.
 
 ## Verificação
 
@@ -177,9 +179,9 @@ Os testes usaram um ficheiro temporário, que não faz parte do projeto. Por iss
 
 | Ficheiro | Conteúdo |
 | --- | --- |
-| [`MAPAS.md`](MAPAS.md) | Percurso de cada nível, sala a sala |
-| [`FICHAS.md`](FICHAS.md) | Comparação do código com as fichas 1 a 5 |
-| [`REFERENCIAS.md`](REFERENCIAS.md) | Bibliotecas, documentação consultada e assets |
+| [`docs/MAPAS.md`](docs/MAPAS.md) | Percurso de cada nível, sala a sala |
+| [`docs/FICHAS.md`](docs/FICHAS.md) | Comparação do código com as fichas 1 a 5 |
+| [`docs/REFERENCIAS.md`](docs/REFERENCIAS.md) | Bibliotecas, documentação consultada e assets |
 
 ## Autoria
 

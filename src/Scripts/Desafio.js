@@ -101,7 +101,8 @@ export class Desafio {
     }
 
     const icone = document.createElement("img");
-    icone.src = eJava ? "assets/Sprites/Icons/java.png" : "assets/Sprites/Icons/matematica.png";
+    // Páginas em scenes/: o public/assets fica um nível acima.
+    icone.src = eJava ? "../assets/Sprites/Icons/java.png" : "../assets/Sprites/Icons/matematica.png";
     icone.alt = "";
     this.#quem.replaceChildren(icone, document.createTextNode(eJava ? "Prova de Java" : "Prova de Matemática"));
 

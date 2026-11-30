@@ -13,6 +13,7 @@ import { Player } from "../Scripts/Player.js";
 import { RegrasRecurso } from "../Scripts/RegrasRecurso.js";
 import { Desafio, criarPlaca } from "../Scripts/Desafio.js";
 import { Alavanca, criarAlavanca } from "../Scripts/Alavanca.js";
+import { perguntaParaPlaca } from "../Scripts/Perguntas.js";
 import "./hud.css";
 
 const ICONE_JAVA = "assets/Sprites/Icons/java.png";
@@ -98,22 +99,8 @@ const desafio = new Desafio({
   java,
   matematica,
   perguntas: [
-    {
-      tag: "desafio-java",
-      dono: "java",
-      muro: muroJava,
-      pergunta: "Chamar um método numa referência null provoca…",
-      opcoes: ["NullPointerException", "um aviso e o programa segue", "devolve zero"],
-      certa: 0,
-    },
-    {
-      tag: "desafio-mat",
-      dono: "matematica",
-      muro: muroMat,
-      pergunta: "Quanto é 2³ + 3²?",
-      opcoes: ["13", "17", "12", "15"],
-      certa: 1,
-    },
+    perguntaParaPlaca({ tag: "desafio-java", dono: "java", muro: muroJava }, "java"),
+    perguntaParaPlaca({ tag: "desafio-mat", dono: "matematica", muro: muroMat }, "matematica"),
   ],
 });
 

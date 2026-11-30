@@ -28,7 +28,7 @@ Comparação feita em 2026-11-05, sobre a fase 2.
 | Projeto Vite com `three`, `rapier2d-compat` e `lil-gui` | Igual | `package.json` | O `lil-gui` faltava e foi instalado |
 | Pastas `Materials`, `Prefabs`, `Scenes` e `Scripts` | Igual | `src` | |
 | Pastas `Animation` e `public/assets` | Igual | `src/Animation`, `public/assets/Sprites`, `public/assets/Sounds` | |
-| Cada cena é uma página HTML | Igual | `*.html`, `src/Scenes` | |
+| Cada cena é uma página HTML | Igual | `scenes/*.html`, `src/Scenes` | A raiz `index.html` só redireciona para `scenes/index.html` |
 | Renderer e câmara ortográfica | Adaptado | `Scripts/Nivel.js` | O tamanho da câmara garante que o nível inteiro cabe no ecrã |
 | `criarSprite` e `PIXEIS_POR_UNIDADE` | Igual | `Materials/sprite.js` | Acrescenta `criarBloco`, para imagens repetidas no chão e nos perigos |
 | Prefabs de plataforma e de fundo | Adaptado | `Prefabs/plataforma.js`, `Prefabs/fundo.js` | A plataforma é uma imagem repetida à medida, em vez de 3 imagens. O fundo repete o mesmo azulejo, escurecido |

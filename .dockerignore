@@ -3,9 +3,8 @@ dist
 .git
 .DS_Store
 Fichas pratica
+enunciado
+docs
 *.pdf
 *.code-workspace
-MAPAS.md
-FICHAS.md
-REFERENCIAS.md
-GUIA.md
+README.md

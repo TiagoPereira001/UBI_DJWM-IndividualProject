@@ -5,19 +5,21 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 5000, // o Rapier é grande: evita o aviso
     rolldownOptions: {
-      // Lista de cenas. Uma página que não esteja aqui não entra na build (ficha 3).
+      // Lista de cenas. Uma página nova entra aqui e em scenes/ (ficha 3).
+      // A raiz index.html só redireciona para scenes/index.html.
       input: {
-        menu: "index.html",
-        mapa: "mapa.html",
-        comojogar: "comojogar.html",
-        creditos: "creditos.html",
-        level1: "level1.html",
-        aulasconcluidas: "aulasconcluidas.html",
-        level2: "level2.html",
-        exameconcluido: "exameconcluido.html",
-        level3: "level3.html",
-        vitoria: "vitoria.html",
-        derrota: "derrota.html",
+        root: "index.html",
+        menu: "scenes/index.html",
+        mapa: "scenes/mapa.html",
+        comojogar: "scenes/comojogar.html",
+        creditos: "scenes/creditos.html",
+        level1: "scenes/level1.html",
+        aulasconcluidas: "scenes/aulasconcluidas.html",
+        level2: "scenes/level2.html",
+        exameconcluido: "scenes/exameconcluido.html",
+        level3: "scenes/level3.html",
+        vitoria: "scenes/vitoria.html",
+        derrota: "scenes/derrota.html",
       },
     },
   },
