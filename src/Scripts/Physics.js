@@ -36,6 +36,25 @@ export function addRigidbody(fisica, objeto, massa = 1, trancarRotacao = false) 
 }
 
 /**
+ * Adiciona um corpo cinemático: a posição vem do código e não da gravidade.
+ * As fichas só usam corpos dinâmicos e fixos. Este é só para o elevador, que tem de
+ * subir sem cair e empurrar quem vai em cima. As personagens continuam dinâmicas.
+ *
+ * @param {RAPIER.World} fisica mundo da física
+ * @param {THREE.Object3D} objeto objeto gráfico
+ * @returns {RAPIER.RigidBody} corpo criado
+ */
+export function addKinematicBody(fisica, objeto) {
+  const descricao = RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(
+    objeto.position.x,
+    objeto.position.y,
+  );
+  const corpo = fisica.createRigidBody(descricao);
+  objeto.userData.rigidBody = corpo;
+  return corpo;
+}
+
+/**
  * Adiciona uma caixa de colisão ao objeto (fichas 2 e 4).
  * Com corpo, o collider acompanha-o. Sem corpo, fica fixo no mundo.
  *

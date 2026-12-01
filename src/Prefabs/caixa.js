@@ -16,6 +16,7 @@ export async function criarCaixa(fisica, mundo, nome, x, superficie) {
   const lado = 0.7;
   const caixa = await criarPlataforma(nome, x, superficie + lado / 2, lado, lado);
   caixa.userData.tag = "caixa";
+  caixa.material.color.set(0xd9a85b); // tom de madeira, para não se confundir com o chão
   mundo.add(caixa);
   const corpo = addRigidbody(fisica, caixa, 3, true);
   corpo.setLinearDamping(6);

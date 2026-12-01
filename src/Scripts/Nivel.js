@@ -10,10 +10,14 @@ import { PhysicsDebug } from "./PhysicsDebug.js";
 
 const PASSO_FIXO = 1 / 50; // 50 vezes por segundo, como na ficha 2
 
-// Metades mínimas da área visível. O nível é uma subida, por isso a câmara
-// mostra pelo menos 13 de altura e 23 de largura, com o nível todo à vista.
-const MEIA_ALTURA_MINIMA = 6.6;
+// Metades mínimas da área visível: pelo menos 14 de altura e 23 de largura,
+// com a sala toda à vista.
+const MEIA_ALTURA_MINIMA = 7.0;
 const MEIA_LARGURA_MINIMA = 11.6;
+
+// A câmara sobe um pouco: em cima fica uma faixa livre para o HUD, e os ícones
+// por cima da cabeça, no andar de cima, não ficam tapados pelas pastilhas.
+const SUBIDA_CAMARA = 0.7;
 
 /**
  * Prepara o que qualquer nível precisa antes de receber objetos.
@@ -28,7 +32,7 @@ export async function criarNivel() {
 
   // ---------- Main Camera (ortográfica = 2D) ----------
   const camera = new THREE.OrthographicCamera();
-  camera.position.z = 10;
+  camera.position.set(0, SUBIDA_CAMARA, 10);
 
   function resizeScreen() {
     const aspeto = window.innerWidth / window.innerHeight;
@@ -88,6 +92,8 @@ export function iniciarCiclo({ renderer, camera, scene, fisica }, scripts, jogad
 
   for (const script of scripts) script.start?.();
 
+  const cronometro = criarCronometro();
+
   renderer.setAnimationLoop((agora) => {
     // segundos desde o último frame (no máximo 0.1)
     const dt = Math.min((agora - tempoAnterior) / 1000, 0.1);
@@ -100,6 +106,8 @@ export function iniciarCiclo({ renderer, camera, scene, fisica }, scripts, jogad
       renderer.render(scene, camera);
       return;
     }
+
+    cronometro?.(dt);
 
     // 1x por frame
     for (const script of scripts) script.update?.(dt);
@@ -118,11 +126,37 @@ export function iniciarCiclo({ renderer, camera, scene, fisica }, scripts, jogad
   });
 }
 
+/**
+ * Com ?tempo no endereço, mostra o tempo de jogo da sala, para provar o minuto do enunciado.
+ * Só conta enquanto o jogo corre: a pausa e as perguntas das placas ficam de fora.
+ *
+ * @returns {function(number): void | undefined} soma dt ao cronómetro, ou nada sem ?tempo
+ */
+function criarCronometro() {
+  if (!new URLSearchParams(window.location.search).has("tempo")) return undefined;
+
+  const visor = document.createElement("div");
+  visor.id = "cronometro";
+  visor.style.cssText =
+    "position:fixed;right:12px;bottom:12px;padding:4px 10px;border-radius:6px;" +
+    "background:#000a;color:#fff;font:600 16px 'JetBrains Mono',monospace;z-index:5";
+  document.body.append(visor);
+
+  let segundos = 0;
+  return (dt) => {
+    segundos += dt;
+    window.tempoDeJogo = segundos;
+    visor.textContent = `${segundos.toFixed(1)} s`;
+  };
+}
+
 // Com ?debug no endereço aparecem as ferramentas das fichas 2 e 3:
 // caixas de colisão a verde, painel Inspector e hierarquia na consola.
 function ligarFerramentasDebug(scene, fisica, scripts, jogadores) {
   if (!new URLSearchParams(window.location.search).has("debug")) return;
 
+  // Fica acessível na consola do browser, para ver posições e corpos durante os testes.
+  window.jogo = { scene, fisica, scripts };
   scripts.push(new PhysicsDebug(scene, fisica));
 
   const gui = new GUI({ title: "Inspector" });

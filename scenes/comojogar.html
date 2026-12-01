@@ -11,30 +11,35 @@
       <div class="painel painel-largo">
         <h2>Como jogar</h2>
         <dl class="lista">
-          <dt class="java"><img class="icone" src="../assets/Sprites/Icons/java.png" alt=""> Java (em cima)</dt>
+          <dt class="java"><img class="icone" src="../assets/Sprites/Icons/java.png" alt=""> Java (Laboratório, à esquerda)</dt>
           <dd>A e D para andar, W para saltar. A chávena vermelha vai por cima dele.</dd>
-          <dt class="matematica"><img class="icone" src="../assets/Sprites/Icons/matematica.png" alt=""> Matemática (em baixo)</dt>
+          <dt class="matematica"><img class="icone" src="../assets/Sprites/Icons/matematica.png" alt=""> Matemática (Teóricas, à direita)</dt>
           <dd>Setas para andar, seta para cima para saltar. A calculadora verde vai por cima dela.</dd>
           <dt>Objetivo</dt>
           <dd>Os dois têm de chegar à porta com o seu ícone.</dd>
           <dt>Placas</dt>
           <dd>A placa vermelha é uma pergunta de Java. A verde é uma conta. A certa abre o muro. A primeira errada avisa. A segunda manda repetir a sala.</dd>
-          <dt>Recurso</dt>
-          <dd>
-            Mais uma subida. A escada da Matemática só existe enquanto o Java segura o botão. Se ele sair cedo, a escada desaparece.
-            Na sala do fundo há uma alavanca, que abre um muro, e uma caixa, que se empurra para o lado.
-          </dd>
           <dt>Perigos</dt>
           <dd>A água mata o Java e está no caminho dele. O fogo mata a Matemática e está no caminho dela. Cada um pisa o elemento do outro sem problema.</dd>
           <dt>Botões</dt>
           <dd>Um fica em cima do botão para o outro passar. Quem larga cedo deixa o outro preso ou faz o outro cair.</dd>
+          <dt>Salas</dt>
+          <dd>Cada nível tem duas salas. Se morrerem, «Repetir a cadeira» recomeça a sala onde estavam.</dd>
+          <dt>Alavancas e alçapões</dt>
+          <dd>Uma alavanca abre um muro ou a tampa de um alçapão, às vezes no corredor do outro. A alavanca <code>timeout</code> só o abre durante 6 segundos.</dd>
+          <dt>Caixa</dt>
+          <dd>Empurra-se. Em cima de um botão, segura-o sozinha, como uma variável guarda uma referência.</dd>
+          <dt>Elevador</dt>
+          <dd><code>e = new Elevador()</code> só existe enquanto alguém, ou uma caixa, segura o botão <code>e</code>. Se o largarem, volta a <code>null</code>: quem estiver em cima cai, e o poço vazio mata.</dd>
           <dt>Aulas</dt>
-          <dd>Apanhem as três fichas <code>classes</code>. Só depois as portas abrem.</dd>
+          <dd>Na sala 1, apanhem as três fichas <code>classes</code>: só depois as portas abrem. Na sala 2, o portão do Java só abre com <code>submeterTPC()</code> premido.</dd>
           <dt>Exame</dt>
           <dd>
             Um buraco <code>null</code> não tem chão e não se salta. Só tem ponte enquanto o outro segura o seu <code>new</code>.
             As portas abrem quando os dois já estão do outro lado.
           </dd>
+          <dt>Recurso</dt>
+          <dd>Outra vez <code>null</code> e <code>new</code>, com <code>timeout</code>, duas caixas e o elevador. Só depois vem «Programaste bem».</dd>
           <dt>Pausa</dt>
           <dd>Esc para o jogo e abre o menu de pausa.</dd>
         </dl>

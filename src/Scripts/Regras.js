@@ -26,8 +26,9 @@ export class Regras {
    * @param {THREE.Object3D} opcoes.portaMatematica porta da Matemática
    * @param {string} opcoes.cenaAtual cena a repetir em caso de derrota
    * @param {string} opcoes.proximaCena cena seguinte em caso de sucesso
+   * @param {THREE.Object3D[]} [opcoes.caixas] caixas que podem ficar em cima de um botão
    */
-  constructor({ fisica, java, matematica, portaJava, portaMatematica, cenaAtual, proximaCena }) {
+  constructor({ fisica, java, matematica, portaJava, portaMatematica, cenaAtual, proximaCena, caixas = [] }) {
     this.fisica = fisica;
     this.java = java;
     this.matematica = matematica;
@@ -35,6 +36,7 @@ export class Regras {
     this.portaMatematica = portaMatematica;
     this.cenaAtual = cenaAtual;
     this.proximaCena = proximaCena;
+    this.caixas = caixas;
   }
 
   start() {
@@ -48,7 +50,13 @@ export class Regras {
     const toquesJava = this.#etiquetasDe(this.java);
     const toquesMatematica = this.#etiquetasDe(this.matematica);
 
-    const devemAbrir = this.atualizarPuzzle(toquesJava, toquesMatematica);
+    // Uma caixa em cima de um botão segura-o, como uma variável guarda a referência.
+    const toquesCaixas = new Set();
+    for (const caixa of this.caixas) {
+      for (const tag of this.#etiquetasDe(caixa)) toquesCaixas.add(tag);
+    }
+
+    const devemAbrir = this.atualizarPuzzle(toquesJava, toquesMatematica, toquesCaixas);
     if (devemAbrir && !this.#portasAbertas) this.#abrirPortas();
 
     const javaMorre = toquesJava.has("agua") || toquesJava.has("vazio");
@@ -71,8 +79,8 @@ export class Regras {
   /**
    * Atualiza o puzzle do nível. As subclasses substituem este método.
    *
-   * Recebe as tags das zonas onde o Java está e as tags das zonas onde a Matemática está,
-   * como dois Set<string>.
+   * Recebe as tags das zonas onde o Java está, onde a Matemática está e onde estão
+   * as caixas, como três Set<string>.
    *
    * @returns {boolean} true quando as portas devem abrir
    */

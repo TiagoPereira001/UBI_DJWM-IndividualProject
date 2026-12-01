@@ -1,5 +1,5 @@
 import { criarRetangulo } from "../Materials/retangulo.js";
-import { addBoxCollider, definirAtivo } from "../Scripts/Physics.js";
+import { addBoxCollider, addKinematicBody, definirAtivo } from "../Scripts/Physics.js";
 import { criarPlataforma } from "./plataforma.js";
 import { criarElemento, criarZona } from "./zona.js";
 
@@ -8,59 +8,51 @@ const GROSSO_LAJE = 0.55;
 const IMAGEM_LASER = "assets/Sprites/Tiles/laserYellowVertical.png";
 const IMAGEM_PONTE = "assets/Sprites/Tiles/beamNarrow.png";
 
-// Colunas do templo. A fenda entre duas colunas é estreita, para uma queda
-// mesmo lenta cair na laje de baixo, que começa logo a seguir.
-const COLUNAS = [
-  [-7.75, 4.91],
-  [-2.58, 4.91],
-  [2.58, 4.91],
-  [7.74, 4.92],
-];
-const ANDARES_TEMPLO = [4.8, 3.3, 1.8, 0.3, -1.2, -2.7, -4.2];
+// Cada sala tem dois corredores, um por metade do ecrã: o Laboratório do Java à
+// esquerda e as Teóricas da Matemática à direita. Cada andar é uma laje que vai de
+// uma ponta à outra, com uma abertura numa das pontas, alternada de andar para andar.
+// Assim, para descer, atravessa-se o andar inteiro, em vez de cair de laje em laje.
+// Entre andares há 2,3: chega para saltar uma faixa sem bater na laje de cima.
+export const ANDARES = [4.6, 2.3, 0.0, -2.3];
+export const SALA = -5.15; // chão da sala de baixo, partilhada pelos dois
+export const PAREDE = 10.7; // face interior das paredes dos lados
+export const MEIO = 0.1; // meia largura da parede do meio
+export const ABERTURA = 1.5; // largura do buraco por onde se desce
 
 /**
- * Enche o ecrã de lajes alternadas, no desenho de um templo.
- * Nos andares pares há pedra na 1.ª e na 3.ª coluna. Nos ímpares, na 2.ª e na 4.ª.
- *
- * @param {RAPIER.World} fisica mundo da física
- * @param {THREE.Group} chao grupo Ground
- * @param {Set<string>} [saltar] células "andar_coluna" que este nível não coloca
- * @returns {Promise<void>}
- */
-export async function montarTemplo(fisica, chao, saltar = new Set()) {
-  for (let andar = 0; andar < ANDARES_TEMPLO.length; andar++) {
-    const colunas = andar % 2 === 0 ? [0, 2] : [1, 3];
-    for (const indice of colunas) {
-      if (saltar.has(`${andar}_${indice}`)) continue;
-      const [x, largura] = COLUNAS[indice];
-      await macico(fisica, chao, `Laje${andar}_${indice}`, x, ANDARES_TEMPLO[andar], largura, GROSSO_LAJE);
-    }
-  }
-}
-
-// Um salto a correr cobre cerca de 3,1 a partir da beira. O degrau tem 3,8
-// de largura e fica a 0,8 do anterior, para sobrar chão depois da aterragem.
-export const LARGURA_DEGRAU = 3.8;
-export const PASSO_DEGRAU = 4.6;
-export const SUBIDA_DEGRAU = 0.4;
-
-/**
- * Bloco cujo topo fica na superfície pedida. A altura é sempre 0,4,
- * para um salto de um degrau chegar ao seguinte e um buraco largo não.
+ * Laje do templo entre duas abcissas. A superfície é onde se pisa.
  *
  * @param {RAPIER.World} fisica mundo da física
  * @param {THREE.Group} chao grupo Ground
  * @param {string} nome nome do objeto
- * @param {number} x centro horizontal
- * @param {number} superficie altura do topo onde se pisa
- * @param {number} largura largura do bloco
- * @returns {Promise<THREE.Mesh>} bloco com collider
+ * @param {number} xA ponta esquerda
+ * @param {number} xB ponta direita
+ * @param {number} superficie topo onde se pisa
+ * @returns {Promise<THREE.Mesh>} laje com collider
  */
-export async function bloco(fisica, chao, nome, x, superficie, largura) {
-  const peca = await criarPlataforma(nome, x, superficie - ALTURA / 2, largura, ALTURA);
-  chao.add(peca);
-  addBoxCollider(fisica, peca);
-  return peca;
+export function laje(fisica, chao, nome, xA, xB, superficie) {
+  return macico(fisica, chao, nome, (xA + xB) / 2, superficie, xB - xA, GROSSO_LAJE);
+}
+
+/**
+ * Andar de um corredor: laje que enche a sua metade do ecrã, menos a abertura.
+ *
+ * @param {RAPIER.World} fisica mundo da física
+ * @param {THREE.Group} chao grupo Ground
+ * @param {string} nome nome do objeto
+ * @param {-1|1} lado -1 para o Laboratório (Java, à esquerda), 1 para as Teóricas (Matemática)
+ * @param {number} superficie topo onde se pisa
+ * @param {"dentro"|"fora"|null} abertura ponta por onde se desce: junto à parede do meio,
+ *   junto à parede de fora, ou nenhuma
+ * @param {number} [fora] distância da ponta de fora ao centro (menos de PAREDE junto a um poço)
+ * @returns {Promise<THREE.Mesh>} laje com collider
+ */
+export function andar(fisica, chao, nome, lado, superficie, abertura, fora = PAREDE) {
+  let dentro = MEIO;
+  if (abertura === "dentro") dentro += ABERTURA;
+  if (abertura === "fora") fora -= ABERTURA;
+  const [xA, xB] = lado < 0 ? [-fora, -dentro] : [dentro, fora];
+  return laje(fisica, chao, nome, xA, xB, superficie);
 }
 
 /**
@@ -84,89 +76,35 @@ export async function macico(fisica, chao, nome, x, superficie, largura, profund
 }
 
 /**
- * Escada de blocos separados. Cada degrau sobe 0,4 e o salto a correr
- * cai no seguinte. Não dá para subir a andar, nem para saltar dois de uma vez
- * sem cair no poço.
+ * Parede do meio, entre o Laboratório e as Teóricas. Acaba acima da sala de baixo,
+ * onde os dois se encontram.
  *
  * @param {RAPIER.World} fisica mundo da física
  * @param {THREE.Group} chao grupo Ground
- * @param {string} prefixo prefixo do nome de cada degrau
- * @param {number} x centro do primeiro degrau
- * @param {number} superficie topo do primeiro degrau
- * @param {number} passos número de degraus
- * @param {number} [sentido] 1 para a direita, -1 para a esquerda
- * @returns {Promise<THREE.Mesh[]>} degraus, do mais baixo ao mais alto
+ * @param {number} [base] altura onde a parede acaba, em baixo
+ * @returns {Promise<THREE.Mesh>} parede com collider
  */
-export async function escada(fisica, chao, prefixo, x, superficie, passos, sentido = 1) {
-  const degraus = [];
-  for (let i = 0; i < passos; i++) {
-    degraus.push(
-      await bloco(
-        fisica,
-        chao,
-        `${prefixo}${i}`,
-        x + sentido * i * PASSO_DEGRAU,
-        superficie + i * SUBIDA_DEGRAU,
-        LARGURA_DEGRAU,
-      ),
-    );
-  }
-  return degraus;
+export async function divisoria(fisica, chao, base = SALA + 1.05) {
+  const topo = 7;
+  const peca = await criarPlataforma("ParedeMeio", 0, (base + topo) / 2, MEIO * 2, topo - base);
+  chao.add(peca);
+  addBoxCollider(fisica, peca);
+  return peca;
 }
 
 /**
- * Um poço em cada intervalo de uma escada, para quem falha o salto cair nele.
+ * Batente baixo no chão. Pára uma caixa empurrada, mas as personagens saltam-no.
+ * Serve para a caixa ficar em cima do botão e não passar dele.
  *
  * @param {RAPIER.World} fisica mundo da física
- * @param {THREE.Group} mundo grupo World
- * @param {string} nome prefixo do nome
- * @param {number} x centro do primeiro degrau
- * @param {number} superficie topo do primeiro degrau
- * @param {number} passos número de degraus da escada
- * @param {"fogo"|"agua"} elemento elemento do poço
- * @param {number} [sentido] 1 para a direita, -1 para a esquerda
- * @returns {Promise<THREE.Mesh[]>} poços
- */
-export async function pocosDaEscada(fisica, mundo, nome, x, superficie, passos, elemento, sentido = 1) {
-  const folga = PASSO_DEGRAU - LARGURA_DEGRAU;
-  const pocos = [];
-  for (let i = 0; i < passos - 1; i++) {
-    const beira = x + sentido * (i * PASSO_DEGRAU + LARGURA_DEGRAU / 2);
-    const centro = beira + sentido * (folga / 2);
-    pocos.push(
-      await poco(
-        fisica,
-        mundo,
-        `${nome}${i}`,
-        centro,
-        superficie + i * SUBIDA_DEGRAU,
-        folga * 0.75,
-        elemento,
-      ),
-    );
-  }
-  return pocos;
-}
-
-/**
- * Poço no intervalo entre dois blocos. O topo fica abaixo do arco do salto,
- * para um salto certo passar e uma queda entrar.
- *
- * @param {RAPIER.World} fisica mundo da física
- * @param {THREE.Group} mundo grupo World
+ * @param {THREE.Group} chao grupo Ground
  * @param {string} nome nome do objeto
  * @param {number} x centro horizontal
- * @param {number} superficie topo do bloco de onde se salta
- * @param {number} largura largura do poço
- * @param {"fogo"|"agua"} elemento elemento, que é também a tag
- * @returns {Promise<THREE.Mesh>} poço
+ * @param {number} superficie topo do chão
+ * @returns {Promise<THREE.Mesh>} batente com collider
  */
-export async function poco(fisica, mundo, nome, x, superficie, largura, elemento) {
-  const altura = 0.85;
-  const topo = superficie - 0.7;
-  const pocoElemento = await criarElemento(fisica, nome, x, topo - altura / 2, largura, altura, elemento);
-  mundo.add(pocoElemento);
-  return pocoElemento;
+export function batente(fisica, chao, nome, x, superficie) {
+  return macico(fisica, chao, nome, x, superficie + 0.4, 0.35, 0.4);
 }
 
 /**
@@ -196,7 +134,7 @@ export async function faixa(fisica, mundo, nome, x, superficie, largura, element
   return faixaElemento;
 }
 
-/** Paredes dos lados e um abismo no fundo, que mata quem cai da escada. */
+/** Paredes dos lados e um abismo no fundo, que mata quem cai. */
 export async function limites(fisica, chao, mundo) {
   const paredes = await Promise.all([
     criarPlataforma("ParedeEsquerda", -10.85, 0, 0.3, 14),
@@ -214,7 +152,8 @@ export async function limites(fisica, chao, mundo) {
 }
 
 /**
- * Muro que corta um corredor. A tag não é platform, para não servir de chão.
+ * Muro que corta um corredor, do chão até à laje de cima.
+ * A tag não é platform, para não servir de chão.
  *
  * @param {RAPIER.World} fisica mundo da física
  * @param {THREE.Group} mundo grupo World
@@ -260,10 +199,52 @@ export async function ponteInicial(fisica, mundo, nome, x, superficie, largura) 
   return peca;
 }
 
-/** Buraco null por baixo de uma ponte. Quem pisa a ponte não lhe toca. Quem cai, sim. */
+/**
+ * Plataforma do elevador, ainda `null`. O corpo é cinemático: é o código que lhe dá
+ * a posição (script Elevador) e ela empurra quem estiver em cima.
+ *
+ * @param {RAPIER.World} fisica mundo da física
+ * @param {THREE.Group} mundo grupo World
+ * @param {string} nome nome do objeto
+ * @param {number} x centro horizontal
+ * @param {number} superficie altura da primeira paragem
+ * @param {number} largura largura da plataforma
+ * @returns {Promise<THREE.Mesh>} plataforma desligada
+ */
+export async function plataformaElevador(fisica, mundo, nome, x, superficie, largura) {
+  const peca = await criarPlataforma(nome, x, superficie - ALTURA / 2, largura, ALTURA, IMAGEM_PONTE, largura / 0.7, 1);
+  mundo.add(peca);
+  addKinematicBody(fisica, peca);
+  addBoxCollider(fisica, peca);
+  definirAtivo(peca, false);
+  return peca;
+}
+
+/**
+ * Tampa de um alçapão: um bocado de chão que existe até uma alavanca o abrir.
+ * Tem o desenho da ponte, para se ver que não é pedra e que pode desaparecer.
+ *
+ * @param {RAPIER.World} fisica mundo da física
+ * @param {THREE.Group} mundo grupo World
+ * @param {string} nome nome do objeto
+ * @param {number} xA ponta esquerda
+ * @param {number} xB ponta direita
+ * @param {number} superficie topo onde se pisa
+ * @returns {Promise<THREE.Mesh>} tampa ligada
+ */
+export async function tampa(fisica, mundo, nome, xA, xB, superficie) {
+  const peca = await ponteInicial(fisica, mundo, nome, (xA + xB) / 2, superficie, xB - xA);
+  definirAtivo(peca, true);
+  return peca;
+}
+
+/**
+ * Buraco null por baixo de uma ponte. Quem pisa a ponte não lhe toca. Quem cai, sim.
+ * O sensor é fino e fica logo abaixo do chão, para quem salta no andar de baixo não lhe chegar.
+ */
 export function buraco(fisica, mundo, nome, x, superficie, largura) {
-  const altura = 0.7;
-  const topo = superficie - 0.6;
+  const altura = 0.2;
+  const topo = superficie - 0.45;
   const vazio = criarZona(fisica, nome, x, topo - altura / 2, largura, altura, 0x0b0d12, "vazio");
   // O buraco já se lê pela laje em falta. O retângulo preto parecia mais uma plataforma.
   vazio.visible = false;

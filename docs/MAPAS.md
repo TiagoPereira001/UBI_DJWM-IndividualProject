@@ -1,6 +1,6 @@
 # Mapas em papel
 
-Proposta para aprovação. Ainda não é decisão fechada. O jogo já tem uma versão de um ecrã por nível, com escadas, descrita [mais abaixo](#versão-de-um-ecrã-com-escadas). As salas compridas ainda não estão construídas.
+A proposta longa, em papel, ficou como referência. O jogo tem duas salas por nível, descritas [mais abaixo](#versão-construída-duas-salas-por-nível), com ideias tiradas desta proposta: os corredores do Laboratório e das Teóricas, `submeterTPC()`, `e = new Elevador()` e `implements TrabalhoDeGrupo`.
 
 Este ficheiro descreve o percurso de cada nível. Os passos numerados mandam. O desenho de lado ajuda a ler.
 
@@ -198,43 +198,77 @@ Quando `exame = new Exame()`, aparecem duas portas de pedra, sem troca de água 
 - O HUD já não escreve `null`. O nome do nível e, nas Aulas, as fichas ficam em pastilhas escuras.
 - Nos dois: marca pequena do Java e da Matemática. A marca apaga-se se essa personagem morrer, no instante antes do ecrã de derrota.
 
-## Versão de um ecrã, com escadas
+## Versão construída: duas salas por nível
 
-O que está construído: um templo por nível. Quatro colunas de lajes, alternadas, a encher o ecrã. A fenda entre colunas é estreita e a laje seguinte está um andar mais abaixo, porque o salto não chega para subir uma laje que esteja por cima. As salas compridas desta proposta, com várias divisões e elevador, não estão feitas.
+O que está no jogo desde 2026-11-30. Cada nível tem duas salas, e cada sala é uma página (`level1.html` e `level1b.html`, por exemplo). Morrer na sala 2 repete só a sala 2.
 
-### Aulas
+Cada sala tem dois corredores, um por metade do ecrã, separados pela parede do meio:
 
-O Java sobe em cima e a Matemática em baixo. Há água nos intervalos do Java e fogo nos da Matemática. Cada um atravessa o seu elemento no patamar.
+- **Laboratório**, à esquerda, para o Java.
+- **Teóricas**, à direita, para a Matemática.
 
-1. Dois saltos até ao patamar.
-2. A Matemática fica em `submeterTPC()` e o portão do Java abre.
-3. O Java passa o portão, apanha a terceira ficha e os dois saltam para a sua porta.
-4. Com as três fichas e os dois nas portas, aparece «Aulas concluídas».
+Cada corredor tem quatro andares, a 2,3 uns dos outros. Cada andar é uma laje de ponta a ponta, com uma abertura de 1,5 numa das pontas, alternada de andar para andar. Para descer, atravessa-se o andar inteiro. Por baixo há a sala de baixo, partilhada, onde estão as portas.
 
-### Exame
+Peças usadas:
 
-Cada corredor tem um salto e depois um buraco `null`. A ponte só existe enquanto o outro está no botão. O botão da Matemática fica no início do corredor dela. O do Java fica na plataforma do outro lado.
+| Peça | O que faz |
+| --- | --- |
+| Alçapão | A abertura está tapada. A alavanca fica na ponta de lá: ir, puxar, voltar e cair |
+| Alavanca | Abre um muro ou uma tampa. Às vezes está no corredor do outro, e os dois avançam à vez |
+| `timeout` | Alavanca que abre o muro só durante 6 segundos. Para a puxar outra vez, é preciso sair dela |
+| Caixa | Empurra-se. Em cima de um botão, segura-o. Um batente baixo impede-a de passar do botão. As personagens saltam o batente; a caixa não |
+| `e = new Elevador()` | Plataforma no poço da direita. Anda entre a sala de baixo, o andar 1 e o topo, com uma espera em cada paragem, enquanto alguém ou uma caixa segura um botão `e`. Largado, volta a `null`. O fundo do poço não tem chão |
 
-1. A Matemática segura `p = new Ponte()` e o Java atravessa.
-2. O Java segura `q = new Ponte()` e a Matemática atravessa.
-3. Com os dois já do outro lado, nasce `exame = new Exame()` e as portas abrem.
-4. Aparece «Ainda vais a recurso».
+Os tempos abaixo são os de um bot que conhece o caminho e move uma personagem de cada vez, medidos com `?tempo`. Não contam o tempo das perguntas nem da pausa.
 
-A plataforma do outro lado é sólida. Largar o botão depois de o outro ter chegado não o deixa preso. Por isso a barreira antiga saiu.
+### Aulas (34,0 + 32,4 = 66,4 s)
 
-### Recurso
+**Sala 1: fichas.** Ensina o salto, o elemento de cada um, as placas, as alavancas e os alçapões.
 
-Igual ao Exame, com duas diferenças. O Java, depois do `null`, ainda tem de saltar para a porta. O degrau do meio da Matemática só existe enquanto o Java segura `s`. Se ele sair do botão antes de ela chegar ao chão do fim, o degrau desaparece e ela cai.
+1. Cada um responde à sua placa no andar 0. A certa apaga o muro.
+2. No andar 1, cada um vai à alavanca da parede de fora, que abre o seu alçapão. No caminho apanha uma ficha: `class Main` no Laboratório, `class Aluno` nas Teóricas. A alavanca do meio das Teóricas abre o muro do andar 2 do Java.
+3. No andar 3 do Java há outro alçapão, e a alavanca do meio abre o muro do andar 2 da Matemática.
+4. Na sala de baixo está `class Exame`. Com 3/3, as portas abrem: a do Java à direita, a da Matemática à esquerda.
 
-1. A Matemática segura `r = new Ponte()` e o Java atravessa.
-2. O Java segura `s = new Escada()` e a Matemática sobe o degrau que apareceu, até ao chão sólido.
-3. Com os dois no fim, nasce `recurso = new Recurso()` e as portas abrem.
-4. Na sala do fundo, uma alavanca abre o muro da Matemática e uma caixa no caminho do Java empurra-se para o lado.
-5. Aparece «Programaste bem».
+**Sala 2: `submeterTPC()`.**
 
-## O que este mapa acrescenta, à espera de sim ou não
+1. Os andares 1 e 2 de cada um são alçapões, com a alavanca na parede de fora. No andar 2, a segunda alavanca abre o muro do último andar do outro.
+2. Na sala de baixo, a porta do Java está atrás de um portão. A Matemática empurra a caixa até ao batente, em cima de `submeterTPC()`. O portão abre e fica aberto.
+3. Com os dois nas portas, aparece «Aulas concluídas».
 
-- Os buracos `null` e os botões `new` no lugar da troca entre chuva e aquecimento.
-- Quatro salas nas Aulas e três no Exame, com os fundos indicados acima. Isto não está construído.
+### Exame (26,6 + 42,9 = 69,5 s)
 
-A frase «Aulas concluídas», o menu de pausa e as escadas de um ecrã estão no jogo. O terceiro nível chama-se Recurso.
+**Sala 1: `p` e `q`.**
+
+1. O Java passa o seu alçapão do andar 1. No caminho, puxa a alavanca que abre o muro da Matemática até ao botão `p`.
+2. A Matemática segura `p = new Ponte()`. O Java atravessa o buraco `null` do andar 2.
+3. O Java segura `q = new Ponte()` no andar 3. A Matemática atravessa o buraco `q` do andar 3 dela.
+4. Com os dois na sala de baixo, nasce o exame e as portas abrem.
+
+**Sala 2: `e = new Elevador()` e `implements TrabalhoDeGrupo`.**
+
+1. O Java desce o Laboratório até à sala de baixo. No andar 1, abre o alçapão da Matemática, que está no topo.
+2. A Matemática segura `e` no andar 1. O elevador sobe o Java até ao topo.
+3. No topo, o Java abre o muro que separa a Matemática da caixa. Ela empurra a caixa para o segundo botão `e`: o elevador continua vivo e ela sobe do andar 1.
+4. Os dois em cima do botão do topo criam as portas. Aparece «Ainda vais a recurso».
+
+### Recurso (26,7 + 72,9 = 99,6 s)
+
+**Sala 1: `r` e `s`.**
+
+1. A Matemática chega primeiro ao muro do andar 2. A alavanca `timeout` do Java abre-o durante 6 segundos.
+2. A Matemática segura `r = new Ponte()`. O Java atravessa, vai à alavanca do seu alçapão e volta pela mesma ponte.
+3. O Java segura `s = new Escada()`. A Matemática atravessa o degrau `s`.
+4. Com os dois na sala de baixo, as portas abrem.
+
+**Sala 2: `timeout`, duas caixas e o elevador.**
+
+1. O Java desce até ao último muro do Laboratório e espera.
+2. A Matemática empurra a primeira caixa para o botão `e`: o elevador fica vivo. A caminho do poço, puxa a alavanca `timeout`, que abre o muro do Java durante 6 segundos.
+3. Na sala de baixo, o Java empurra a segunda caixa para o botão `t`. O portão do caminho até ao poço abre.
+4. Os dois sobem no elevador. Em cima do botão do topo, as portas abrem. Aparece «Programaste bem».
+
+## O que este mapa ainda propõe, sem estar construído
+
+- Os fundos com fotografias da UBI, sala a sala. O jogo usa o azulejo das plataformas.
+- O texto antigo das Aulas em quatro salas e do Exame em três. O jogo tem duas salas por nível.

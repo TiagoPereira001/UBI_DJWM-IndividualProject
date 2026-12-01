@@ -2,7 +2,7 @@
 
 Este ficheiro compara o código do jogo com o método ensinado nas fichas 1 a 5 da cadeira. Serve para mostrar o que segue as fichas, o que foi adaptado e porquê. Os PDF das fichas não fazem parte do repositório.
 
-Comparação feita em 2026-11-05, sobre a fase 2.
+Comparação feita em 2026-11-05, sobre a fase 2. Atualizada em 2026-11-30, com as duas salas por nível e o elevador.
 
 **Conclusão:** o jogo segue as fichas na estrutura, no ciclo de jogo, na física, no input, nos sprites, nos prefabs, no HUD e nas cenas. As diferenças têm uma razão de jogo, indicada em cada linha. As animações não vêm destas fichas, que só criam a pasta `src/Animation`, por isso foram feitas de raiz.
 
@@ -28,14 +28,15 @@ Comparação feita em 2026-11-05, sobre a fase 2.
 | Projeto Vite com `three`, `rapier2d-compat` e `lil-gui` | Igual | `package.json` | O `lil-gui` faltava e foi instalado |
 | Pastas `Materials`, `Prefabs`, `Scenes` e `Scripts` | Igual | `src` | |
 | Pastas `Animation` e `public/assets` | Igual | `src/Animation`, `public/assets/Sprites`, `public/assets/Sounds` | |
-| Cada cena é uma página HTML | Igual | `scenes/*.html`, `src/Scenes` | A raiz `index.html` só redireciona para `scenes/index.html` |
-| Renderer e câmara ortográfica | Adaptado | `Scripts/Nivel.js` | O tamanho da câmara garante que o nível inteiro cabe no ecrã |
+| Cada cena é uma página HTML | Igual | `scenes/*.html`, `src/Scenes` | A raiz `index.html` só redireciona para `scenes/index.html`. Cada sala de um nível é uma cena própria (`level1.html` e `level1b.html`, por exemplo) |
+| Renderer e câmara ortográfica | Adaptado | `Scripts/Nivel.js` | O tamanho da câmara garante que o nível inteiro cabe no ecrã. A câmara sobe 0,7 para deixar em cima uma faixa livre para o HUD |
 | `criarSprite` e `PIXEIS_POR_UNIDADE` | Igual | `Materials/sprite.js` | Acrescenta `criarBloco`, para imagens repetidas no chão e nos perigos |
 | Prefabs de plataforma e de fundo | Adaptado | `Prefabs/plataforma.js`, `Prefabs/fundo.js` | A plataforma é uma imagem repetida à medida, em vez de 3 imagens. O fundo repete o mesmo azulejo, escurecido |
 | Ordem por `z`: fundo, plataformas, personagens | Igual | Prefabs | |
 | Hierarquia `World`, `Background` e `Ground` | Igual | `Scripts/Nivel.js`, `Prefabs/fundo.js` | |
 | Impressão da hierarquia na consola | Igual | `Scripts/Nivel.js` | Só com `?debug` |
 | `addRigidbody` | Adaptado | `Scripts/Physics.js` | Acrescenta o bloqueio da rotação, para a personagem não cair de lado |
+| Corpo cinemático | Adaptado | `addKinematicBody`, em `Scripts/Physics.js` | As fichas só usam corpos dinâmicos e fixos. O elevador precisa de subir sem cair e de empurrar quem vai em cima, por isso a posição vem do código. As personagens continuam dinâmicas |
 | `addBoxCollider`, com sensor | Adaptado | `Scripts/Physics.js` | Acrescenta cantos redondos, para não prender nas juntas do chão |
 | Ciclo de jogo com passo fixo de 1/50 | Igual | `Scripts/Nivel.js` | Movido do nível para ser partilhado pelos dois |
 | `PhysicsDebug` | Igual | `Scripts/PhysicsDebug.js` | Só com `?debug` |
@@ -52,7 +53,7 @@ Comparação feita em 2026-11-05, sobre a fase 2.
 | Painel Inspector | Igual | `Scripts/Nivel.js` | Só com `?debug` |
 | `MainMenu`, `SceneManager` e `menu.css` | Igual | `Scripts`, `Scenes` | |
 | `newGame` coloca o score a 0 | Adaptado | `Scripts/ScoreManager.js` | Passa a ser no início de cada nível, para valer também em «Repetir a cadeira» |
-| `vite.config.js` com a lista de cenas | Igual | `vite.config.js` | As 8 páginas estão na lista |
+| `vite.config.js` com a lista de cenas | Igual | `vite.config.js` | As 15 páginas estão na lista, com as três salas 2 |
 | Desafio: página de créditos | Igual | `creditos.html` | Inclui também a fonte e a licença dos assets |
 | Desafio: imagens no menu | Adaptado | `Scenes/menu.css`, `Scenes/menu.js` | O fundo é o azulejo do jogo. Jogar abre uma prova antes da sala |
 | Desafio: letra externa | Não usado | | Fica a letra do sistema, para não haver mais um asset |
@@ -93,12 +94,15 @@ Estas partes foram acrescentadas por necessidade do jogo.
 | Personagens que não colidem entre si | `ignorarOutrasPersonagens`, em `Physics.js` | Nenhum salta por cima do outro. Na zona final do Exame, podiam ficar trancados do lado errado |
 | Ligar e desligar colliders | `definirAtivo`, em `Physics.js` | É a base de `null` e `new`: pontes, portão, degrau `s` e portas |
 | Animação por estados | `Animation/AnimadorPersonagem.js` | O enunciado pede idle, run e jump, e estas fichas não mostram como fazer |
-| Construção dos níveis em escada | `Prefabs/construcao.js` | Degraus, poços, muros, pontes e buracos repetem-se nos três níveis, por isso ficam em funções |
-| Templo de lajes | `montarTemplo`, em `Prefabs/construcao.js` | As lajes alternadas são iguais nos três níveis. Cada nível só escolhe quais ficam de fora, para a ponte ou o degrau |
+| Construção das salas | `Prefabs/construcao.js` | Andares, aberturas, muros, pontes, tampas de alçapão, batentes e buracos repetem-se nas seis salas, por isso ficam em funções |
+| Corredores em ziguezague | `andar`, em `Prefabs/construcao.js` | Cada andar vai de uma ponta à outra, com a abertura alternada. Com as lajes do templo antigo, caía-se de laje em laje junto à mesma linha e cada nível durava 6 segundos |
+| Arranque comum das salas | `Scenes/sala.js` | Fundo, paredes, personagens, portas, provas e alavancas são iguais nas seis salas |
 | Menu de pausa | `Scripts/Pausa.js`, `Scripts/Nivel.js` | O enunciado aceita-o como parte do HUD. O HTML e o CSS seguem o método do menu e do HUD das fichas 3 e 4 |
 | Pergunta no meio do nível | `Scripts/Desafio.js` | A segunda resposta errada abre a derrota |
 | Mapa das salas | `mapa.html`, `Scenes/mapa.js` | Página nova no `vite.config.js`. Cada botão chama `SceneManager.loadScene` |
-| Alavanca e caixa | `Scripts/Alavanca.js`, `Prefabs/caixa.js` | A alavanca é um sensor. A caixa é um corpo dinâmico, como as personagens |
+| Alavanca, `timeout` e caixa | `Scripts/Alavanca.js`, `Prefabs/caixa.js`, `Scripts/Regras.js` | A alavanca é um sensor. Com duração, volta a fechar o muro. A caixa é um corpo dinâmico, como as personagens, e um botão lê-a com o mesmo `intersectionPairsWith` |
+| Elevador | `Scripts/Elevador.js`, `Scripts/RegrasElevador.js` | Anda entre paragens só enquanto alguém ou uma caixa segura o botão. Move-se no `fixedUpdate`, como o resto da física |
+| Cronómetro `?tempo` | `Scripts/Nivel.js` | Prova o minuto do enunciado. Só soma o tempo em que o jogo corre |
 | Porta a abrir | `Prefabs/porta.js`, `Scripts/Regras.js` | O collider continua a ser ligado em `fixedUpdate`. A subida das metades corre em `update`, porque é desenho |
 
 ## Erros corrigidos na sala base
@@ -112,3 +116,9 @@ A comparação encontrou estes problemas no código anterior à fase 2.
 | A personagem colava às paredes | Empurrar uma parede no ar quase anulava a queda | Atrito 0, com a regra do mínimo |
 | O score era gravado, mas nada o contava nem mostrava | Código sem efeito | O `ScoreManager` da ficha 4 conta as fichas e mostra-as no HUD |
 | A derrota voltava sempre ao nível 1 | Com dois níveis, morrer no Exame recomeçava o jogo todo | O nível atual fica guardado no `localStorage` |
+
+## Erro corrigido em 2026-11-30
+
+| Problema | Consequência | Correção |
+| --- | --- | --- |
+| As imagens e os sons usavam `assets/…` relativo à página | Desde que as páginas passaram para `scenes/`, os níveis pediam `scenes/assets/…` e não arrancavam | `carregarTextura` e `Sons.js` acrescentam `../` num só sítio |

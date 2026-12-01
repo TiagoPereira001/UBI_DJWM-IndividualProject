@@ -6,7 +6,8 @@ export const PIXEIS_POR_UNIDADE = 100;
 // Os tiles têm 70 píxeis de lado, por isso cada um ocupa 0,7 unidades.
 const LADO_TILE = 0.7;
 
-const loader = new THREE.TextureLoader();
+// As páginas estão em scenes/ e o public/assets fica um nível acima.
+const loader = new THREE.TextureLoader().setPath("../");
 const texturasCarregadas = new Map();
 
 /**

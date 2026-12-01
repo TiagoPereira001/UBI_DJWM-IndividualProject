@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aulas · sala 2 | tens que programar</title>
+    <link rel="stylesheet" href="../assets/Fonts/fonts.css" />
+  </head>
+  <body>
+    <div id="hud">
+      <div class="hud-bloco">
+        <strong id="nomeNivel">Aulas · sala 2</strong>
+      </div>
+      <div class="hud-bloco">
+        <span class="dica"><kbd>Esc</kbd> pausa</span>
+        <span id="marcaJava" class="marca java"><img src="../assets/Sprites/Icons/java.png" alt="Java"></span>
+        <span id="marcaMatematica" class="marca matematica"><img src="../assets/Sprites/Icons/matematica.png" alt="Matemática"></span>
+      </div>
+    </div>
+    <div id="pausa" hidden>
+      <div class="modal modal-pausa">
+        <h2>Pausa</h2>
+        <button id="btnContinuar" class="btn-primario" type="button">Continuar</button>
+        <button id="btnRepetirPausa" type="button">Repetir a cadeira</button>
+        <button id="btnMapaPausa" type="button">Mapa</button>
+        <button id="btnMenuPausa" type="button">Voltar ao menu</button>
+      </div>
+    </div>
+    <div id="desafio" hidden>
+      <div class="modal">
+        <div id="desafioTopo">
+          <p id="desafioQuem"></p>
+          <span id="desafioTentativas"></span>
+        </div>
+        <h2 id="desafioPergunta"></h2>
+        <div id="desafioOpcoes" class="opcoes"></div>
+        <p id="desafioAviso" role="alert"></p>
+      </div>
+    </div>
+    <script type="module" src="/src/Scenes/level1b.js"></script>
+  </body>
+</html>

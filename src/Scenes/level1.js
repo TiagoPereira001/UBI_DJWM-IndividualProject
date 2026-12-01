@@ -1,120 +1,95 @@
-// Cena do nível 1, Aulas. Templo com faixas, duas provas por personagem,
-// alavanca a abrir o caminho do botão TPC, e uma caixa na sala final.
-import { criarBotao } from "../Prefabs/botao.js";
-import { criarCaixa } from "../Prefabs/caixa.js";
-import { faixa, limites, macico, montarTemplo, muro } from "../Prefabs/construcao.js";
+// Aulas, sala 1: Laboratório (Java, à esquerda) e Teóricas (Matemática, à direita).
+// Ensina o salto, o elemento de cada um, as placas, as alavancas e os alçapões.
+// Dois andares de cada corredor são alçapões: cai-se em cima da tampa e é preciso ir
+// à alavanca da outra ponta para a abrir. As alavancas do meio abrem o corredor do outro,
+// por isso os dois avançam à vez. A porta só abre com as três fichas `classes`.
+import { ANDARES, SALA, andar, faixa, laje, muro, tampa } from "../Prefabs/construcao.js";
 import { criarFicha } from "../Prefabs/ficha.js";
-import { criarFundo } from "../Prefabs/fundo.js";
-import { criarPersonagem } from "../Prefabs/personagem.js";
-import { criarPorta } from "../Prefabs/porta.js";
-import { criarNivel, iniciarCiclo } from "../Scripts/Nivel.js";
-import { Player } from "../Scripts/Player.js";
+import { Desafio } from "../Scripts/Desafio.js";
+import { iniciarCiclo } from "../Scripts/Nivel.js";
 import { RegrasAulas } from "../Scripts/RegrasAulas.js";
 import { ScoreManager } from "../Scripts/ScoreManager.js";
-import { Desafio, criarPlaca } from "../Scripts/Desafio.js";
-import { Alavanca, criarAlavanca } from "../Scripts/Alavanca.js";
-import { perguntaParaPlaca } from "../Scripts/Perguntas.js";
+import { criarAlavancaPara, criarDupla, criarPortas, criarProva, prepararSala } from "./sala.js";
 import "./hud.css";
 
-const ICONE_JAVA = "assets/Sprites/Icons/java.png";
-const ICONE_MATEMATICA = "assets/Sprites/Icons/matematica.png";
-
-const nivel = await criarNivel();
+const [A0, A1, A2, A3] = ANDARES;
+const nivel = await prepararSala(0x8d7b62);
 const { fisica, mundo, chao } = nivel;
+const { java, matematica, scripts } = await criarDupla(nivel, [-9.8, A0 + 0.55], [9.8, A0 + 0.55]);
+const ambos = [java, matematica];
 
-mundo.add(await criarFundo(0x8d7b62));
-await limites(fisica, chao, mundo);
+// ---------- Laboratório (Java) ----------
+await andar(fisica, chao, "LabA0", -1, A0, "dentro");
+const provaJava = await criarProva(nivel, "Java", "java", -7.6, -6.4, A0);
+await faixa(fisica, mundo, "LabAgua0", -3.5, A0, 0.6, "agua");
 
-await montarTemplo(fisica, chao, new Set(["6_0", "6_2"]));
+await laje(fisica, chao, "LabA1", -10.7, -1.6, A1);
+const tampaLab1 = await tampa(fisica, mundo, "TampaLab1", -1.6, -0.1, A1);
+await faixa(fisica, mundo, "LabAgua1", -4.0, A1, 0.6, "agua");
 
-// Faixas no meio do caminho: o dono tem de saltar; a placa nunca fica em cima.
-await faixa(fisica, mundo, "FogoLaje", -2.6, 3.3, 0.7, "fogo");
-await faixa(fisica, mundo, "AguaLaje", 1.15, 1.8, 0.65, "agua");
-await faixa(fisica, mundo, "FogoLaje2", 2.6, -1.2, 0.7, "fogo");
-await faixa(fisica, mundo, "AguaLaje2", -1.7, -2.7, 0.6, "agua");
-await faixa(fisica, mundo, "AguaTopo", -6.2, 4.8, 0.55, "agua");
-await faixa(fisica, mundo, "FogoMeio", 7.2, 0.3, 0.55, "fogo");
+await andar(fisica, chao, "LabA2", -1, A2, "fora");
+const muroLab2 = await muro(fisica, mundo, "MuroLab2", -3.0, A2);
+await faixa(fisica, mundo, "LabFogo2", -5.5, A2, 1.2, "fogo");
+await faixa(fisica, mundo, "LabAgua2", -7.5, A2, 0.6, "agua");
 
-// Primeiro bloqueio: cada um resolve a sua placa cedo no percurso.
-const muroJava1 = await muro(fisica, mundo, "MuroJava1", -1.0, 4.8);
-criarPlaca(fisica, mundo, "PlacaJava1", -2.4, 4.8, "desafio-java-1", 0xd64545, 1);
-const muroMat1 = await muro(fisica, mundo, "MuroMat1", 1.0, 3.3);
-criarPlaca(fisica, mundo, "PlacaMat1", 2.4, 3.3, "desafio-mat-1", 0x2a9d8f, 1);
+await laje(fisica, chao, "LabA3", -9.2, -0.1, A3);
+const tampaLab3 = await tampa(fisica, mundo, "TampaLab3", -10.7, -9.2, A3);
+await faixa(fisica, mundo, "LabAgua3", -3.0, A3, 0.6, "agua");
 
-// Segundo bloqueio, mais abaixo (como antes).
-const muroJava2 = await muro(fisica, mundo, "MuroJava2", 3.7, 1.8);
-criarPlaca(fisica, mundo, "PlacaJava2", 2.5, 1.8, "desafio-java-2", 0xd64545, 1);
-const muroMat2 = await muro(fisica, mundo, "MuroMat2", -3.95, -2.7);
-criarPlaca(fisica, mundo, "PlacaMat2", -2.9, -2.7, "desafio-mat-2", 0x2a9d8f, 1);
+// ---------- Teóricas (Matemática) ----------
+await andar(fisica, chao, "TeoA0", 1, A0, "dentro");
+const provaMat = await criarProva(nivel, "Mat", "matematica", 7.6, 6.4, A0);
+await faixa(fisica, mundo, "TeoFogo0", 3.5, A0, 0.6, "fogo");
 
-await macico(fisica, chao, "SalaFinal", 0, -5.15, 20.4, 0.5);
+await laje(fisica, chao, "TeoA1", 1.6, 10.7, A1);
+const tampaTeo1 = await tampa(fisica, mundo, "TampaTeo1", 0.1, 1.6, A1);
+await faixa(fisica, mundo, "TeoFogo1", 4.0, A1, 0.6, "fogo");
 
-// O botão TPC fica atrás de um muro: a alavanca (no alto) abre-o.
-const muroBotao = await muro(fisica, mundo, "MuroBotao", -5.4, -5.15);
-const alavancaMesh = criarAlavanca(fisica, mundo, "AlavancaAulas", 6.5, 3.3, "alavanca-aulas");
-const portao = await muro(fisica, mundo, "Portao", 4.2, -5.15);
-const botaoTPC = await criarBotao(fisica, "BotaoTPC", -3.6, -5.15, 1, "botao-tpc");
-mundo.add(botaoTPC);
-await criarCaixa(fisica, mundo, "CaixaAulas", 6.8, -5.15);
+await andar(fisica, chao, "TeoA2", 1, A2, "fora");
+const muroTeo2 = await muro(fisica, mundo, "MuroTeo2", 3.0, A2);
+await faixa(fisica, mundo, "TeoAgua2", 5.5, A2, 1.2, "agua");
+await faixa(fisica, mundo, "TeoFogo2", 7.5, A2, 0.6, "fogo");
 
+await laje(fisica, chao, "TeoA3", 0.1, 9.2, A3);
+const tampaTeo3 = await tampa(fisica, mundo, "TampaTeo3", 9.2, 10.7, A3);
+await faixa(fisica, mundo, "TeoFogo3", 3.0, A3, 0.6, "fogo");
+
+// ---------- Alavancas ----------
+const alavancas = [
+  // Cada um abre o seu alçapão na outra ponta do andar.
+  criarAlavancaPara(nivel, "Lab1", -10.2, A1, tampaLab1, ambos),
+  criarAlavancaPara(nivel, "Lab3", -0.6, A3, tampaLab3, ambos),
+  criarAlavancaPara(nivel, "Teo1", 10.2, A1, tampaTeo1, ambos),
+  criarAlavancaPara(nivel, "Teo3", 0.6, A3, tampaTeo3, ambos),
+  // Revezamento: a Matemática abre o andar 2 do Java, e ele abre o dela.
+  criarAlavancaPara(nivel, "AbreLab", 8.5, A1, muroLab2, ambos),
+  criarAlavancaPara(nivel, "AbreTeo", -5.0, A3, muroTeo2, ambos),
+];
+
+// ---------- Fichas e sala de baixo ----------
 mundo.add(
-  await criarFicha(fisica, "class Main", -6.0, 4.8 + 0.55),
-  await criarFicha(fisica, "class Aluno", 4.5, 1.8 + 0.55),
-  await criarFicha(fisica, "class Exame", -4.7, -2.7 + 0.55),
+  await criarFicha(fisica, "class Main", -6.0, A1 + 0.55),
+  await criarFicha(fisica, "class Aluno", 6.0, A1 + 0.55),
+  await criarFicha(fisica, "class Exame", 0, SALA + 0.55),
 );
 
-const portaJava = await criarPorta(fisica, "PortaJava", 8.4, -5.15 + 0.7, "porta-java", ICONE_JAVA, 0xd64545);
-const portaMatematica = await criarPorta(
-  fisica,
-  "PortaMatematica",
-  0.4,
-  -5.15 + 0.7,
-  "porta-matematica",
-  ICONE_MATEMATICA,
-  0x2a9d8f,
-);
-mundo.add(portaJava, portaMatematica);
+await laje(fisica, chao, "Sala", -10.7, 10.7, SALA);
+const { portaJava, portaMatematica } = await criarPortas(nivel, [7.6, SALA], [-7.6, SALA]);
 
-const java = await criarPersonagem(fisica, "Java", -9.2, 4.8 + 0.55, "java");
-const matematica = await criarPersonagem(fisica, "Matematica", -7.5, 4.8 + 0.55, "matematica");
-mundo.add(java, matematica);
-
-const javaScript = new Player(java, "Java", "JumpJava");
-const matematicaScript = new Player(matematica, "Matematica", "JumpMatematica");
 const regras = new RegrasAulas({
   fisica,
   java,
   matematica,
   portaJava,
   portaMatematica,
-  botaoTPC,
-  portao,
+  fichas: 3,
   cenaAtual: "level1",
-  proximaCena: "aulasconcluidas",
+  proximaCena: "level1b",
 });
-
-const desafio = new Desafio({
-  fisica,
-  java,
-  matematica,
-  perguntas: [
-    perguntaParaPlaca({ tag: "desafio-java-1", dono: "java", muro: muroJava1 }, "java"),
-    perguntaParaPlaca({ tag: "desafio-java-2", dono: "java", muro: muroJava2 }, "java"),
-    perguntaParaPlaca({ tag: "desafio-mat-1", dono: "matematica", muro: muroMat1 }, "matematica"),
-    perguntaParaPlaca({ tag: "desafio-mat-2", dono: "matematica", muro: muroMat2 }, "matematica"),
-  ],
-});
-
-const alavanca = new Alavanca({
-  fisica,
-  pessoas: [java, matematica],
-  tag: "alavanca-aulas",
-  alvo: muroBotao,
-  alavanca: alavancaMesh,
-});
+const desafio = new Desafio({ fisica, java, matematica, perguntas: [provaJava, provaMat] });
 
 iniciarCiclo(
   nivel,
-  [javaScript, matematicaScript, regras, desafio, alavanca, new ScoreManager(document.querySelector("#scoreValue"))],
-  [javaScript, matematicaScript],
+  [...scripts, regras, desafio, ...alavancas, new ScoreManager(document.querySelector("#scoreValue"))],
+  scripts,
 );

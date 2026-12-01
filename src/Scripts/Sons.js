@@ -18,7 +18,8 @@ const sons = {};
  * @param {keyof typeof CAMINHOS} nome nome do som
  */
 export function tocar(nome) {
-  sons[nome] ??= new Audio(CAMINHOS[nome]);
+  // As páginas estão em scenes/ e o public/assets fica um nível acima.
+  sons[nome] ??= new Audio(`../${CAMINHOS[nome]}`);
   sons[nome].currentTime = 0;
   sons[nome].play().catch(() => {});
 }
