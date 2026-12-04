@@ -1,0 +1,687 @@
+% Apresentação do projeto individual «tens que programar» (DJWM, UBI).
+% Compilar com XeLaTeX (ou: tectonic apresentacao.tex). As imagens estão em img/.
+\documentclass[aspectratio=169,10pt]{beamer}
+% 15 slides: o jogo, a arquitetura e as partes do código mais importantes, cada uma com o porquê.
+
+\usepackage{fontspec}
+\usepackage[sfdefault]{FiraSans}
+\usepackage{FiraMono}
+\usepackage[portuguese,shorthands=off]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+% ---------- Paleta do jogo (public/assets/Fonts/fonts.css) ----------
+\definecolor{fundo}{HTML}{14171F}
+\definecolor{cartao}{HTML}{1E2430}
+\definecolor{cartaoB}{HTML}{262D3B}
+\definecolor{texto}{HTML}{F3EFE6}
+\definecolor{suave}{HTML}{CFC9BC}
+\definecolor{destaque}{HTML}{F0D98A}
+\definecolor{java}{HTML}{D64545}
+\definecolor{javaclaro}{HTML}{F28B8B}
+\definecolor{mat}{HTML}{2A9D8F}
+\definecolor{matclaro}{HTML}{67D9CA}
+\definecolor{codigo}{HTML}{0F1218}
+\definecolor{azul}{HTML}{4F7CA8}
+
+% ---------- Tema escuro, à maneira dos ecrãs do jogo ----------
+\setbeamercolor{background canvas}{bg=fundo}
+\setbeamercolor{normal text}{fg=texto,bg=fundo}
+\setbeamercolor{frametitle}{fg=texto,bg=fundo}
+\setbeamercolor{title}{fg=texto}
+\setbeamercolor{subtitle}{fg=destaque}
+\setbeamercolor{author}{fg=suave}
+\setbeamercolor{institute}{fg=suave}
+\setbeamercolor{date}{fg=suave}
+\setbeamercolor{structure}{fg=destaque}
+\setbeamercolor{alerted text}{fg=destaque}
+\setbeamercolor{itemize item}{fg=destaque}
+\setbeamercolor{itemize subitem}{fg=suave}
+\setbeamercolor{enumerate item}{fg=destaque}
+\setbeamercolor{block title}{fg=fundo,bg=destaque}
+\setbeamercolor{block body}{fg=texto,bg=cartao}
+\setbeamercolor{section in toc}{fg=texto}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\scriptsize$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2ex}{\tiny$\blacktriangleright$}}
+\setbeamertemplate{blocks}[rounded]
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.55em}%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=1.1em]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+    \ifx\insertframesubtitle\@empty\else\\[-0.1em]{\normalsize\color{suave}\insertframesubtitle}\fi
+  \end{beamercolorbox}%
+  \vspace*{-0.3em}%
+  {\hspace*{1.1em}\color{destaque}\rule{2.2em}{2pt}}%
+}
+
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{%
+    \hspace*{1.1em}{\scriptsize\color{suave}tens que programar \,·\, DJWM \,·\, UBI}%
+    \hfill
+    {\scriptsize\color{destaque}\insertframenumber/\inserttotalframenumber}\hspace*{1.1em}}%
+  \vspace*{0.6em}}
+
+% ---------- Código ----------
+\lstdefinelanguage{JS}{
+  keywords={async,await,break,case,catch,class,const,continue,default,do,else,export,extends,false,for,function,if,import,in,instanceof,let,new,null,of,return,static,super,switch,this,throw,true,try,typeof,undefined,var,while,from},
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]',
+  morestring=[b]`,
+  sensitive=true
+}
+\lstset{
+  language=JS,
+  basicstyle=\ttfamily\fontsize{6.4}{7.5}\selectfont\color{texto},
+  keywordstyle=\color{destaque}\bfseries,
+  commentstyle=\color{suave}\itshape,
+  stringstyle=\color{matclaro},
+  backgroundcolor=\color{codigo},
+  frame=single,
+  rulecolor=\color{cartaoB},
+  framesep=4pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=2,
+  upquote=true
+}
+\newcommand{\cod}[1]{\leavevmode{\ttfamily\color{destaque}#1}}
+\newcommand{\jv}[1]{\leavevmode{\color{javaclaro}\bfseries#1}}
+\newcommand{\mt}[1]{\leavevmode{\color{matclaro}\bfseries#1}}
+\newcommand{\ficheiro}[1]{\leavevmode{\ttfamily\footnotesize\color{suave}#1}}
+
+% Imagem com moldura fina, como os cartões do jogo
+\newcommand{\captura}[2][\linewidth]{%
+  \begin{tikzpicture}
+    \node[inner sep=0pt] (img) {\includegraphics[width=#1]{#2}};
+    \draw[cartaoB,line width=1pt,rounded corners=2pt] (img.south west) rectangle (img.north east);
+  \end{tikzpicture}}
+
+\newenvironment{porque}{\begin{block}{Porquê assim?}\scriptsize}{\end{block}}
+\newcommand{\amostra}[2]{\tikz\fill[#1,rounded corners=2pt] (0,0) rectangle (0.9,0.45);\,{\footnotesize #2}\\[0.15em]}
+
+% Tabelas
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{tens que programar}
+\subtitle{Jogo 2D de plataformas a dois, em Three.js e Rapier}
+\author{Tiago Pereira \,·\, n.º 55019}
+\institute{Desenvolvimento de Jogos Web e Móveis \,·\, 3.º ano, Informática Web, Móvel e na Nuvem\\Universidade da Beira Interior \,·\, Docente: Nuno Carapito}
+\date{dezembro de 2026}
+
+\begin{document}
+
+% ===================================================================== 1
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[opacity=0.18,inner sep=0] at (current page.center)
+      {\includegraphics[width=\paperwidth]{img/level1.png}};
+    \fill[fundo,opacity=0.55] (current page.south west) rectangle (current page.north east);
+  \end{tikzpicture}
+  \centering\vfill
+  \includegraphics[height=1.3cm]{img/sprites/Java_idle.png}\hspace{0.6em}%
+  \includegraphics[height=1.3cm]{img/sprites/Matematica_idle.png}\\[0.6em]
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\\[0.3em]
+  {\large\color{destaque}\insertsubtitle}\\[1.4em]
+  {\color{texto}\insertauthor}\\[0.4em]
+  {\footnotesize\color{suave}\insertinstitute}\\[0.6em]
+  {\footnotesize\color{suave}\insertdate}
+  \vfill
+\end{frame}
+
+% ===================================================================== 2
+\begin{frame}{O jogo}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \small
+    \begin{itemize}
+      \item Plataformas 2D \textbf{a dois no mesmo teclado}: \jv{Java} (A, D, W) morre na água, \mt{Matemática} (setas) morre no fogo.
+      \item Os dois têm de chegar à sua porta. Quem cai num buraco \cod{null} também morre.
+      \item Os puzzles são ideias de POO: \cod{null}, \cod{new}, referências, \cod{timeout}, \cod{implements}.
+      \item Placas com perguntas de Java e de Matemática (60, sorteadas). A 2.ª resposta errada repete a sala.
+    \end{itemize}
+    \vspace{0.3em}
+    \scriptsize
+    \begin{tabularx}{\linewidth}{@{}l L r@{}}
+      \toprule
+      Nível & Mecânicas (2 salas) & Tempo \\
+      \midrule
+      Aulas & fichas \cod{classes}, alçapões, caixa em \cod{submeterTPC()} & 66,4\,s \\
+      Exame & pontes \cod{p}/\cod{q}, \cod{e = new Elevador()} & 69,5\,s \\
+      Recurso & ponte \cod{r}, escada \cod{s}, \cod{timeout}, 2 caixas & 99,6\,s \\
+      \bottomrule
+    \end{tabularx}
+    \column{0.5\textwidth}
+    \captura{img/level1.png}\\[0.4em]
+    \captura[0.49\linewidth]{img/desafio.png}\hfill\captura[0.49\linewidth]{img/derrota.png}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 3
+\begin{frame}[fragile]{Arquitetura: a estrutura das fichas 2 a 5}
+  \begin{columns}[T]
+    \column{0.42\textwidth}
+\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize\color{texto}]
+scenes/        1 pagina HTML por cena (15)
+public/assets  Sprites, Sounds, Fonts
+src/
+  Animation/   idle, run, jump
+  Materials/   criarSprite, retangulo
+  Prefabs/     objeto grafico + collider
+  Scenes/      codigo de cada pagina
+  Scripts/     comportamento (start,
+               update, fixedUpdate)
+vite.config.js lista das 15 paginas
+\end{lstlisting}
+    \footnotesize
+    Three.js 0.187 (desenho) \,·\, Rapier 2D 0.21 (física) \,·\, lil-gui (Inspector) \,·\, Vite 8 (build)
+    \column{0.55\textwidth}
+    \small
+    \begin{itemize}
+      \item \textbf{Cena = página HTML.} Mudar de cena é mudar de página:
+\begin{lstlisting}
+loadScene(nome) { window.location.href = `${nome}.html`; }
+\end{lstlisting}
+      \item O que passa entre páginas vai no \cod{localStorage}: sala atual (para «Repetir a cadeira»), fichas, salas concluídas no mapa.
+      \item \textbf{Prefab} = função que cria o objeto Three.js e lhe junta o collider (\cod{criarPersonagem}, \cod{criarPorta}, \cod{criarBotao}...).
+      \item \textbf{Script} = classe com \cod{start}, \cod{update}, \cod{fixedUpdate}, como os componentes da Unity nas fichas.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 4
+\begin{frame}[fragile]{Como se monta uma sala}
+  \framesubtitle{\ficheiro{src/Scenes/level2b.js} (Exame, sala 2), resumido}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+\begin{lstlisting}
+// 1) cena, fundo e paredes
+const nivel = await prepararSala(0x627080);
+// 2) Java e Matematica, cada um com o seu script Player
+const { java, matematica, scripts } = await criarDupla(nivel, /* posicoes */);
+
+// 3) cenario: andares, agua, botoes, caixa, elevador
+await andar(fisica, chao, "LabA0", -1, A0, "dentro");
+await faixa(fisica, mundo, "LabAgua0", -3.5, A0, 0.6, "agua");
+const botaoE1 = await criarBotao(fisica, "BotaoE1", 7.3, A1, 1, "botao-e");
+const caixa = await criarCaixa(fisica, mundo, "Caixa", 3.4, A1);
+const elevador = new Elevador(plataforma, [SALA, A1, A0]);
+
+// 4) regras desta sala (subclasse de Regras)
+const regras = new RegrasElevador({ fisica, java, matematica,
+  elevador, caixas: [caixa], /* portas, botoes... */ });
+
+iniciarCiclo(nivel, [...scripts, regras, elevador, desafio, ...alavancas], scripts);
+\end{lstlisting}
+    \column{0.35\textwidth}
+    \footnotesize
+    \begin{itemize}
+      \item Cada sala segue os mesmos 4 passos: \textbf{preparar} a cena, \textbf{criar} as personagens, \textbf{construir} o cenário, \textbf{escolher} as regras.
+      \item O que é igual nas 6 salas está em \ficheiro{sala.js} e \ficheiro{construcao.js}: cada \ficheiro{levelN.js} só tem as coordenadas da sua sala.
+      \item \cod{iniciarCiclo} recebe a lista de scripts e chama-os a todos em cada frame.
+    \end{itemize}
+    \begin{porque}
+      Com 6 salas, repetir o arranque em cada ficheiro dava centenas de linhas iguais.
+    \end{porque}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 5
+\begin{frame}[fragile]{Ciclo de jogo com passo fixo}
+  \framesubtitle{\ficheiro{src/Scripts/Nivel.js}}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+\begin{lstlisting}
+const PASSO_FIXO = 1 / 50; // 50 vezes por segundo (ficha 2)
+renderer.setAnimationLoop((agora) => {
+  const dt = Math.min((agora - tempoAnterior) / 1000, 0.1);
+  tempoAnterior = agora;
+
+  // pausa ou pergunta aberta: so desenha, nao avanca
+  if (pausa.ativa || scripts.some((s) => s.parado)) {
+    renderer.render(scene, camera);
+    return;
+  }
+  for (const script of scripts) script.update?.(dt);   // 1x por frame
+  acumulador += dt;
+  while (acumulador >= PASSO_FIXO) {
+    for (const script of scripts) script.fixedUpdate?.();
+    fisica.step(eventos);
+    handleCollisions(fisica, eventos);
+    acumulador -= PASSO_FIXO;
+  }
+  syncPhysics(scene);              // fisica -> graficos
+  renderer.render(scene, camera);
+});
+\end{lstlisting}
+    \column{0.35\textwidth}
+    \footnotesize
+    \begin{itemize}
+      \item \cod{update(dt)}: 1 vez por frame. Lê o teclado e trata do desenho (animação, porta).
+      \item \cod{fixedUpdate()}: em passos de 0,02\,s. Movimento e regras.
+      \item O acumulador guarda o tempo que sobra para o frame seguinte.
+      \item \cod{script.update?.()}: só chama se o script tiver o método.
+    \end{itemize}
+    \begin{porque}
+      Com passo fixo, a física é igual a 60\,Hz ou a 144\,Hz. O \cod{dt} fica limitado a 0,1\,s para uma aba em segundo plano não fazer as personagens saltar através do chão.
+    \end{porque}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 6
+\begin{frame}[fragile]{Física: ligar o Three.js ao Rapier}
+  \framesubtitle{\ficheiro{src/Scripts/Physics.js}: as funções «Add Component» das fichas 2 e 4}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+\begin{lstlisting}
+const objetosPorCollider = new Map(); // collider -> objeto
+export function addRigidbody(fisica, objeto, massa = 1, trancarRotacao = false) {
+  const descricao = RAPIER.RigidBodyDesc.dynamic()
+    .setTranslation(objeto.position.x, objeto.position.y)
+    .setAdditionalMass(massa);
+  if (trancarRotacao) descricao.lockRotations(); // nao tomba
+  const corpo = fisica.createRigidBody(descricao);
+  objeto.userData.rigidBody = corpo; // guarda o corpo
+  return corpo;
+}
+// syncPhysics: depois de cada passo, fisica -> desenho
+export function syncPhysics(cena) {
+  cena.traverse((objeto) => {
+    const corpo = objeto.userData.rigidBody;
+    if (!corpo) return;
+    const posicao = corpo.translation();
+    objeto.position.x = posicao.x;
+    objeto.position.y = posicao.y;
+    objeto.rotation.z = corpo.rotation();
+  });
+}
+\end{lstlisting}
+    \column{0.35\textwidth}
+    \footnotesize
+    \begin{itemize}
+      \item Dois mundos: o \textbf{Three.js} só desenha, o \textbf{Rapier} só calcula. O objeto guarda o seu corpo em \cod{userData}.
+      \item \cod{addBoxCollider} mede a imagem com \cod{Box3} e cria a caixa à medida; com \cod{isTrigger} é um sensor (água, botão, porta).
+      \item O \cod{Map} serve para, num toque, saber que objeto é que foi tocado.
+    \end{itemize}
+    \begin{porque}
+      Rotação trancada: senão a personagem tombava. Personagens num grupo de colisão próprio: passam uma pela outra e nunca ficam trancadas.
+    \end{porque}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 7
+\begin{frame}[fragile]{Personagem: input, movimento e salto}
+  \framesubtitle{\ficheiro{src/Scripts/Player.js} e \ficheiro{src/Scripts/Input.js}}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+\begin{lstlisting}
+update(dt) {
+  this.#horizontal = Input.getAxis(this.eixo);    // -1, 0, 1
+  this.#grounded = estaApoiado(/* ... */, "platform");
+
+  // so conta o instante em que a tecla foi premida
+  const salto = Input.getButton(this.botaoSalto);
+  if (salto && !this.#jumpPressed && this.#grounded) {
+    this.#playerRb.applyImpulse({ x: 0, y: this.jumpPower }, true);
+    tocar("salto");
+  }
+  this.#jumpPressed = salto;
+  /* ... animacao ... */
+}
+
+fixedUpdate() {          // movimento no passo fixo
+  this.#playerRb.setLinvel({
+    x: this.#horizontal * this.movementSpeed,
+    y: this.#playerRb.linvel().y }, true);
+}
+\end{lstlisting}
+    \column{0.35\textwidth}
+    \footnotesize
+    \begin{itemize}
+      \item Corpo \textbf{dinâmico}, como nas fichas: anda com \cod{setLinvel}, salta com \cod{applyImpulse}.
+      \item Input no \cod{update} (não se perdem teclas); movimento no \cod{fixedUpdate} (igual em qualquer PC). A velocidade vertical fica a da física.
+      \item Duas instâncias da mesma classe \cod{Player}: \cod{getAxis("Java")} lê A/D, \cod{getAxis("Matematica")} lê as setas.
+    \end{itemize}
+    \begin{porque}
+      \textbf{Sem salto duplo} (a ficha 5 tem): o salto chega a \textasciitilde4 unidades e o buraco \cod{null} tem 4,6. Com dois saltos passava-se sem a ajuda do outro.
+    \end{porque}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 8
+\begin{frame}[fragile]{Só se salta do chão, não da parede}
+  \framesubtitle{\ficheiro{estaApoiado}, em \ficheiro{src/Scripts/Physics.js}}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+\begin{lstlisting}
+export function estaApoiado(fisica, objeto, tag) {
+  const collider = objeto.userData.collider;
+  let apoiado = false;
+  fisica.contactPairsWith(collider, (outro) => {
+    // so contam objetos com a tag "platform"
+    if (objetosPorCollider.get(outro.handle)
+          ?.userData.tag !== tag) return;
+    fisica.contactPair(collider, outro,
+      (contacto, trocados) => {
+        // normal: direcao em que o contacto empurra
+        const normalY = trocados
+          ? contacto.normal().y
+          : -contacto.normal().y;
+        if (contacto.numContacts() > 0 && normalY > 0.5)
+          apoiado = true;
+      });
+  });
+  return apoiado;
+}
+\end{lstlisting}
+    \column{0.35\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+      \fill[cartaoB] (0,0) rectangle (5,0.4);
+      \fill[cartaoB] (5,0) rectangle (5.4,3);
+      \fill[java] (0.8,0.4) rectangle (1.4,1.3);
+      \draw[-{Stealth},thick,matclaro] (1.1,1.35) -- (1.1,2.1);
+      \node[font=\scriptsize,matclaro,align=center] at (1.1,2.5) {chão\\$n_y = 1$ \checkmark};
+      \fill[java] (4.4,1.6) rectangle (5,2.5);
+      \draw[-{Stealth},thick,javaclaro] (4.35,2.05) -- (3.6,2.05);
+      \node[font=\scriptsize,javaclaro,align=center] at (3.4,1.2) {parede\\$n_y = 0$ \texttimes};
+    \end{tikzpicture}
+    \vspace{0.4em}
+    \begin{porque}
+      A ficha 5 marca o chão no \cod{onCollisionEnter}. Assim, encostado a uma parede contava como chão, e quem saía da plataforma a andar ainda saltava no ar. Aqui pergunta-se a cada frame e só vale um contacto que empurra \textbf{para cima}.
+    \end{porque}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 9
+\begin{frame}[fragile]{Regras do nível com herança}
+  \framesubtitle{\ficheiro{src/Scripts/Regras.js} e as subclasses}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+\begin{lstlisting}
+export class Regras {
+  fixedUpdate() {
+    // Set com as tags das zonas em que cada um toca
+    const toquesJava = this.#etiquetasDe(this.java);
+    const toquesMatematica = this.#etiquetasDe(this.matematica);
+    const devemAbrir = this.atualizarPuzzle(
+      toquesJava, toquesMatematica, toquesCaixas);
+    if (devemAbrir && !this.#portasAbertas) this.#abrirPortas();
+
+    const javaMorre = toquesJava.has("agua") || toquesJava.has("vazio");
+    /* ... se alguem morre: som e pagina de derrota ... */
+    if (toquesJava.has("porta-java") && toquesMatematica.has("porta-matematica"))
+      SceneManager.loadScene(this.proximaCena);
+  }
+  atualizarPuzzle() { return true; } // as subclasses substituem
+}
+\end{lstlisting}
+    \column{0.35\textwidth}
+    \footnotesize
+    \begin{itemize}
+      \item \cod{Regras}: o que é comum (mortes, vitória, portas).
+      \item 4 subclasses (\cod{RegrasAulas}, \cod{RegrasExame}, \cod{RegrasRecurso}, \cod{RegrasElevador}) só escrevem o seu puzzle em \cod{atualizarPuzzle}.
+      \item Cada zona tem uma \emph{tag} (\cod{"agua"}, \cod{"botao-p"}...): as regras só perguntam \cod{has()}.
+    \end{itemize}
+    \begin{porque}
+      Sensores lidos com \cod{intersectionPairsWith} a cada passo, e não com eventos: um botão precisa de saber se \emph{continua} premido, não só o instante em que foi tocado.
+    \end{porque}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 10
+\begin{frame}[fragile]{\texttt{null} e \texttt{new} no jogo}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+\begin{lstlisting}
+// Physics.js: o que e null nao se ve nem se pisa
+export function definirAtivo(objeto, ativo) {
+  objeto.visible = ativo;
+  objeto.userData.collider.setEnabled(ativo);
+}
+
+// RegrasExame: a ponte p existe enquanto
+// a Matematica esta em cima do botao p
+#segurarNew(ponte, botao, premido) {
+  definirAtivo(ponte, premido);
+  this.pintarBotao(botao, premido);
+}
+
+// RegrasAulas: a Matematica OU a caixa seguram o TPC
+const tpcSubmetido =
+  toquesMatematica.has("botao-tpc") ||
+  toquesCaixas.has("botao-tpc");
+definirAtivo(this.portao, !tpcSubmetido);
+\end{lstlisting}
+    \column{0.35\textwidth}
+    \footnotesize
+    \begin{itemize}
+      \item Uma só função liga e desliga pontes, portões, escadas, alçapões e portas.
+      \item Desligar o collider faz a física ignorar o objeto: quem estava em cima cai.
+      \item Por baixo da ponte há um sensor \cod{"vazio"}: quem cai, morre.
+      \item A caixa é um corpo dinâmico como as personagens, por isso o botão lê-a com o mesmo sensor: é uma «variável» que guarda a referência.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 11
+\begin{frame}[fragile]{Elevador e alavancas \texttt{timeout}}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+\begin{lstlisting}
+// Elevador.js: corpo cinematico, posicao vem do codigo
+segurar(ligado) {
+  if (ligado === this.#ligado) return;
+  this.#ligado = ligado;
+  definirAtivo(this.plataforma, ligado);
+  if (ligado) return;
+  this.#y = this.paragens[0]; // volta a null: renasce em baixo
+  /* ... repor sentido e espera ... */
+}
+fixedUpdate() {
+  if (!this.#ligado) return;
+  /* espera em cada paragem, vai e volta */
+  corpo.setNextKinematicTranslation(
+    { x: corpo.translation().x, y: this.#y - MEIA_ALTURA });
+}
+\end{lstlisting}
+    {\footnotesize \textbf{Cinemático} só aqui: sobe sem cair e empurra quem vai em cima. Largado a meio, volta a \cod{null} e quem lá está cai no poço.}
+    \column{0.47\textwidth}
+\begin{lstlisting}
+// Alavanca.js: com duracao, e um timeout
+if (this.#restante > 0) {
+  this.#restante -= this.fisica.timestep;
+  if (this.#restante <= 0)
+    definirAtivo(this.alvo, true);  // fecha
+  return;
+}
+/* ... */
+if (!pisada) return;
+this.usada = true;
+this.#restante = this.duracao;      // 6 s
+definirAtivo(this.alvo, false);     // abre
+\end{lstlisting}
+    \begin{porque}
+      O tempo do \cod{timeout} desconta em passos da física (\cod{timestep}), não com \cod{setTimeout}: assim pára com a pausa e com as perguntas.
+    \end{porque}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 12
+\begin{frame}[fragile]{Perguntas nas placas}
+  \framesubtitle{\ficheiro{src/Scripts/Perguntas.js} e \ficheiro{src/Scripts/Desafio.js}}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+\begin{lstlisting}
+export function sortearPergunta(tema) {
+  const banco = tema === "java" ? JAVA : MATEMATICA;
+  // indices que nao saíram nas ultimas 10 perguntas
+  let indices = banco.map((_, i) => i)
+    .filter((i) => !recentes[tema].includes(i));
+  const escolhido =
+    indices[Math.floor(Math.random() * indices.length)];
+  /* ... guardar em recentes ... */
+
+  // baralhar as opcoes sem perder qual e a certa
+  const pares = base.opcoes.map((texto, i) =>
+    ({ texto, certo: i === base.certa }));
+  const misturados = embaralhar(pares); // Fisher-Yates
+  return { pergunta: base.texto,
+    opcoes: misturados.map((p) => p.texto),
+    certa: misturados.findIndex((p) => p.certo) };
+}
+\end{lstlisting}
+    \column{0.35\textwidth}
+    \footnotesize
+    \begin{itemize}
+      \item 30 perguntas de Java e 30 de Matemática.
+      \item A placa só reage ao dono: vermelha ao Java, verde à Matemática.
+      \item Certa: \cod{definirAtivo(muro, false)}. 2.ª errada: página de derrota.
+      \item Enquanto a pergunta está aberta, \cod{desafio.parado = true} e o ciclo de jogo pára, como na pausa.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 13
+\begin{frame}[fragile]{Animação e HUD}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+\begin{lstlisting}
+// AnimadorPersonagem.js: maquina de estados
+const FRAMES_POR_ESTADO = {
+  idle: ["idle"], run: ["walk1", "walk2"], jump: ["jump"],
+};
+atualizar(estado, horizontal, dt) {
+  if (estado !== this.estado) {      // mudou de estado
+    this.estado = estado; this.#frame = 0;
+  }
+  this.#tempoNoFrame += dt;
+  if (this.#tempoNoFrame >= SEGUNDOS_POR_FRAME) { // 0,12 s
+    this.#tempoNoFrame = 0;
+    this.#frame = (this.#frame + 1) % frames.length;
+  }
+  this.#sprite.material.map = frames[this.#frame];
+  if (horizontal !== 0) this.#sprite.scale.x = horizontal;
+}
+// Player.js escolhe o estado
+if (!this.#grounded) return "jump";
+return this.#horizontal !== 0 ? "run" : "idle";
+\end{lstlisting}
+    \column{0.42\textwidth}
+    \centering
+    \begin{tabular}{cccc}
+      \includegraphics[height=1cm]{img/sprites/Java_idle.png} &
+      \includegraphics[height=1cm]{img/sprites/Java_walk1.png} &
+      \includegraphics[height=1cm]{img/sprites/Java_walk2.png} &
+      \includegraphics[height=1cm]{img/sprites/Java_jump.png} \\
+      {\scriptsize idle} & \multicolumn{2}{c}{\scriptsize run} & {\scriptsize jump}
+    \end{tabular}
+    \raggedright\small
+    \begin{itemize}
+      \item As fichas não ensinam animação: troca-se a textura do plano entre as 4 imagens do pacote; \cod{scale.x = -1} vira a personagem.
+      \item \textbf{HUD} em HTML por cima do canvas (ficha 4): nível e sala, fichas \cod{0/3}, quem está vivo.
+      \item \cod{ScoreManager} \cod{static}: um só contador que qualquer script usa sem referência (ficha 4).
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 14
+\begin{frame}{Visual e assets}
+  \begin{columns}[T]
+    \column{0.42\textwidth}
+    \captura{img/index.png}\\[0.3em]
+    \captura[0.49\linewidth]{img/mapa.png}\hfill\captura[0.49\linewidth]{img/pausa.png}\\[0.3em]
+    {\scriptsize\color{suave}Menu com prova de acesso, mapa com progresso, pausa (Esc). Fontes Space Grotesk e JetBrains Mono, servidas localmente.}
+    \column{0.55\textwidth}
+    \scriptsize
+    \begin{tabularx}{\linewidth}{@{}L L l@{}}
+      \toprule
+      Assets & Autor & Licença \\
+      \midrule
+      Personagens (só a cor da camisola mudou) & Kenney & CC0 \\
+      Chão, água, fogo, portas, botões, moeda & Kenney & CC0 \\
+      6 efeitos sonoros & Kenney & CC0 \\
+      Chávena e calculadora (não é o logo da Oracle) & Delapouite, game-icons.net & CC BY 3.0 \\
+      Space Grotesk, JetBrains Mono & F. Karsten, JetBrains & OFL 1.1 \\
+      \bottomrule
+    \end{tabularx}
+    \vspace{0.4em}
+    \small
+    \begin{itemize}
+      \item \textbf{Nada gerado por IA}: ficheiros de 2013 a 2021, com autor e link em \ficheiro{docs/REFERENCIAS.md} e nos créditos.
+      \item Buracos \cod{null} e blocos lisos são formas do código.
+      \item Sem arte do Fireboy e da Watergirl.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 15
+\begin{frame}{Verificação e requisitos}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          xbar stacked, width=\linewidth, height=3.9cm,
+          bar width=0.42cm, xmin=0, xmax=110,
+          symbolic y coords={Recurso,Exame,Aulas}, ytick=data,
+          axis line style={suave}, tick style={suave},
+          ticklabel style={font=\scriptsize,text=texto},
+          xlabel={segundos num percurso limpo (\texttt{?tempo})},
+          xlabel style={font=\scriptsize,text=suave},
+          legend style={font=\tiny,fill=cartao,draw=cartaoB,text=texto,at={(0.98,0.03)},anchor=south east},
+          /pgf/number format/use comma, nodes near coords, nodes near coords style={font=\tiny,text=fundo},
+          major grid style={cartaoB}, xmajorgrids]
+        \addplot[fill=azul,draw=none] coordinates {(34.0,Aulas) (26.6,Exame) (26.7,Recurso)};
+        \addplot[fill=destaque,draw=none] coordinates {(32.4,Aulas) (42.9,Exame) (72.9,Recurso)};
+        \legend{Sala 1, Sala 2}
+        \draw[java,thick,dashed] (rel axis cs:0.54545,0) -- (rel axis cs:0.54545,1); % 60 s
+      \end{axis}
+    \end{tikzpicture}\\
+    {\scriptsize\color{javaclaro}linha vermelha: 1 minuto pedido no enunciado}
+    \vspace{0.3em}
+    \raggedright\scriptsize
+    \begin{itemize}
+      \item Bot com teclas reais no Chromium; testes negativos: salto sobre \cod{null} morre, largar \cod{e} a meio mata, \cod{timeout} volta a fechar, «Repetir a cadeira» volta à sala certa.
+      \item \cod{?debug}: colliders a verde e Inspector (ficha 2 e 3).
+    \end{itemize}
+    \column{0.47\textwidth}
+    \scriptsize
+    \begin{tabularx}{\linewidth}{@{}L c@{}}
+      \toprule
+      Requisito do enunciado & \\
+      \midrule
+      Three.js + Rapier, estrutura das aulas & \color{mat}\checkmark \\
+      2 níveis $\geq$ 1 min (tem 3) & \color{mat}\checkmark \\
+      Menu, jogo, vitória, derrota, créditos & \color{mat}\checkmark \\
+      2 personagens com idle, run, jump & \color{mat}\checkmark \\
+      HUD e pausa & \color{mat}\checkmark \\
+      Assets da net com licença, sem IA & \color{mat}\checkmark \\
+      Código organizado e comentado & \color{mat}\checkmark \\
+      \cod{npm install} e \cod{npm run dev} sem erros & \color{mat}\checkmark \\
+      \bottomrule
+    \end{tabularx}
+    \vspace{0.8em}
+    \centering
+    {\large\bfseries Programaste bem}\\[0.2em]
+    {\small\color{suave}Obrigado. \,·\, \texttt{\color{destaque}https://jogo.tiago.md}}
+  \end{columns}
+\end{frame}
+
+\end{document}
