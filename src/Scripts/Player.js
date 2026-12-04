@@ -32,6 +32,7 @@ export class Player {
     this.botaoSalto = botaoSalto;
   }
 
+  // O corpo só existe depois de o prefab correr, por isso guarda-se aqui e não no constructor.
   start() {
     this.#playerRb = this.object.userData.rigidBody;
   }
@@ -80,6 +81,7 @@ export class Player {
     icone.rotation.z = Math.sin(this.#tempoIcone * 2) * 0.08;
   }
 
+  // No ar é jump; no chão é run se houver tecla premida, senão idle.
   #escolherAnimacao() {
     if (!this.#grounded) return "jump";
     return this.#horizontal !== 0 ? "run" : "idle";
@@ -90,6 +92,7 @@ export class Player {
     this.#handleMovement();
   }
 
+  // Velocidade horizontal vem do input; a vertical fica a da física (gravidade e salto).
   #handleMovement() {
     this.#playerRb.setLinvel(
       { x: this.#horizontal * this.movementSpeed, y: this.#playerRb.linvel().y },

@@ -2,16 +2,8 @@
 import "./menu.css";
 import { SceneManager } from "../Scripts/SceneManager.js";
 
-function lerSalasConcluidas() {
-  try {
-    const lista = JSON.parse(localStorage.getItem("salasConcluidas") ?? "[]");
-    return new Set(Array.isArray(lista) ? lista : []);
-  } catch {
-    return new Set();
-  }
-}
-
-const concluidas = lerSalasConcluidas();
+// Lista de salas concluídas, gravada em fim.js quando se acaba a sala 2 de um nível.
+const concluidas = new Set(JSON.parse(localStorage.getItem("salasConcluidas") ?? "[]"));
 for (const botao of document.querySelectorAll("#mapa button[data-sala]")) {
   if (!concluidas.has(botao.dataset.sala)) continue;
   botao.classList.add("concluida");

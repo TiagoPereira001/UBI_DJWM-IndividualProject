@@ -44,6 +44,7 @@ export async function criarElemento(fisica, nome, x, y, largura, altura, element
   return prepararZona(fisica, bloco, nome, x, y, elemento);
 }
 
+// Parte comum às zonas: nome, posição, tag e collider sensor.
 function prepararZona(fisica, zona, nome, x, y, tag) {
   zona.name = nome;
   zona.position.set(x, y, 0.5); // à frente do fundo e atrás das plataformas

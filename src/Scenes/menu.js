@@ -11,8 +11,7 @@ const ORDEM = [
 
 let passo = 0;
 let falhas = 0;
-/** @type {{ pergunta: string, opcoes: string[], certa: number } | null} */
-let atual = null;
+let atual = null; // pergunta que está no ecrã
 
 const entrada = document.querySelector("#entrada");
 const prova = document.querySelector("#prova");
@@ -38,10 +37,12 @@ document.querySelector("#btnVoltarMenu").addEventListener("click", () => {
   btnPlay.focus();
 });
 
+// Mostra quantas tentativas faltam na pergunta atual.
 function atualizarTentativas() {
   tentativas.textContent = falhas === 0 ? "Tentativa 1 de 2" : "Última tentativa";
 }
 
+// Sorteia a pergunta do passo atual e cria um botão por opção.
 function mostrarProva() {
   const meta = ORDEM[passo];
   atual = sortearPergunta(meta.tema);
@@ -61,6 +62,7 @@ function mostrarProva() {
   opcoes.querySelector("button").focus();
 }
 
+// Certa: passa à pergunta seguinte ou ao mapa. Errada duas vezes: a prova recomeça.
 function responder(indice) {
   const meta = ORDEM[passo];
   if (indice !== atual.certa) {

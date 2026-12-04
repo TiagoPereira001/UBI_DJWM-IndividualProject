@@ -4,9 +4,7 @@
  * Evita repetir as últimas perguntas do mesmo tema na mesma sessão.
  */
 
-/** @typedef {{ texto: string, opcoes: string[], certa: number }} EntradaPergunta */
-
-/** @type {EntradaPergunta[]} */
+// Cada pergunta tem o texto, as opções e o índice da opção certa.
 const JAVA = [
   { texto: "Em Java, o que cria um objeto novo?", opcoes: ["null", "new", "return", "class"], certa: 1 },
   { texto: "Qual destas linhas cria um objeto?", opcoes: ["Conta c;", "c = new Conta();", "c = null;", "void Conta()"], certa: 1 },
@@ -40,7 +38,6 @@ const JAVA = [
   { texto: "Cast de double para int…", opcoes: ["arredonda sempre para cima", "corta a parte decimal", "dá erro sempre", "multiplica por 10"], certa: 1 },
 ];
 
-/** @type {EntradaPergunta[]} */
 const MATEMATICA = [
   { texto: "Quanto é 6 × 7?", opcoes: ["36", "42", "48", "56"], certa: 1 },
   { texto: "Quanto é 9 × 6?", opcoes: ["45", "54", "56", "63"], certa: 1 },
@@ -75,14 +72,13 @@ const MATEMATICA = [
 ];
 
 /** Índices recentemente usados por tema (evita eco imediato). */
-const recentes = { java: /** @type {number[]} */ ([]), matematica: /** @type {number[]} */ ([]) };
+const recentes = { java: [], matematica: [] };
 const MAX_RECENTES = 10;
 
 /**
  * Embaralha uma cópia do array (Fisher–Yates).
- * @template T
- * @param {T[]} lista
- * @returns {T[]}
+ * @param {Array} lista lista a baralhar
+ * @returns {Array} cópia baralhada
  */
 function embaralhar(lista) {
   const copia = [...lista];
@@ -96,7 +92,7 @@ function embaralhar(lista) {
 /**
  * Sorteia uma pergunta do tema e embaralha as opções, recalculando o índice certo.
  * @param {"java"|"matematica"} tema
- * @returns {{ pergunta: string, opcoes: string[], certa: number }}
+ * @returns {object} pergunta, opcoes e certa (índice da opção certa)
  */
 export function sortearPergunta(tema) {
   const banco = tema === "java" ? JAVA : MATEMATICA;

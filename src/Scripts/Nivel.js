@@ -169,6 +169,7 @@ function ligarFerramentasDebug(scene, fisica, scripts, jogadores) {
   mostrarHierarquia(scene);
 }
 
+// Escreve a árvore da cena na consola, com recuo por nível (ficha 2).
 function mostrarHierarquia(objeto, nivel = 0) {
   console.log("  ".repeat(nivel) + (objeto.name || objeto.type));
   for (const filho of objeto.children) mostrarHierarquia(filho, nivel + 1);

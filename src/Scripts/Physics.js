@@ -6,9 +6,12 @@ import RAPIER from "@dimforge/rapier2d-compat";
 // Para cada collider, guarda o objeto do Three.js a que pertence.
 const objetosPorCollider = new Map();
 
-// Grupo de colisão das personagens: pertencem ao grupo 2 e colidem com todos os outros.
+// Grupo de colisão das personagens. No Rapier, os 16 bits de cima dizem a que grupos o
+// collider pertence (grupo 2) e os 16 de baixo com quem colide: 0xfffd é todos menos o 2.
+// Assim as personagens colidem com tudo, menos uma com a outra.
 const GRUPO_PERSONAGENS = (0x0002 << 16) | 0xfffd;
 
+// Guarda o collider no objeto e o objeto no mapa, para depois se saber de quem é cada toque.
 function registarCollider(fisica, objeto, collider) {
   objeto.userData.collider = collider;
   objeto.userData.physics = fisica;

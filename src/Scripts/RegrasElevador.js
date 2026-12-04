@@ -28,6 +28,7 @@ export class RegrasElevador extends Regras {
     this.botaoChegada = opcoes.botaoChegada;
   }
 
+  // Substitui o método de Regras: elevador, portão t e chegada.
   atualizarPuzzle(toquesJava, toquesMatematica, toquesCaixas) {
     // Cada botão é lido à parte, pela sua tag, para pintar só o que está premido.
     let seguro = false;

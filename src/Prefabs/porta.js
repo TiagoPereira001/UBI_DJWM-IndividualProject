@@ -55,7 +55,7 @@ export async function criarPorta(fisica, nome, x, y, tag, icone, cor) {
   porta.userData.atualizar = (dt) => {
     if (!aAbrir || progresso >= 1) return;
     progresso = Math.min(1, progresso + dt / 0.35);
-    const t = 1 - (1 - progresso) * (1 - progresso);
+    const t = 1 - (1 - progresso) * (1 - progresso); // começa rápido e abranda no fim
     folha.scale.y = Math.max(0.001, 1 - t);
     baixo.material.opacity = 1 - t;
     cima.material.opacity = 1 - t;

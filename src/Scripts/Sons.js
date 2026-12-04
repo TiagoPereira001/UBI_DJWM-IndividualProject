@@ -15,7 +15,7 @@ const sons = {};
  * O browser pode recusar o som antes de o jogador interagir com a página. Nesse
  * caso o jogo continua sem som e sem erro na consola.
  *
- * @param {keyof typeof CAMINHOS} nome nome do som
+ * @param {string} nome nome do som, uma das chaves de CAMINHOS
  */
 export function tocar(nome) {
   // As páginas estão em scenes/ e o public/assets fica um nível acima.

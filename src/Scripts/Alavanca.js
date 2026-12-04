@@ -50,6 +50,7 @@ export class Alavanca {
     this.duracao = duracao;
   }
 
+  // A cada passo da física: conta o timeout, ou abre o alvo se alguém pisar a alavanca.
   fixedUpdate() {
     const pisada = this.pessoas.some((pessoa) => this.#toca(pessoa));
 
@@ -76,6 +77,7 @@ export class Alavanca {
     tocar("botao");
   }
 
+  // true se esta pessoa estiver em cima do sensor da alavanca.
   #toca(pessoa) {
     let achou = false;
     percorrerIntersecoes(this.fisica, pessoa, (outro) => {

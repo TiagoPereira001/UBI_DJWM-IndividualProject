@@ -21,7 +21,6 @@ export async function criarFundo(tom = 0x6e675c) {
   textura.wrapS = THREE.RepeatWrapping;
   textura.wrapT = THREE.RepeatWrapping;
   textura.repeat.set(22, 16);
-  textura.colorSpace = THREE.SRGBColorSpace;
 
   const corFundo = new THREE.Color(tom).multiplyScalar(FATOR_CONTRASTE_FUNDO);
 

@@ -186,6 +186,7 @@ Os testes usaram ficheiros temporários, que não fazem parte do projeto. Por is
 | [`docs/MAPAS.md`](docs/MAPAS.md) | Percurso de cada nível, sala a sala |
 | [`docs/FICHAS.md`](docs/FICHAS.md) | Comparação do código com as fichas 1 a 5 |
 | [`docs/REFERENCIAS.md`](docs/REFERENCIAS.md) | Bibliotecas, documentação consultada e assets |
+| [`apresentacao/`](apresentacao/) | Apresentação em LaTeX (Beamer), 15 slides: o jogo, a arquitetura e as partes principais do código. Compila com `tectonic apresentacao.tex` ou XeLaTeX |
 
 ## Autoria
 

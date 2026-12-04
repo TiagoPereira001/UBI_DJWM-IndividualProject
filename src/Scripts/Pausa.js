@@ -12,6 +12,7 @@ export class Pausa {
     this.element = elemento;
   }
 
+  // Liga a tecla Esc e os quatro botões do menu de pausa.
   start() {
     window.addEventListener("keydown", (evento) => {
       // repeat: manter a tecla em baixo não deve abrir e fechar o menu sem parar.
@@ -32,6 +33,7 @@ export class Pausa {
     });
   }
 
+  // Abre a pausa se estiver fechada, fecha se estiver aberta.
   #alternar() {
     this.ativa = !this.ativa;
     this.element.hidden = !this.ativa;

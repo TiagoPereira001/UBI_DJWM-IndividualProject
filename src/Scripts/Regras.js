@@ -39,11 +39,16 @@ export class Regras {
     this.caixas = caixas;
   }
 
+  // Corre uma vez, quando a sala arranca.
   start() {
     // A derrota precisa de saber que nível recomeçar.
     localStorage.setItem("nivelAtual", this.cenaAtual);
   }
 
+  /**
+   * Corre a cada passo da física: lê onde cada um está, atualiza o puzzle,
+   * e decide se alguém morreu ou se os dois chegaram às portas.
+   */
   fixedUpdate() {
     if (this.#acabou) return;
 
@@ -129,6 +134,7 @@ export class Regras {
     document.querySelector(seletorMarca).classList.add("apagada");
   }
 
+  // Devolve as tags de todas as zonas em que o objeto está a tocar neste passo.
   #etiquetasDe(objeto) {
     const etiquetas = new Set();
     percorrerIntersecoes(this.fisica, objeto, (outro) => {

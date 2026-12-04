@@ -20,6 +20,7 @@ export class RegrasRecurso extends Regras {
     this.botaoS = opcoes.botaoS;
   }
 
+  // Substitui o método de Regras: a ponte r e a escada s.
   atualizarPuzzle(toquesJava, toquesMatematica) {
     const ponte = toquesMatematica.has("botao-r");
     definirAtivo(this.ponteR, ponte);
@@ -30,7 +31,7 @@ export class RegrasRecurso extends Regras {
     this.pintarBotao(this.botaoS, escadaLigada);
 
     const juntos = toquesJava.has("chegada") && toquesMatematica.has("chegada");
-    if (juntos && !this.#feito) this.#feito = true;
+    if (juntos) this.#feito = true;
     return this.#feito;
   }
 }

@@ -22,6 +22,7 @@ export class RegrasAulas extends Regras {
     this.portao = opcoes.portao;
   }
 
+  // Substitui o método de Regras: o portão e as fichas desta sala.
   atualizarPuzzle(toquesJava, toquesMatematica, toquesCaixas) {
     if (this.botaoTPC) {
       const tpcSubmetido = toquesMatematica.has("botao-tpc") || toquesCaixas.has("botao-tpc");

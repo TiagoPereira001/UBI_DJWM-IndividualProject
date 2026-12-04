@@ -12,6 +12,7 @@ window.addEventListener("keydown", (evento) => {
 window.addEventListener("keyup", (evento) => teclas.delete(evento.code));
 window.addEventListener("blur", () => teclas.clear()); // a janela perdeu o foco
 
+// true se alguma destas teclas estiver em baixo.
 function premida(...codigos) {
   return codigos.some((codigo) => teclas.has(codigo));
 }

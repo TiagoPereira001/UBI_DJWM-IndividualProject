@@ -28,6 +28,7 @@ export class ScoreManager {
     return ScoreManager.#score;
   }
 
+  // Põe a contagem a zero e atualiza o HUD.
   static reset() {
     ScoreManager.#score = 0;
     ScoreManager.#guardar();

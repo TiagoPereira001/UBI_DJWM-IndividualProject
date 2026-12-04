@@ -7,15 +7,11 @@ import { tocar } from "../Scripts/Sons.js";
 // As páginas de sucesso indicam o som e a sala concluída no próprio HTML.
 if (document.body.dataset.som) tocar(document.body.dataset.som);
 
+// O localStorage só guarda texto, por isso a lista vai em JSON (lida em mapa.js).
 if (document.body.dataset.concluiu) {
-  try {
-    const lista = JSON.parse(localStorage.getItem("salasConcluidas") ?? "[]");
-    const concluidas = new Set(Array.isArray(lista) ? lista : []);
-    concluidas.add(document.body.dataset.concluiu);
-    localStorage.setItem("salasConcluidas", JSON.stringify([...concluidas]));
-  } catch {
-    // Se o storage estiver indisponível, o jogo continua normalmente.
-  }
+  const concluidas = new Set(JSON.parse(localStorage.getItem("salasConcluidas") ?? "[]"));
+  concluidas.add(document.body.dataset.concluiu);
+  localStorage.setItem("salasConcluidas", JSON.stringify([...concluidas]));
 }
 
 document.querySelector("#btnExame")?.addEventListener("click", () => {

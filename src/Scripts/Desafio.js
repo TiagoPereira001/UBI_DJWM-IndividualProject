@@ -63,6 +63,7 @@ export class Desafio {
   #aberta = null;
   #falhas = 0;
 
+  // Procura uma placa por resolver que esteja a ser pisada pelo seu dono.
   fixedUpdate() {
     if (this.#aberta) return;
 
@@ -76,6 +77,7 @@ export class Desafio {
     }
   }
 
+  // true se a pessoa estiver em cima da zona com esta tag.
   #toca(pessoa, tag) {
     let achou = false;
     percorrerIntersecoes(this.fisica, pessoa, (outro) => {
@@ -84,21 +86,20 @@ export class Desafio {
     return achou;
   }
 
+  // Texto das tentativas: fica a vermelho depois da primeira falha.
   #atualizarTentativas() {
-    if (!this.#tentativas) return;
     this.#tentativas.textContent = this.#falhas === 0 ? "Tentativa 1 de 2" : "Última tentativa";
     this.#tentativas.classList.toggle("critico", this.#falhas > 0);
   }
 
+  // Mostra o painel com a pergunta e um botão por opção. O jogo fica parado.
   #abrir(pergunta) {
     this.#aberta = pergunta;
     this.parado = true;
 
     const eJava = pergunta.dono === "java";
-    if (this.#modal) {
-      this.#modal.classList.toggle("tema-java", eJava);
-      this.#modal.classList.toggle("tema-matematica", !eJava);
-    }
+    this.#modal.classList.toggle("tema-java", eJava);
+    this.#modal.classList.toggle("tema-matematica", !eJava);
 
     const icone = document.createElement("img");
     // Páginas em scenes/: o public/assets fica um nível acima.
@@ -123,6 +124,7 @@ export class Desafio {
     this.#opcoes.querySelector("button").focus();
   }
 
+  // Certa: abre o muro e fecha o painel. Errada: avisa, ou à segunda abre a derrota.
   #responder(indice) {
     const pergunta = this.#aberta;
     if (indice !== pergunta.certa) {
@@ -144,6 +146,7 @@ export class Desafio {
     this.#fechar();
   }
 
+  // Esconde o painel e deixa o jogo continuar.
   #fechar() {
     this.#aberta = null;
     this.parado = false;
