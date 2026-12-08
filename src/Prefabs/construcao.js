@@ -244,13 +244,33 @@ export async function tampa(fisica, mundo, nome, xA, xB, superficie) {
 /**
  * Buraco null por baixo de uma ponte. Quem pisa a ponte não lhe toca. Quem cai, sim.
  * O sensor é fino e fica logo abaixo do chão, para quem salta no andar de baixo não lhe chegar.
+ * Enquanto a ponte é null, uma faixa vermelha avisa que ali não é uma abertura para descer.
+ *
+ * @param {RAPIER.World} fisica mundo da física
+ * @param {THREE.Group} mundo grupo World
+ * @param {string} nome nome do objeto
+ * @param {number} x centro horizontal
+ * @param {number} superficie topo do chão
+ * @param {number} largura largura do buraco
+ * @param {THREE.Object3D} ponte ponte que tapa este buraco
+ * @returns {THREE.Mesh} sensor do buraco
  */
-export function buraco(fisica, mundo, nome, x, superficie, largura) {
+export function buraco(fisica, mundo, nome, x, superficie, largura, ponte) {
   const altura = 0.2;
   const topo = superficie - 0.45;
   const vazio = criarZona(fisica, nome, x, topo - altura / 2, largura, altura, 0x0b0d12, "vazio");
-  // O buraco já se lê pela laje em falta. O retângulo preto parecia mais uma plataforma.
-  vazio.visible = false;
+  vazio.visible = false; // o sensor não se vê, quem avisa é a faixa
   mundo.add(vazio);
+
+  // Faixa à altura da laje, atrás da ponte. A ponte tem partes transparentes, por isso a faixa
+  // não chega a ficar tapada: antes de cada desenho fica invisível se a ponte existir.
+  const aviso = criarRetangulo(largura, GROSSO_LAJE, 0x7a1f2b);
+  aviso.name = `${nome}Aviso`;
+  aviso.position.set(x, superficie - GROSSO_LAJE / 2, 0.5);
+  aviso.material.transparent = true;
+  aviso.onBeforeRender = () => {
+    aviso.material.opacity = ponte.visible ? 0 : 0.55;
+  };
+  mundo.add(aviso);
   return vazio;
 }

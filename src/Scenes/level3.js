@@ -37,7 +37,7 @@ await laje(fisica, chao, "LabA2a", -9.2, -7.4, A2);
 await laje(fisica, chao, "LabA2b", -2.8, -0.1, A2);
 const tampaLab2 = await tampa(fisica, mundo, "TampaLab2", -10.7, -9.2, A2);
 const ponteR = await ponteInicial(fisica, mundo, "PonteR", -5.1, A2, LARGURA_NULL);
-buraco(fisica, mundo, "NullR", -5.1, A2, LARGURA_NULL);
+buraco(fisica, mundo, "NullR", -5.1, A2, LARGURA_NULL, ponteR);
 
 await andar(fisica, chao, "LabA3", -1, A3, "dentro");
 const botaoS = await criarBotao(fisica, "BotaoS", -7.0, A3, 1, "botao-s");
@@ -63,7 +63,7 @@ await faixa(fisica, mundo, "TeoAgua2", 6.8, A2, 1.4, "agua");
 await laje(fisica, chao, "TeoA3a", 7.0, 10.7, A3);
 await laje(fisica, chao, "TeoA3b", 1.6, 2.4, A3);
 const degrauS = await ponteInicial(fisica, mundo, "DegrauS", 4.7, A3, LARGURA_NULL);
-buraco(fisica, mundo, "NullS", 4.7, A3, LARGURA_NULL);
+buraco(fisica, mundo, "NullS", 4.7, A3, LARGURA_NULL, degrauS);
 
 const alavancas = [
   // O alçapão do Java abre na ponta de dentro, depois do buraco r.

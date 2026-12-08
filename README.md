@@ -8,7 +8,7 @@ O Java e a Matemática raramente passam. Desta vez têm de passar os dois.
 
 ## Como executar
 
-É preciso ter o [Node.js](https://nodejs.org) (versão LTS).
+É preciso ter o [Node.js](https://nodejs.org) 20.19 ou mais recente, ou 22.12 ou mais recente (o Vite 8 não arranca com versões anteriores).
 
 ```bash
 npm install
@@ -118,7 +118,7 @@ O projeto segue a estrutura das fichas da cadeira: cada cena é uma página HTML
 
 ### Ciclo de jogo
 
-A física corre sempre a 50 passos por segundo, seja qual for a frequência do monitor. Assim, o jogo comporta-se da mesma forma em qualquer computador.
+A física avança em passos fixos de 1/50 s, seja qual for a frequência do monitor. Por isso, o salto e a velocidade são iguais num ecrã de 60 Hz ou de 144 Hz. Se um frame demorar mais de 0,1 s (por exemplo, com o separador em segundo plano), o tempo a mais é descartado, para o jogo não dar um salto ao voltar.
 
 ```text
 a cada frame
@@ -173,15 +173,7 @@ Testado em 2026-11-30 com o código real do jogo no Chromium, com teclas premida
 | Caixa em cima de `submeterTPC()`, sem ninguém | O portão do Java abre |
 | `npm run build` | Sem erros, com as 15 páginas |
 
-Os testes usaram ficheiros temporários, que não fazem parte do projeto. Por isso, não há testes automáticos para correr no repositório. Ninguém jogou ainda estas salas à mão.
-
-## Trabalho em falta
-
-| Requisito do enunciado | O que falta |
-| --- | --- |
-| Créditos completos | Confirmar a lista de professores |
-| Assets não partilhados entre alunos | O enunciado considera plágio dois alunos usarem os mesmos assets, e os pacotes da Kenney são populares. Confirmar com o docente ou trocar por outros |
-| Entrega | Publicar o `dist` num servidor e submeter o link no Moodle |
+Os testes usaram ficheiros temporários, que não fazem parte do projeto. Por isso, não há testes automáticos para correr no repositório.
 
 ## Documentação
 
@@ -190,7 +182,7 @@ Os testes usaram ficheiros temporários, que não fazem parte do projeto. Por is
 | [`docs/MAPAS.md`](docs/MAPAS.md) | Percurso de cada nível, sala a sala |
 | [`docs/FICHAS.md`](docs/FICHAS.md) | Comparação do código com as fichas 1 a 5 |
 | [`docs/REFERENCIAS.md`](docs/REFERENCIAS.md) | Bibliotecas, documentação consultada e assets |
-| [`apresentacao/`](apresentacao/) | Apresentação em LaTeX (Beamer), 15 slides: o jogo, a arquitetura e as partes principais do código. Compila com `tectonic apresentacao.tex` ou XeLaTeX |
+| [`apresentacao/`](apresentacao/) | Apresentação em LaTeX (Beamer), 15 slides: o jogo, a arquitetura e as partes principais do código. Compila com `cd apresentacao && tectonic apresentacao.tex`, ou com pdfLaTeX ou XeLaTeX nessa pasta (por exemplo, no Overleaf) |
 
 ## Autoria
 

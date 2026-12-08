@@ -22,6 +22,7 @@ export class Elevador {
   #pausa = 0;
 
   /**
+   * Guarda a plataforma e as paragens. O elevador começa desligado, em baixo.
    * @param {THREE.Mesh} plataforma plataforma criada com plataformaElevador
    * @param {number[]} paragens alturas onde pára, de baixo para cima
    */
@@ -32,7 +33,10 @@ export class Elevador {
     this.#pausa = this.espera; // nasce parado, para dar tempo de subir para ele
   }
 
-  /** @param {boolean} ligado true enquanto houver uma referência a segurá-lo */
+  /**
+   * Liga ou desliga o elevador. Desligado, a plataforma desaparece e volta à primeira paragem.
+   * @param {boolean} ligado true enquanto houver uma referência a segurá-lo
+   */
   segurar(ligado) {
     if (ligado === this.#ligado) return;
     this.#ligado = ligado;
@@ -48,6 +52,7 @@ export class Elevador {
     corpo.setTranslation({ x: corpo.translation().x, y: this.#y - MEIA_ALTURA }, true);
   }
 
+  // A cada passo da física: espera na paragem ou anda em direção à seguinte.
   fixedUpdate() {
     if (!this.#ligado) return;
     const passo = this.plataforma.userData.physics.timestep;

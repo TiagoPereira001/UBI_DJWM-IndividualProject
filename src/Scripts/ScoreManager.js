@@ -6,24 +6,34 @@ export class ScoreManager {
   static #score = 0;
   static #scoreText;
 
-  /** @param {HTMLElement} elemento texto do HUD onde aparece a contagem */
+  /**
+   * Guarda o elemento do HUD. O contador só passa a usá-lo no start.
+   * @param {HTMLElement} elemento texto do HUD onde aparece a contagem
+   */
   constructor(elemento) {
     this.element = elemento;
   }
 
-  // Cada vez que a sala começa, a contagem volta a zero (também com «Repetir a cadeira»).
+  // Só a sala 1 das Aulas tem fichas. Quando ela começa, a contagem volta a zero
+  // (também com «Repetir a cadeira»).
   start() {
     ScoreManager.#scoreText = this.element;
     ScoreManager.reset();
   }
 
-  /** @param {number} pontos quantidade a somar à contagem */
+  /**
+   * Soma pontos à contagem e atualiza o HUD.
+   * @param {number} pontos quantidade a somar à contagem
+   */
   static addPoints(pontos) {
     ScoreManager.#score += pontos;
     ScoreManager.#guardar();
   }
 
-  /** @returns {number} contagem atual */
+  /**
+   * Devolve quantas fichas já foram apanhadas.
+   * @returns {number} contagem atual
+   */
   static getPoints() {
     return ScoreManager.#score;
   }

@@ -22,6 +22,18 @@ canvas {
   display: block;
 }
 
+#carregar {
+  position: fixed;
+  inset: 0;
+  z-index: 2; /* por cima do canvas, que entra antes de as imagens carregarem */
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: #14171f;
+  color: var(--cor-texto, #f3efe6);
+  font-size: 1.3rem;
+}
+
 #hud {
   position: fixed;
   inset: 0;

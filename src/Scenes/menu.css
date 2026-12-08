@@ -304,11 +304,14 @@ body {
   padding-bottom: 0;
 }
 
-.java {
+.java,
+.lista dt.java {
   color: var(--cor-java-claro, #f28b8b);
 }
 
-.matematica {
+/* O .lista dt de cima pinta os títulos de branco; com dt.java e dt.matematica ganham as cores. */
+.matematica,
+.lista dt.matematica {
   color: var(--cor-mat-claro, #67d9ca);
 }
 

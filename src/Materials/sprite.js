@@ -63,7 +63,9 @@ export async function criarBloco(
 ) {
   const textura = (await carregarTextura(caminho)).clone();
   textura.wrapS = THREE.RepeatWrapping;
-  textura.wrapT = THREE.RepeatWrapping;
+  // Na vertical só se repete quando há mais do que uma imagem. Com RepeatWrapping e uma só,
+  // a orla de baixo da imagem aparecia como uma linha fina por cima das faixas.
+  textura.wrapT = repetirY > 1 ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   textura.repeat.set(repetirX, repetirY);
   return new THREE.Mesh(
     new THREE.PlaneGeometry(largura, altura),

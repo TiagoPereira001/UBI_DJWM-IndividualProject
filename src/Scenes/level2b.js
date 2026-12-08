@@ -93,7 +93,8 @@ const alavancas = [
   // O Java abre o alçapão da Matemática quando passa pelo andar 1.
   criarAlavancaPara(nivel, "AbreTeo", -5.0, A1, tampaTeo0, ambos),
   // Já em cima, o Java abre o caminho dela até à caixa.
-  criarAlavancaPara(nivel, "AbreCaixa", 8.4, A0, muroCaixa, [java]),
+  // Fica na ponta, junto ao poço, para não ficar por baixo da Matemática quando a sala começa.
+  criarAlavancaPara(nivel, "AbreCaixa", 8.7, A0, muroCaixa, [java]),
 ];
 
 const regras = new RegrasElevador({

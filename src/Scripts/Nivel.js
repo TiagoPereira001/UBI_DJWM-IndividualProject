@@ -91,6 +91,7 @@ export function iniciarCiclo({ renderer, camera, scene, fisica }, scripts, jogad
   let tempoAnterior = performance.now();
 
   for (const script of scripts) script.start?.();
+  document.querySelector("#carregar")?.remove(); // a sala está pronta
 
   const cronometro = criarCronometro();
 
@@ -101,7 +102,8 @@ export function iniciarCiclo({ renderer, camera, scene, fisica }, scripts, jogad
 
     // Em pausa, o jogo fica parado. O tempo acima continua a contar, para não haver um salto
     // ao voltar, e continua a desenhar, porque mudar o tamanho da janela limpa o canvas.
-    // A pausa e uma pergunta aberta param o mesmo: scripts, física e input deixam de avançar.
+    // A pausa e uma pergunta aberta param o mesmo: os scripts e a física. O teclado continua
+    // a ser lido pelo Input, mas nenhum script o usa enquanto o jogo está parado.
     if (pausa.ativa || scripts.some((script) => script.parado)) {
       renderer.render(scene, camera);
       return;

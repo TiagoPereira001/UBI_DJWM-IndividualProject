@@ -104,5 +104,7 @@ export async function criarProva({ fisica, mundo }, nome, dono, xPlaca, xMuro, s
 export function criarAlavancaPara({ fisica, mundo }, nome, x, superficie, alvo, pessoas, duracao = 0) {
   const tag = `alavanca-${nome}`;
   const alavanca = criarAlavanca(fisica, mundo, `Alavanca${nome}`, x, superficie, tag);
+  // Uma alavanca que só o Java pode puxar fica vermelha, como a porta dele.
+  if (pessoas.length === 1 && pessoas[0].name === "Java") alavanca.material.color.set(VERMELHO);
   return new Alavanca({ fisica, pessoas, tag, alvo, alavanca, duracao });
 }

@@ -6,6 +6,7 @@ import * as THREE from "three";
  */
 export class PhysicsDebug {
   /**
+   * Cria as linhas vazias. São preenchidas a cada frame no update.
    * @param {THREE.Scene} cena cena onde as linhas são desenhadas
    * @param {RAPIER.World} fisica mundo da física
    */
@@ -20,6 +21,7 @@ export class PhysicsDebug {
     cena.add(this.linhas);
   }
 
+  // A cada frame, pede ao Rapier o contorno de todos os colliders e desenha-o.
   update() {
     // O Rapier devolve [x0, y0, x1, y1, ...] e o Three.js precisa também de z.
     const { vertices } = this.fisica.debugRender();

@@ -48,6 +48,7 @@ export class Alavanca {
     this.alvo = alvo;
     this.alavanca = alavanca;
     this.duracao = duracao;
+    this.corFechada = alavanca.material.color.getHex(); // amarela, ou vermelha se for só do Java
   }
 
   // A cada passo da física: conta o timeout, ou abre o alvo se alguém pisar a alavanca.
@@ -58,7 +59,7 @@ export class Alavanca {
       this.#restante -= this.fisica.timestep;
       if (this.#restante <= 0) {
         definirAtivo(this.alvo, true);
-        this.alavanca.material.color.set(COR_FECHADA);
+        this.alavanca.material.color.set(this.corFechada);
       }
       return;
     }

@@ -56,7 +56,7 @@ Comparação feita em 2026-11-05, sobre a fase 2. Atualizada em 2026-11-30, com 
 | `newGame` coloca o score a 0 | Adaptado | `Scripts/ScoreManager.js` | Passa a ser no início de cada nível, para valer também em «Repetir a cadeira» |
 | Botão e função de sair | Não usado | | O menu tem Jogar, Como jogar e Créditos |
 | `vite.config.js` com a lista de cenas | Igual | `vite.config.js` | As 15 páginas estão na lista, com as três salas 2 |
-| Desafio: página de créditos | Igual | `creditos.html` | Inclui também a fonte e a licença dos assets |
+| Desafio: página de créditos | Igual | `scenes/creditos.html` | Inclui também a fonte e a licença dos assets |
 | Desafio: imagens no menu | Adaptado | `Scenes/menu.css`, `Scenes/menu.js` | O fundo é o azulejo do jogo. Jogar abre uma prova antes da sala |
 | Desafio: letra externa | Não usado | | Fica a letra do sistema, para não haver mais um asset |
 
@@ -66,9 +66,9 @@ Comparação feita em 2026-11-05, sobre a fase 2. Atualizada em 2026-11-30, com 
 | --- | --- | --- | --- |
 | `ScoreManager` static, com `localStorage` | Igual | `Scripts/ScoreManager.js` | Conta fichas `classes`. Recomeça a cada tentativa |
 | HUD em HTML por cima do canvas | Igual | `level1.html`, `level2.html`, `Scenes/hud.css` | |
-| `registerCollider`, `handleCollisions`, `destroyObject` | Igual | `Scripts/Physics.js` | |
+| `registarCollider`, `handleCollisions`, `destroyObject` | Igual | `Scripts/Physics.js` | |
 | `addCircleCollider` | Igual | `Scripts/Physics.js` | Usado nas fichas `classes` |
-| Prefab da moeda e `CoinPickup` | Adaptado | `Prefabs/ficha.js`, `Scripts/FichaPickup.js`, `Scripts/Sons.js` | A moeda é a ficha `classes`. O som passa por `Sons.js`, porque há vários no jogo |
+| Prefab da moeda e `CoinPickup` (aqui `FichaPickup`) | Adaptado | `Prefabs/ficha.js`, `Scripts/FichaPickup.js`, `Scripts/Sons.js` | A moeda é a ficha `classes`. O som passa por `Sons.js`, porque há vários no jogo |
 
 ## Ficha 5: Salto e câmara
 
@@ -80,7 +80,7 @@ Comparação feita em 2026-11-05, sobre a fase 2. Atualizada em 2026-11-30, com 
 | Segundo salto | Não usado | | Deixaria atravessar o buraco `null` pelo ar |
 | Chão com `onCollisionEnter` | Adaptado | `Scripts/Physics.js`, `estaApoiado` | Quem saísse da plataforma a andar continuava «no chão» e podia saltar no ar |
 | `MainCamera` e `lateUpdate` | Não usado | | Os dois jogam no mesmo ecrã, por isso a câmara não segue ninguém |
-| Desafio: fundo do ecrã e cena de derrota | Adaptado | `Prefabs/zona.js`, `derrota.html` | Os buracos têm uma zona `vazio` própria, porque o buraco de cima fica por cima do corredor de baixo |
+| Desafio: fundo do ecrã e cena de derrota | Adaptado | `Prefabs/zona.js`, `scenes/derrota.html` | Os buracos têm uma zona `vazio` própria, porque o buraco de cima fica por cima do corredor de baixo |
 | Desafio: três vidas | Não usado | | Morrer abre logo «Vais ter que programar mais» |
 
 ## O que não vem das fichas
@@ -90,7 +90,7 @@ Estas partes foram acrescentadas por necessidade do jogo.
 | O quê | Onde | Porquê |
 | --- | --- | --- |
 | Herança nas regras | `Scripts/Regras*.js` | Evita repetir as regras comuns nos dois níveis |
-| Partilha do arranque e do ciclo | `Scripts/Nivel.js` | Com dois níveis, seriam cerca de 100 linhas repetidas |
+| Partilha do arranque e do ciclo | `Scripts/Nivel.js` | Com seis salas, seriam cerca de 100 linhas repetidas em cada uma |
 | Direção do contacto, com `contactPair` | `estaApoiado`, em `Physics.js` | Separa o chão de uma parede |
 | Personagem sem atrito | `Prefabs/personagem.js` | Com atrito, ficava colada à parede ao empurrá-la no ar |
 | Personagens que não colidem entre si | `ignorarOutrasPersonagens`, em `Physics.js` | Nenhum salta por cima do outro. Na zona final do Exame, podiam ficar trancados do lado errado |
@@ -101,7 +101,7 @@ Estas partes foram acrescentadas por necessidade do jogo.
 | Arranque comum das salas | `Scenes/sala.js` | Fundo, paredes, personagens, portas, provas e alavancas são iguais nas seis salas |
 | Menu de pausa | `Scripts/Pausa.js`, `Scripts/Nivel.js` | O enunciado aceita-o como parte do HUD. O HTML e o CSS seguem o método do menu e do HUD das fichas 3 e 4 |
 | Pergunta no meio do nível | `Scripts/Desafio.js` | A segunda resposta errada abre a derrota |
-| Mapa das salas | `mapa.html`, `Scenes/mapa.js` | Página nova no `vite.config.js`. Cada botão chama `SceneManager.loadScene` |
+| Mapa das salas | `scenes/mapa.html`, `Scenes/mapa.js` | Página nova no `vite.config.js`. Cada botão chama `SceneManager.loadScene` |
 | Alavanca, `timeout` e caixa | `Scripts/Alavanca.js`, `Prefabs/caixa.js`, `Scripts/Regras.js` | A alavanca é um sensor. Com duração, volta a fechar o muro. A caixa é um corpo dinâmico, como as personagens, e um botão lê-a com o mesmo `intersectionPairsWith` |
 | Elevador | `Scripts/Elevador.js`, `Scripts/RegrasElevador.js` | Anda entre paragens só enquanto alguém ou uma caixa segura o botão. Move-se no `fixedUpdate`, como o resto da física |
 | Cronómetro `?tempo` | `Scripts/Nivel.js` | Prova o minuto do enunciado. Só soma o tempo em que o jogo corre |

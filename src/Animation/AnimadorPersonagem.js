@@ -40,6 +40,7 @@ export class AnimadorPersonagem {
   }
 
   /**
+   * Avança o frame do estado atual e vira o sprite para o lado para onde anda.
    * Chamado a cada frame pelo script Player.
    *
    * @param {string} estado "idle", "run" ou "jump"

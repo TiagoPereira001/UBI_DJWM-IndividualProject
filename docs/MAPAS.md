@@ -4,7 +4,11 @@ A proposta longa, em papel, ficou como referência. O jogo tem duas salas por n�
 
 Este ficheiro descreve o percurso de cada nível. Os passos numerados mandam. O desenho de lado ajuda a ler.
 
-## Como se lê
+## Proposta antiga em papel
+
+Daqui até à secção «Versão construída» está a proposta antiga, com mais salas. Não descreve o jogo atual: por exemplo, no jogo não se volta atrás.
+
+### Como se lê
 
 Cada sala ocupa um ecrã. A saída para a sala seguinte só abre quando o Java e a Matemática estão os dois na zona de saída. Dá para voltar atrás e recuperar uma ficha.
 
@@ -20,7 +24,7 @@ Legenda do chão:
 
 Salto normal: atravessa dois tiles de buraco. Cair para baixo do ecrã mata os dois, seja qual for o elemento. Cada porta só deixa entrar a sua personagem.
 
-O fundo construído é o azulejo das plataformas, escurecido. As fotografias previstas abaixo eram da proposta longa e já não entram no jogo. A lista está em `REFERENCIAS.md`.
+O fundo construído é o azulejo das plataformas, escurecido. As fotografias previstas abaixo eram da proposta longa e já não entram no jogo. A lista está em `docs/REFERENCIAS.md`.
 
 Um percurso cuidadoso fica acima de 1 minuto. A primeira tentativa fica mais longa.
 
@@ -192,8 +196,8 @@ Quando `exame = new Exame()`, aparecem duas portas de pedra, sem troca de água 
 
 ## Morte, pausa e HUD
 
-- Morrer abre o ecrã «Vais ter que programar mais», com «Não te preocupes que a universidade não fecha» por baixo. «Repetir a cadeira» recomeça o nível atual, não o jogo todo.
-- Esc pausa. O menu de pausa tem Continuar, Repetir a cadeira e Voltar ao menu.
+- Morrer abre o ecrã «Vais ter que programar mais», com «Não te preocupes que a universidade não fecha» por baixo. «Repetir a cadeira» recomeça a sala atual, não o jogo todo.
+- Esc pausa. O menu de pausa tem Continuar, Repetir a cadeira, Mapa e Voltar ao menu.
 - No HUD das Aulas: nome do nível e fichas `0/3`, `1/3`, `2/3`, `3/3`.
 - O HUD já não escreve `null`. O nome do nível e, nas Aulas, as fichas ficam em pastilhas escuras.
 - Nos dois: marca pequena do Java e da Matemática. A marca apaga-se se essa personagem morrer, no instante antes do ecrã de derrota.

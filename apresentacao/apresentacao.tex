@@ -188,16 +188,16 @@
   \begin{columns}[T]
     \column{0.42\textwidth}
 \begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize\color{texto}]
-scenes/        1 pagina HTML por cena (15)
+scenes/        1 página HTML por cena (14)
 public/assets  Sprites, Sounds, Fonts
 src/
   Animation/   idle, run, jump
   Materials/   criarSprite, retangulo
-  Prefabs/     objeto grafico + collider
-  Scenes/      codigo de cada pagina
+  Prefabs/     objeto gráfico + collider
+  Scenes/      código de cada página
   Scripts/     comportamento (start,
                update, fixedUpdate)
-vite.config.js lista das 15 paginas
+vite.config.js as 15 páginas (com a raiz)
 \end{lstlisting}
     \column{0.55\textwidth}
     \small
@@ -409,19 +409,25 @@ export function estaApoiado(fisica, objeto, tag) {
 \begin{lstlisting}
 export class Regras {
   fixedUpdate() {
-    // Set com as tags das zonas em que cada um toca
     const toquesJava = this.#etiquetasDe(this.java);
-    const toquesMatematica = this.#etiquetasDe(this.matematica);
+    const toquesMatematica =
+      this.#etiquetasDe(this.matematica);
+    const toquesCaixas = new Set(); // caixas premem botões
+    for (const caixa of this.caixas)
+      for (const tag of this.#etiquetasDe(caixa))
+        toquesCaixas.add(tag);
     const devemAbrir = this.atualizarPuzzle(
       toquesJava, toquesMatematica, toquesCaixas);
-    if (devemAbrir && !this.#portasAbertas) this.#abrirPortas();
-
-    const javaMorre = toquesJava.has("agua") || toquesJava.has("vazio");
-    /* ... se alguem morre: som e pagina de derrota ... */
-    if (toquesJava.has("porta-java") && toquesMatematica.has("porta-matematica"))
+    if (devemAbrir && !this.#portasAbertas)
+      this.#abrirPortas();
+    const javaMorre =
+      toquesJava.has("agua") || toquesJava.has("vazio");
+    /* ... se alguém morre: som e página de derrota ... */
+    if (toquesJava.has("porta-java") &&
+        toquesMatematica.has("porta-matematica"))
       SceneManager.loadScene(this.proximaCena);
   }
-  atualizarPuzzle() { return true; } // as subclasses substituem
+  atualizarPuzzle() { return true; } // subclasses substituem
 }
 \end{lstlisting}
     \column{0.35\textwidth}
@@ -477,13 +483,13 @@ definirAtivo(this.portao, !tpcSubmetido);
   \begin{columns}[T]
     \column{0.5\textwidth}
 \begin{lstlisting}
-// Elevador.js: corpo cinematico, posicao vem do codigo
+// Elevador.js: corpo cinemático
 segurar(ligado) {
   if (ligado === this.#ligado) return;
   this.#ligado = ligado;
   definirAtivo(this.plataforma, ligado);
   if (ligado) return;
-  this.#y = this.paragens[0]; // volta a null: renasce em baixo
+  this.#y = this.paragens[0]; // volta a null, em baixo
   /* ... repor sentido e espera ... */
 }
 fixedUpdate() {
@@ -496,7 +502,7 @@ fixedUpdate() {
     {\footnotesize \textbf{Cinemático} só aqui: sobe sem cair e empurra quem vai em cima. Largado a meio, volta a \cod{null} e quem lá está cai no poço.}
     \column{0.47\textwidth}
 \begin{lstlisting}
-// Alavanca.js: com duracao, e um timeout
+// Alavanca.js: com duração, é um timeout
 if (this.#restante > 0) {
   this.#restante -= this.fisica.timestep;
   if (this.#restante <= 0)
@@ -510,7 +516,7 @@ this.#restante = this.duracao;      // 6 s
 definirAtivo(this.alvo, false);     // abre
 \end{lstlisting}
     \begin{porque}
-      O tempo do \cod{timeout} desconta em passos da física (\cod{timestep}), não com \cod{setTimeout}: assim pára com a pausa e com as perguntas.
+      O tempo do \cod{timeout} desconta em passos da física (\cod{timestep}), não com \cod{setTimeout}: assim pára com a pausa e com as perguntas. Para a voltar a usar é preciso sair dela: enquanto alguém a pisa, \cod{usada} fica a \cod{true}.
     \end{porque}
   \end{columns}
 \end{frame}
@@ -555,21 +561,25 @@ export function sortearPergunta(tema) {
   \begin{columns}[T]
     \column{0.55\textwidth}
 \begin{lstlisting}
-// AnimadorPersonagem.js: maquina de estados
+// AnimadorPersonagem.js: máquina de estados
 const FRAMES_POR_ESTADO = {
-  idle: ["idle"], run: ["walk1", "walk2"], jump: ["jump"],
+  idle: ["idle"], run: ["walk1", "walk2"],
+  jump: ["jump"],
 };
 atualizar(estado, horizontal, dt) {
-  if (estado !== this.estado) {      // mudou de estado
-    this.estado = estado; this.#frame = 0;
+  if (estado !== this.estado) { // mudou de estado
+    this.estado = estado;
+    this.#frame = 0; this.#tempoNoFrame = 0;
   }
   this.#tempoNoFrame += dt;
-  if (this.#tempoNoFrame >= SEGUNDOS_POR_FRAME) { // 0,12 s
+  const frames = this.#texturas[estado];
+  if (this.#tempoNoFrame >= SEGUNDOS_POR_FRAME) {
     this.#tempoNoFrame = 0;
     this.#frame = (this.#frame + 1) % frames.length;
   }
   this.#sprite.material.map = frames[this.#frame];
-  if (horizontal !== 0) this.#sprite.scale.x = horizontal;
+  if (horizontal !== 0)
+    this.#sprite.scale.x = horizontal;
 }
 // Player.js escolhe o estado
 if (!this.#grounded) return "jump";
@@ -615,8 +625,9 @@ return this.#horizontal !== 0 ? "run" : "idle";
     \vspace{0.4em}
     \small
     \begin{itemize}
-      \item \textbf{Nada gerado por IA}: ficheiros de 2013 a 2021, com autor e link em \ficheiro{docs/REFERENCIAS.md} e nos créditos.
-      \item Buracos \cod{null} e blocos lisos são formas do código.
+      \item \textbf{Nenhum asset gerado por IA}: autor e link em \ficheiro{docs/REFERENCIAS.md} e nos créditos.
+      \item Buracos \cod{null} e blocos lisos: formas do código.
+      \item As plataformas das salas foram feitas na maior parte com ajuda de IA e revistas à mão.
       \item Sem arte do Fireboy e da Watergirl.
     \end{itemize}
   \end{columns}

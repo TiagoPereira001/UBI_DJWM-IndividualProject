@@ -35,7 +35,7 @@ await faixa(fisica, mundo, "LabAgua1", -7.5, A1, 0.6, "agua");
 await laje(fisica, chao, "LabA2a", -2.4, -0.1, A2);
 await laje(fisica, chao, "LabA2b", -9.2, -7.0, A2);
 const ponteP = await ponteInicial(fisica, mundo, "PonteP", -4.7, A2, LARGURA_NULL);
-buraco(fisica, mundo, "NullP", -4.7, A2, LARGURA_NULL);
+buraco(fisica, mundo, "NullP", -4.7, A2, LARGURA_NULL, ponteP);
 
 await andar(fisica, chao, "LabA3", -1, A3, "dentro");
 await faixa(fisica, mundo, "LabAgua3", -8.6, A3, 0.6, "agua");
@@ -61,7 +61,7 @@ await faixa(fisica, mundo, "TeoFogo2", 7.2, A2, 0.6, "fogo");
 await laje(fisica, chao, "TeoA3a", 7.0, 10.7, A3);
 await laje(fisica, chao, "TeoA3b", 1.6, 2.4, A3);
 const ponteQ = await ponteInicial(fisica, mundo, "PonteQ", 4.7, A3, LARGURA_NULL);
-buraco(fisica, mundo, "NullQ", 4.7, A3, LARGURA_NULL);
+buraco(fisica, mundo, "NullQ", 4.7, A3, LARGURA_NULL, ponteQ);
 
 const alavancas = [
   criarAlavancaPara(nivel, "Lab1", -10.2, A1, tampaLab1, ambos),

@@ -20,6 +20,7 @@ function premida(...codigos) {
 
 export const Input = {
   /**
+   * Direção que a personagem pede: -1 esquerda, 1 direita, 0 parada (ou as duas teclas).
    * @param {string} eixo "Java" ou "Matematica"
    * @returns {number} -1, 0 ou 1
    */
@@ -36,6 +37,7 @@ export const Input = {
   },
 
   /**
+   * Diz se a tecla de salto da personagem está em baixo.
    * @param {string} botao "JumpJava" ou "JumpMatematica"
    * @returns {boolean} true enquanto o botão estiver premido
    */

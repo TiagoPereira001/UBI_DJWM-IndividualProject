@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Aulas, sala 1. O código da sala está em src/Scenes/level1.js. -->
 <html lang="pt">
   <head>
     <meta charset="UTF-8" />
@@ -8,12 +9,14 @@
     <link rel="stylesheet" href="../assets/Fonts/fonts.css" />
   </head>
   <body>
+    <!-- Some quando a sala começa (Nivel.js). Na primeira visita o jogo demora uns segundos a descarregar. -->
+    <p id="carregar">A carregar a sala…</p>
     <div id="hud">
       <div class="hud-bloco">
         <strong id="nomeNivel">Aulas · sala 1</strong>
         <span id="fichas">
           <img class="icone-ficha" src="../assets/Sprites/Objects/coinGold.png" alt="" />
-          <span id="scoreTitle">fichas</span> <span id="scoreValue">0</span>/3
+          <span id="scoreTitle">fichas</span> <span><span id="scoreValue">0</span>/3</span>
         </span>
       </div>
       <div class="hud-bloco">
