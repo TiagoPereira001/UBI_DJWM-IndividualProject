@@ -3,6 +3,9 @@ import { addBoxCollider, addKinematicBody, definirAtivo } from "../Scripts/Physi
 import { criarPlataforma } from "./plataforma.js";
 import { criarElemento, criarZona } from "./zona.js";
 
+// Nota sobre a autoria: a maior parte da construção das plataformas (estas funções e
+// as medidas das salas) foi feita com ajuda de IA. Depois foi revista e testada à mão.
+
 const ALTURA = 0.4;
 const GROSSO_LAJE = 0.55;
 const IMAGEM_LASER = "assets/Sprites/Tiles/laserYellowVertical.png";
@@ -20,7 +23,7 @@ export const MEIO = 0.1; // meia largura da parede do meio
 export const ABERTURA = 1.5; // largura do buraco por onde se desce
 
 /**
- * Laje do templo entre duas abcissas. A superfície é onde se pisa.
+ * Laje entre duas posições x. A superfície é a parte de cima, onde se pisa.
  *
  * @param {RAPIER.World} fisica mundo da física
  * @param {THREE.Group} chao grupo Ground
@@ -57,7 +60,7 @@ export function andar(fisica, chao, nome, lado, superficie, abertura, fora = PAR
 
 /**
  * Laje grossa. A superfície é onde se pisa e a pedra desce a partir daí,
- * para o nível parecer um templo e não uma linha de chão.
+ * para o chão ter espessura e não parecer só uma linha.
  *
  * @param {RAPIER.World} fisica mundo da física
  * @param {THREE.Group} chao grupo Ground

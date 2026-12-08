@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { carregarTextura } from "../Materials/sprite.js";
 
-// Escurece o azulejo de fundo face às plataformas sólidas para melhorar a leitura em jogo.
+// O fundo fica mais escuro do que as plataformas, para se perceber bem onde se pisa.
 const FATOR_CONTRASTE_FUNDO = 0.66;
 
 /**

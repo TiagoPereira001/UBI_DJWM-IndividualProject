@@ -11,7 +11,7 @@ export class ScoreManager {
     this.element = elemento;
   }
 
-  // Cada tentativa do nível recomeça do zero, também depois de «Repetir a cadeira».
+  // Cada vez que a sala começa, a contagem volta a zero (também com «Repetir a cadeira»).
   start() {
     ScoreManager.#scoreText = this.element;
     ScoreManager.reset();

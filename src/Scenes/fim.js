@@ -26,7 +26,7 @@ document.querySelector("#btnMapa")?.addEventListener("click", () => {
   SceneManager.loadScene("mapa");
 });
 
-// «Repetir a cadeira» recomeça o nível em que se morreu, não o jogo todo.
+// «Repetir a cadeira» volta à sala onde se morreu, não ao início do jogo.
 document.querySelector("#btnRepetir")?.addEventListener("click", () => {
   SceneManager.loadScene(localStorage.getItem("nivelAtual") ?? "level1");
 });

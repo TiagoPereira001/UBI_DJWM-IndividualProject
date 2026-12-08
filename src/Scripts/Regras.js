@@ -6,7 +6,7 @@ import { tocar } from "./Sons.js";
 const ESPERA_DERROTA_MS = 500;
 
 /**
- * Regras comuns aos dois níveis: quem morre em quê, e quando o nível acaba.
+ * Regras comuns a todas as salas: quem morre em quê, e quando a sala acaba.
  * Cada nível estende esta classe e só escreve o seu puzzle em atualizarPuzzle.
  *
  * Os sensores leem-se com intersectionPairsWith (ficha 2), porque o evento
@@ -127,7 +127,7 @@ export class Regras {
     tocar("portas");
   }
 
-  // A personagem desaparece e a marca do HUD apaga-se, como pede o MAPAS.md.
+  // Quem morre desaparece e a marca dele no HUD fica apagada.
   #apagar(personagem, seletorMarca) {
     personagem.visible = false;
     personagem.userData.rigidBody.setEnabled(false);

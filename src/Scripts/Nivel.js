@@ -5,8 +5,8 @@ import { Pausa } from "./Pausa.js";
 import { handleCollisions, syncPhysics } from "./Physics.js";
 import { PhysicsDebug } from "./PhysicsDebug.js";
 
-// O que os dois níveis têm em comum: renderer, câmara, cena, física e ciclo de jogo.
-// Nas fichas isto está dentro do level1.js. Com dois níveis, fica aqui para não se repetir.
+// O que todas as salas têm em comum: renderer, câmara, cena, física e ciclo de jogo.
+// Nas fichas isto está no level1.js. Como há seis salas, ficou aqui para não repetir código.
 
 const PASSO_FIXO = 1 / 50; // 50 vezes por segundo, como na ficha 2
 

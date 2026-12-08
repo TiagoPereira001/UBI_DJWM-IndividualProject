@@ -1,6 +1,6 @@
-/* Fontes locais (SIL OFL 1.1) e caminho relativo do azulejo de fundo.
-   Carregado via <link href="assets/Fonts/fonts.css"> em cada cena HTML para que
-   os URLs relativos funcionem tanto em vite dev como em builds com base: "./". */
+/* Fontes locais (licença SIL OFL 1.1) e o caminho do azulejo de fundo.
+   Cada página HTML carrega este ficheiro com um caminho relativo, para funcionar
+   tanto no npm run dev como na build (base: "./"). */
 
 @font-face {
   font-family: "Space Grotesk";

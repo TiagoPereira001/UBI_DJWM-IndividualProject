@@ -1,5 +1,5 @@
 /**
- * Banco alargado de perguntas de Java e Matemática.
+ * Perguntas de Java e de Matemática para a prova do menu e para as placas.
  * Em cada prova ou placa sorteia-se uma pergunta e embaralham-se as opções.
  * Evita repetir as últimas perguntas do mesmo tema na mesma sessão.
  */
@@ -9,7 +9,7 @@ const JAVA = [
   { texto: "Em Java, o que cria um objeto novo?", opcoes: ["null", "new", "return", "class"], certa: 1 },
   { texto: "Qual destas linhas cria um objeto?", opcoes: ["Conta c;", "c = new Conta();", "c = null;", "void Conta()"], certa: 1 },
   { texto: "O que é uma referência null?", opcoes: ["o número zero", "não aponta para objeto nenhum", "uma lista vazia", "um erro de sintaxe"], certa: 1 },
-  { texto: "Chamar um método numa referência null provoca…", opcoes: ["NullPointerException", "um aviso e o programa segue", "devolve zero", "compila na mesma"], certa: 0 },
+  { texto: "Chamar um método de instância numa referência null provoca…", opcoes: ["NullPointerException", "um aviso e o programa segue", "devolve zero", "um erro de compilação"], certa: 0 },
   { texto: "Em POO, encapsulamento serve para…", opcoes: ["esconder detalhes internos", "tornar tudo public", "apagar classes", "substituir o main"], certa: 0 },
   { texto: "Uma subclasse herda de outra com a palavra…", opcoes: ["implements", "extends", "import", "package"], certa: 1 },
   { texto: "Um método sem valor de retorno declara-se com…", opcoes: ["null", "void", "empty", "none"], certa: 1 },
@@ -61,7 +61,7 @@ const MATEMATICA = [
   { texto: "Quanto é o perímetro de um quadrado de lado 5?", opcoes: ["10", "20", "25", "15"], certa: 1 },
   { texto: "Quanto é a área de um retângulo 4×6?", opcoes: ["20", "24", "10", "48"], certa: 1 },
   { texto: "Quanto é 2⁵?", opcoes: ["10", "16", "32", "64"], certa: 2 },
-  { texto: "Quanto é 3/4 − 1/4?", opcoes: ["1/2", "2/8", "1/4", "2/4"], certa: 0 },
+  { texto: "Quanto é 3/4 − 1/4?", opcoes: ["1/2", "2/8", "1/4", "1"], certa: 0 },
   { texto: "Se x + 5 = 12, quanto é x?", opcoes: ["5", "7", "17", "6"], certa: 1 },
   { texto: "Se 2x = 18, quanto é x?", opcoes: ["8", "9", "16", "36"], certa: 1 },
   { texto: "Quanto é a média de 4, 6 e 8?", opcoes: ["5", "6", "7", "18"], certa: 1 },
@@ -71,12 +71,12 @@ const MATEMATICA = [
   { texto: "Quanto é 1000 ÷ 25?", opcoes: ["25", "40", "50", "4"], certa: 1 },
 ];
 
-/** Índices recentemente usados por tema (evita eco imediato). */
+// Últimas perguntas que saíram de cada tema, para não repetirem logo a seguir.
 const recentes = { java: [], matematica: [] };
 const MAX_RECENTES = 10;
 
 /**
- * Embaralha uma cópia do array (Fisher–Yates).
+ * Baralha uma cópia da lista (algoritmo de Fisher-Yates).
  * @param {Array} lista lista a baralhar
  * @returns {Array} cópia baralhada
  */

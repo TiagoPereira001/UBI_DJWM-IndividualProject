@@ -3,6 +3,9 @@
 // Dois andares de cada corredor são alçapões: cai-se em cima da tampa e é preciso ir
 // à alavanca da outra ponta para a abrir. As alavancas do meio abrem o corredor do outro,
 // por isso os dois avançam à vez. A porta só abre com as três fichas `classes`.
+//
+// A disposição das plataformas desta sala foi feita na maior parte com ajuda de IA
+// e depois afinada e testada à mão (ver construcao.js).
 import { ANDARES, SALA, andar, faixa, laje, muro, tampa } from "../Prefabs/construcao.js";
 import { criarFicha } from "../Prefabs/ficha.js";
 import { Desafio } from "../Scripts/Desafio.js";

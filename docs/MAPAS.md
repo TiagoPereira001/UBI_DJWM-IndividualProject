@@ -216,7 +216,7 @@ Peças usadas:
 | Alçapão | A abertura está tapada. A alavanca fica na ponta de lá: ir, puxar, voltar e cair |
 | Alavanca | Abre um muro ou uma tampa. Às vezes está no corredor do outro, e os dois avançam à vez |
 | `timeout` | Alavanca que abre o muro só durante 6 segundos. Para a puxar outra vez, é preciso sair dela |
-| Caixa | Empurra-se. Em cima de um botão, segura-o. Um batente baixo impede-a de passar do botão. As personagens saltam o batente; a caixa não |
+| Caixa | Empurra-se. Em cima de um botão, segura-o. Um batente baixo impede-a de passar do botão. No Exame 2 e no Recurso 2 há outro junto ao poço, para a caixa não cair no elevador. As personagens saltam o batente; a caixa não |
 | `e = new Elevador()` | Plataforma no poço da direita. Anda entre a sala de baixo, o andar 1 e o topo, com uma espera em cada paragem, enquanto alguém ou uma caixa segura um botão `e`. Largado, volta a `null`. O fundo do poço não tem chão |
 
 Os tempos abaixo são os de um bot que conhece o caminho e move uma personagem de cada vez, medidos com `?tempo`. Não contam o tempo das perguntas nem da pausa.

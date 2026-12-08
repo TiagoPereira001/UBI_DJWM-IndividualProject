@@ -113,7 +113,7 @@ O projeto segue a estrutura das fichas da cadeira: cada cena é uma página HTML
 | `Alavanca.js` | Sensor que abre um muro ou uma tampa. Com duração, é um `timeout` e volta a fechar |
 | `Sons.js` | Efeitos sonoros do jogo |
 | `Animation/AnimadorPersonagem.js` | Troca a imagem da personagem conforme o estado: idle, run ou jump |
-| `SceneManager.js`, `MainMenu.js` | Mudança de página e menu principal |
+| `SceneManager.js` | Mudança de página |
 | `PhysicsDebug.js` | Desenho das caixas de colisão, só em modo de depuração |
 
 ### Ciclo de jogo
@@ -145,6 +145,10 @@ a cada frame
 - **Corredores em ziguezague.** Cada andar vai de parede a parede, com a abertura alternada. No templo antigo, de lajes alternadas, descia-se de laje em laje junto à mesma linha, e cada nível acabava em 6 segundos.
 - **Câmara parada.** Os dois jogam no mesmo ecrã, por isso a câmara mostra o nível inteiro em vez de seguir uma personagem.
 - **Colisão independente da imagem.** A caixa de colisão das personagens tem medidas próprias, mais pequenas do que o sprite, para as zonas transparentes da imagem não contarem como corpo.
+
+## Uso de IA
+
+A maior parte da construção das plataformas foi feita com ajuda de IA: as funções de `src/Prefabs/construcao.js` e a disposição das lajes, muros e alçapões de cada sala (`src/Scenes/level*.js`). Depois foi revista, afinada e testada à mão. Os ficheiros em causa têm uma nota no início a dizer isto. Nenhum asset (imagem, som, ícone ou letra) foi gerado por IA.
 
 ## Assets
 

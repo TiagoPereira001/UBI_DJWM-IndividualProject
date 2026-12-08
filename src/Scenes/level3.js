@@ -3,6 +3,9 @@
 // Matemática segura r. O degrau s dela só existe enquanto o Java segura s.
 // O caminho dela até ao botão r abre com um `timeout`: a alavanca do Java abre o muro
 // durante 6 segundos, e ela tem de estar à espera para passar.
+//
+// A disposição das plataformas desta sala foi feita na maior parte com ajuda de IA
+// e depois afinada e testada à mão (ver construcao.js).
 import { criarBotao } from "../Prefabs/botao.js";
 import { ANDARES, SALA, andar, buraco, faixa, laje, muro, ponteInicial, tampa } from "../Prefabs/construcao.js";
 import { criarZona } from "../Prefabs/zona.js";

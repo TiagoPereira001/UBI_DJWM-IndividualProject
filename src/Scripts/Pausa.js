@@ -7,7 +7,7 @@ import { SceneManager } from "./SceneManager.js";
 export class Pausa {
   ativa = false;
 
-  /** @param {HTMLElement} elemento contentor do menu, em level1.html, level2.html e level3.html */
+  /** @param {HTMLElement} elemento div do menu de pausa, que existe em todas as páginas das salas */
   constructor(elemento) {
     this.element = elemento;
   }

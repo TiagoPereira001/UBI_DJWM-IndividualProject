@@ -4,6 +4,9 @@
 // Na sala de baixo, o portão do Java só abre com `submeterTPC()` premido. A Matemática
 // empurra a caixa para cima do botão: a caixa fica lá a segurá-lo, como uma variável
 // guarda uma referência, e ela fica livre para ir para a porta dela.
+//
+// A disposição das plataformas desta sala foi feita na maior parte com ajuda de IA
+// e depois afinada e testada à mão (ver construcao.js).
 import { criarBotao } from "../Prefabs/botao.js";
 import { criarCaixa } from "../Prefabs/caixa.js";
 import { ANDARES, SALA, andar, batente, faixa, laje, muro, tampa } from "../Prefabs/construcao.js";

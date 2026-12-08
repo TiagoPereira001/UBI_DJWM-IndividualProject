@@ -4,6 +4,9 @@
 // Lá em cima, a alavanca do Java abre o caminho dela até à caixa. Ela empurra a caixa
 // para o segundo botão `e`: com essa referência guardada, o elevador continua vivo
 // e ela sobe também. As portas nascem quando os dois estão em cima do botão do topo.
+//
+// A disposição das plataformas desta sala foi feita na maior parte com ajuda de IA
+// e depois afinada e testada à mão (ver construcao.js).
 import { criarBotao } from "../Prefabs/botao.js";
 import { criarCaixa } from "../Prefabs/caixa.js";
 import {
@@ -64,6 +67,8 @@ mundo.add(botaoE1, botaoE2);
 const muroCaixa = await muro(fisica, mundo, "MuroCaixa", 4.7, A1);
 const caixa = await criarCaixa(fisica, mundo, "Caixa", 3.4, A1);
 await batente(fisica, chao, "Batente", 0.55, A1);
+// O segundo batente, junto ao poço, impede que a caixa caia no elevador e se perca.
+await batente(fisica, chao, "BatentePoco", 8.5, A1);
 
 // Andares 2 e 3 das Teóricas: só pedra, por cima da sala.
 await andar(fisica, chao, "TeoA2", 1, A2, null, FIM_TEORICAS);

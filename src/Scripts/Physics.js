@@ -138,8 +138,8 @@ export function addCircleCollider(fisica, objeto, isTrigger = false) {
 
 /**
  * Faz com que este collider não colida com o de outra personagem.
- * Os dois partilham a zona final do Exame e nenhum consegue saltar por cima do outro:
- * se colidissem, podiam ficar trancados do lado errado.
+ * Há sítios estreitos onde os dois passam ao mesmo tempo e nenhum consegue saltar por
+ * cima do outro: se colidissem, podiam ficar trancados do lado errado.
  *
  * @param {RAPIER.Collider} collider collider da personagem
  */

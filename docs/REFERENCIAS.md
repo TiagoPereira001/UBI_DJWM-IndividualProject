@@ -57,7 +57,7 @@ Autor: Delapouite, no [game-icons.net](https://game-icons.net). Licença: [CC BY
 
 | Ficheiro em `public/assets/Sprites/Icons` | Onde é usado | Fonte |
 | --- | --- | --- |
-| `java.png` | Por cima do Java, na porta dele e no HUD. É uma chávena, não o logo da Oracle | <https://game-icons.net/1x1/delapouite/coffee-cup.html> |
+| `java.png` | Por cima do Java, na porta dele, no HUD e como ícone do separador do browser. É uma chávena, não o logo da Oracle | <https://game-icons.net/1x1/delapouite/coffee-cup.html> |
 | `matematica.png` | Por cima da Matemática, na porta dela e no HUD | <https://game-icons.net/1x1/delapouite/calculator.html> |
 
 ### Sons

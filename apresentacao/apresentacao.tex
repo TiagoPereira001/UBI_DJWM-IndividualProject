@@ -3,7 +3,14 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 % 15 slides: o jogo, a arquitetura e as partes do código mais importantes, cada uma com o porquê.
 
-\usepackage{fontspec}
+% Compila em pdfLaTeX (o padrão do Overleaf) e em XeLaTeX/LuaLaTeX.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+\fi
 \usepackage[sfdefault]{FiraSans}
 \usepackage{FiraMono}
 \usepackage[portuguese,shorthands=off]{babel}
@@ -66,7 +73,7 @@
 
 \setbeamertemplate{footline}{%
   \hbox to \paperwidth{%
-    \hspace*{1.1em}{\scriptsize\color{suave}tens que programar \,·\, DJWM \,·\, UBI}%
+    \hspace*{1.1em}{\scriptsize\color{suave}Tens que programar \,·\, DJWM \,·\, UBI}%
     \hfill
     {\scriptsize\color{destaque}\insertframenumber/\inserttotalframenumber}\hspace*{1.1em}}%
   \vspace*{0.6em}}
@@ -98,7 +105,10 @@
   columns=fullflexible,
   keepspaces=true,
   tabsize=2,
-  upquote=true
+  upquote=true,
+  % acentos dentro do código, para o pdfLaTeX
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1
+           {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ô}{{\^o}}1 {ú}{{\'u}}1 {ç}{{\c{c}}}1
 }
 \newcommand{\cod}[1]{\leavevmode{\ttfamily\color{destaque}#1}}
 \newcommand{\jv}[1]{\leavevmode{\color{javaclaro}\bfseries#1}}
@@ -119,7 +129,7 @@
 \renewcommand{\arraystretch}{1.25}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
-\title{tens que programar}
+\title{Tens que programar}
 \subtitle{Jogo 2D de plataformas a dois, em Three.js e Rapier}
 \author{Tiago Pereira \,·\, n.º 55019}
 \institute{Desenvolvimento de Jogos Web e Móveis \,·\, 3.º ano, Informática Web, Móvel e na Nuvem\\Universidade da Beira Interior \,·\, Docente: Nuno Carapito}
@@ -189,8 +199,6 @@ src/
                update, fixedUpdate)
 vite.config.js lista das 15 paginas
 \end{lstlisting}
-    \footnotesize
-    Three.js 0.187 (desenho) \,·\, Rapier 2D 0.21 (física) \,·\, lil-gui (Inspector) \,·\, Vite 8 (build)
     \column{0.55\textwidth}
     \small
     \begin{itemize}
@@ -236,9 +244,6 @@ iniciarCiclo(nivel, [...scripts, regras, elevador, desafio, ...alavancas], scrip
       \item O que é igual nas 6 salas está em \ficheiro{sala.js} e \ficheiro{construcao.js}: cada \ficheiro{levelN.js} só tem as coordenadas da sua sala.
       \item \cod{iniciarCiclo} recebe a lista de scripts e chama-os a todos em cada frame.
     \end{itemize}
-    \begin{porque}
-      Com 6 salas, repetir o arranque em cada ficheiro dava centenas de linhas iguais.
-    \end{porque}
   \end{columns}
 \end{frame}
 
@@ -278,9 +283,6 @@ renderer.setAnimationLoop((agora) => {
       \item O acumulador guarda o tempo que sobra para o frame seguinte.
       \item \cod{script.update?.()}: só chama se o script tiver o método.
     \end{itemize}
-    \begin{porque}
-      Com passo fixo, a física é igual a 60\,Hz ou a 144\,Hz. O \cod{dt} fica limitado a 0,1\,s para uma aba em segundo plano não fazer as personagens saltar através do chão.
-    \end{porque}
   \end{columns}
 \end{frame}
 
@@ -359,7 +361,7 @@ fixedUpdate() {          // movimento no passo fixo
       \item Duas instâncias da mesma classe \cod{Player}: \cod{getAxis("Java")} lê A/D, \cod{getAxis("Matematica")} lê as setas.
     \end{itemize}
     \begin{porque}
-      \textbf{Sem salto duplo} (a ficha 5 tem): o salto chega a \textasciitilde4 unidades e o buraco \cod{null} tem 4,6. Com dois saltos passava-se sem a ajuda do outro.
+      \textbf{Sem salto duplo}: o salto chega a \textasciitilde 4 unidades e o buraco \cod{null} tem 4,6. Com dois saltos passava-se sem a ajuda do outro.
     \end{porque}
   \end{columns}
 \end{frame}
@@ -392,16 +394,6 @@ export function estaApoiado(fisica, objeto, tag) {
 \end{lstlisting}
     \column{0.35\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.8]
-      \fill[cartaoB] (0,0) rectangle (5,0.4);
-      \fill[cartaoB] (5,0) rectangle (5.4,3);
-      \fill[java] (0.8,0.4) rectangle (1.4,1.3);
-      \draw[-{Stealth},thick,matclaro] (1.1,1.35) -- (1.1,2.1);
-      \node[font=\scriptsize,matclaro,align=center] at (1.1,2.5) {chão\\$n_y = 1$ \checkmark};
-      \fill[java] (4.4,1.6) rectangle (5,2.5);
-      \draw[-{Stealth},thick,javaclaro] (4.35,2.05) -- (3.6,2.05);
-      \node[font=\scriptsize,javaclaro,align=center] at (3.4,1.2) {parede\\$n_y = 0$ \texttimes};
-    \end{tikzpicture}
     \vspace{0.4em}
     \begin{porque}
       A ficha 5 marca o chão no \cod{onCollisionEnter}. Assim, encostado a uma parede contava como chão, e quem saía da plataforma a andar ainda saltava no ar. Aqui pergunta-se a cada frame e só vale um contacto que empurra \textbf{para cima}.
@@ -594,7 +586,6 @@ return this.#horizontal !== 0 ? "run" : "idle";
     \end{tabular}
     \raggedright\small
     \begin{itemize}
-      \item As fichas não ensinam animação: troca-se a textura do plano entre as 4 imagens do pacote; \cod{scale.x = -1} vira a personagem.
       \item \textbf{HUD} em HTML por cima do canvas (ficha 4): nível e sala, fichas \cod{0/3}, quem está vivo.
       \item \cod{ScoreManager} \cod{static}: um só contador que qualquer script usa sem referência (ficha 4).
     \end{itemize}
@@ -679,7 +670,7 @@ return this.#horizontal !== 0 ? "run" : "idle";
     \end{tabularx}
     \vspace{0.8em}
     \centering
-    {\large\bfseries Programaste bem}\\[0.2em]
+    {\large\bfseries E tu? Vais programar?}\\[0.2em]
     {\small\color{suave}Obrigado. \,·\, \texttt{\color{destaque}https://jogo.tiago.md}}
   \end{columns}
 \end{frame}

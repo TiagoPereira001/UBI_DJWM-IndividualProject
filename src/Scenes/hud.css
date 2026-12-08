@@ -136,7 +136,7 @@ canvas {
   color: var(--cor-texto, #f3efe6);
 }
 
-/* Menu de pausa e perguntas: overlays centrados com cartão modal e blur. */
+/* Menu de pausa e perguntas: um cartão ao centro, com o jogo desfocado por trás. */
 #pausa,
 #desafio {
   position: fixed;

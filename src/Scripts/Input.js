@@ -4,8 +4,9 @@ const teclas = new Set();
 
 window.addEventListener("keydown", (evento) => {
   teclas.add(evento.code);
-  // As setas e o espaço não devem fazer a página andar.
-  if (evento.code.startsWith("Arrow") || evento.code === "Space") {
+  // As setas não devem fazer a página andar. O espaço fica livre: o jogo não o usa
+  // e os botões da pausa e das perguntas carregam-se com ele.
+  if (evento.code.startsWith("Arrow")) {
     evento.preventDefault();
   }
 });

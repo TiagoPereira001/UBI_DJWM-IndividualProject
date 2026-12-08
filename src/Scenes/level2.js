@@ -3,6 +3,9 @@
 // O andar 3 dela tem o buraco q, que só tem ponte enquanto o Java segura q.
 // A alavanca do andar 1 do Java abre o caminho dela até ao botão p.
 // As portas nascem quando os dois chegam à sala de baixo.
+//
+// A disposição das plataformas desta sala foi feita na maior parte com ajuda de IA
+// e depois afinada e testada à mão (ver construcao.js).
 import { criarBotao } from "../Prefabs/botao.js";
 import { ANDARES, SALA, andar, buraco, faixa, laje, muro, ponteInicial, tampa } from "../Prefabs/construcao.js";
 import { criarZona } from "../Prefabs/zona.js";

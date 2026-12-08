@@ -20,7 +20,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* O mesmo azulejo dos níveis, escurecido e com atmosfera própria por estado da cena. */
+/* O mesmo azulejo dos níveis, escurecido, com uma cor diferente em cada tipo de página. */
 .fundo-menu {
   background-image: radial-gradient(circle at 50% 35%, rgb(24 20 16 / 52%), rgb(10 11 15 / 86%)),
     var(--tile-fundo);
@@ -46,7 +46,7 @@ body {
     var(--tile-fundo);
 }
 
-/* Contentor fixo com scroll seguro: não corta Como jogar nem Créditos em ecrãs baixos. */
+/* Em ecrãs baixos o cartão faz scroll, para não cortar o Como jogar nem os Créditos. */
 #gui {
   position: fixed;
   inset: 0;
@@ -312,7 +312,7 @@ body {
   color: var(--cor-mat-claro, #67d9ca);
 }
 
-/* Botões: hierarquia entre ação primária e secundária + foco consistente no teclado. */
+/* Botões: o principal (amarelo) destaca-se dos outros, e todos mostram o foco quando se usa o teclado. */
 #gui button {
   width: 16.5rem;
   min-height: 2.9rem;
@@ -363,7 +363,7 @@ body {
 }
 
 /* Três salas ligadas, para escolher o nível. Formas de código, sem arte de outro jogo.
-   A margem nos botões acomoda a diagonal do quadrado rodado a 45° sem sobrepor .ramo. */
+   Os botões têm margem porque o quadrado rodado 45° fica mais largo e tocava na linha (.ramo). */
 #mapa {
   display: flex;
   align-items: center;

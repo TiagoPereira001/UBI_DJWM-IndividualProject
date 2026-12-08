@@ -4,6 +4,9 @@
 // Java durante 6 segundos. Na sala de baixo, o Java empurra a segunda caixa para o botão
 // `t`, que segura o portão do caminho até ao poço. Os dois sobem e, em cima do botão do
 // topo, nasce o recurso e abrem as portas.
+//
+// A disposição das plataformas desta sala foi feita na maior parte com ajuda de IA
+// e depois afinada e testada à mão (ver construcao.js).
 import { criarBotao } from "../Prefabs/botao.js";
 import { criarCaixa } from "../Prefabs/caixa.js";
 import {
@@ -64,6 +67,8 @@ const botaoE = await criarBotao(fisica, "BotaoE", 1.4, A1, 1, "botao-e");
 mundo.add(botaoE);
 const caixaE = await criarCaixa(fisica, mundo, "CaixaE", 3.4, A1);
 await batente(fisica, chao, "BatenteE", 0.55, A1);
+// O segundo batente, junto ao poço, impede que a caixa caia no elevador e se perca.
+await batente(fisica, chao, "BatentePoco", 8.5, A1);
 
 await andar(fisica, chao, "TeoA2", 1, A2, null, FIM_TEORICAS);
 await andar(fisica, chao, "TeoA3", 1, A3, null, FIM_TEORICAS);

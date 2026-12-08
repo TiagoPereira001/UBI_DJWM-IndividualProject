@@ -51,7 +51,8 @@ Comparação feita em 2026-11-05, sobre a fase 2. Atualizada em 2026-11-30, com 
 | Ler o input no `update` e mover no `fixedUpdate` | Igual | `Scripts/Player.js` | |
 | `Input.getAxis` | Adaptado | `Scripts/Input.js` | Um eixo por personagem, em vez de `Horizontal` |
 | Painel Inspector | Igual | `Scripts/Nivel.js` | Só com `?debug` |
-| `MainMenu`, `SceneManager` e `menu.css` | Igual | `Scripts`, `Scenes` | |
+| `MainMenu` | Adaptado | `Scenes/menu.js` | O menu tem a prova de acesso antes do mapa, por isso os botões ficam ligados em `menu.js` e não numa classe `MainMenu` à parte |
+| `SceneManager` e `menu.css` | Igual | `Scripts`, `Scenes` | |
 | `newGame` coloca o score a 0 | Adaptado | `Scripts/ScoreManager.js` | Passa a ser no início de cada nível, para valer também em «Repetir a cadeira» |
 | `vite.config.js` com a lista de cenas | Igual | `vite.config.js` | As 15 páginas estão na lista, com as três salas 2 |
 | Desafio: página de créditos | Igual | `creditos.html` | Inclui também a fonte e a licença dos assets |
