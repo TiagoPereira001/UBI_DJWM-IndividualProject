@@ -45,7 +45,10 @@
 :root {
   --fonte-ui: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fonte-codigo: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --tile-fundo: url("../Sprites/Tiles/metalCenter.png");
+  /* O browser resolve este url() a partir de onde a variável é usada (a página em
+     scenes/ ou o CSS do menu em assets/), não a partir deste ficheiro. Com ../assets/
+     o caminho dá certo nos dois casos. */
+  --tile-fundo: url("../assets/Sprites/Tiles/metalCenter.png");
   --cor-texto: #f3efe6;
   --cor-texto-suave: #cfc9bc;
   --cor-destaque: #f0d98a;
