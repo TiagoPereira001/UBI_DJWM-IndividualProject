@@ -54,6 +54,7 @@ Comparação feita em 2026-11-05, sobre a fase 2. Atualizada em 2026-11-30, com 
 | `MainMenu` | Adaptado | `Scenes/menu.js` | O menu tem a prova de acesso antes do mapa, por isso os botões ficam ligados em `menu.js` e não numa classe `MainMenu` à parte |
 | `SceneManager` e `menu.css` | Igual | `Scripts`, `Scenes` | |
 | `newGame` coloca o score a 0 | Adaptado | `Scripts/ScoreManager.js` | Passa a ser no início de cada nível, para valer também em «Repetir a cadeira» |
+| Botão e função de sair | Não usado | | O menu tem Jogar, Como jogar e Créditos |
 | `vite.config.js` com a lista de cenas | Igual | `vite.config.js` | As 15 páginas estão na lista, com as três salas 2 |
 | Desafio: página de créditos | Igual | `creditos.html` | Inclui também a fonte e a licença dos assets |
 | Desafio: imagens no menu | Adaptado | `Scenes/menu.css`, `Scenes/menu.js` | O fundo é o azulejo do jogo. Jogar abre uma prova antes da sala |
@@ -116,6 +117,7 @@ A comparação encontrou estes problemas no código anterior à fase 2.
 | Qualquer contacto com uma plataforma contava como chão | Dava para voltar a saltar encostado a uma parede | `estaApoiado` só aceita contactos que empurram para cima |
 | A personagem colava às paredes | Empurrar uma parede no ar quase anulava a queda | Atrito 0, com a regra do mínimo |
 | O score era gravado, mas nada o contava nem mostrava | Código sem efeito | O `ScoreManager` da ficha 4 conta as fichas e mostra-as no HUD |
+| A vitória mostrava «Repetir a cadeira» | Esse botão é o da derrota | A vitória passa a ter «Voltar ao menu» |
 | A derrota voltava sempre ao nível 1 | Com dois níveis, morrer no Exame recomeçava o jogo todo | O nível atual fica guardado no `localStorage` |
 
 ## Erro corrigido em 2026-11-30
