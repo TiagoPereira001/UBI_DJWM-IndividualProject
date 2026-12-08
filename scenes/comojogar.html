@@ -14,36 +14,33 @@
         <h2>Como jogar</h2>
         <dl class="lista">
           <dt class="java"><img class="icone" src="../assets/Sprites/Icons/java.png" alt=""> Java (Laboratório, à esquerda)</dt>
-          <dd>A e D para andar, W para saltar. A chávena vermelha vai por cima dele.</dd>
+          <dd>A e D para andar, W para saltar. A chávena vermelha por cima dele mostra quem é.</dd>
           <dt class="matematica"><img class="icone" src="../assets/Sprites/Icons/matematica.png" alt=""> Matemática (Teóricas, à direita)</dt>
-          <dd>Setas para andar, seta para cima para saltar. A calculadora verde vai por cima dela.</dd>
+          <dd>Setas ← e → para andar, ↑ para saltar. A calculadora verde por cima dela mostra quem é.</dd>
           <dt>Objetivo</dt>
-          <dd>Os dois têm de chegar à porta com o seu ícone.</dd>
-          <dt>Placas</dt>
-          <dd>A placa vermelha é uma pergunta de Java. A verde é uma conta. A certa abre o muro. A primeira errada avisa. A segunda manda repetir a sala.</dd>
+          <dd>Cada um tem de chegar à sua porta: o Java à da chávena, a Matemática à da calculadora. Joguem os dois ao mesmo tempo no mesmo teclado.</dd>
           <dt>Perigos</dt>
-          <dd>A água mata o Java e está no caminho dele. O fogo mata a Matemática e está no caminho dela. Cada um pisa o elemento do outro sem problema.</dd>
+          <dd>A água mata o Java e o fogo mata a Matemática. Cada um pode pisar o perigo do outro sem problema. Os buracos vermelhos e o poço vazio do elevador matam os dois.</dd>
+          <dt>Placas</dt>
+          <dd>Ao tocar numa placa aparece uma pergunta: a vermelha é de Java, a verde é uma conta. Se acertares, o muro à frente abre. À primeira resposta errada tens um aviso; à segunda, repetes a sala.</dd>
+          <dt>Alavancas</dt>
+          <dd>Pisa uma alavanca para abrir um muro ou um alçapão, às vezes no caminho do outro. A vermelha só o Java a pode usar. Algumas só ficam abertas 6 segundos: para as usar outra vez, sai de cima e volta a pisá-las.</dd>
           <dt>Botões</dt>
-          <dd>Um fica em cima do botão para o outro passar. Quem larga cedo deixa o outro preso ou faz o outro cair.</dd>
-          <dt>Salas</dt>
-          <dd>Cada nível tem duas salas. Se morrerem, «Repetir a cadeira» recomeça a sala onde estavam.</dd>
-          <dt>Alavancas e alçapões</dt>
-          <dd>Uma alavanca abre um muro ou a tampa de um alçapão, às vezes no corredor do outro. A alavanca vermelha só o Java a pode puxar. A alavanca <code>timeout</code> só o abre durante 6 segundos. Para a usar outra vez, é preciso sair de cima dela e voltar a pisá-la.</dd>
-          <dt>Caixa</dt>
-          <dd>Empurra-se. Em cima de um botão, segura-o sozinha, como uma variável guarda uma referência.</dd>
+          <dd>Enquanto um está em cima de um botão, abre-se o caminho do outro. Se sair cedo demais, o outro fica preso ou cai.</dd>
+          <dt>Caixas</dt>
+          <dd>Empurra-as. Uma caixa em cima de um botão fica a carregá-lo sozinha, e tu ficas livre.</dd>
           <dt>Elevador</dt>
-          <dd><code>e = new Elevador()</code> só existe enquanto alguém, ou uma caixa, segura o botão <code>e</code>. Se o largarem, volta a <code>null</code>: quem estiver em cima cai, e o poço vazio mata.</dd>
+          <dd>Só aparece enquanto alguém, ou uma caixa, está em cima do botão dele. Se o botão for largado, o elevador desaparece e quem lá estiver cai.</dd>
           <dt>Aulas</dt>
-          <dd>Na sala 1, apanhem as três fichas <code>classes</code>: só depois as portas abrem. Na sala 2, o portão do Java só abre com <code>submeterTPC()</code> premido.</dd>
+          <dd>Na sala 1, apanhem as três fichas antes de ir às portas. Na sala 2, ponham a caixa no botão para o portão do Java abrir.</dd>
           <dt>Exame</dt>
-          <dd>
-            Um buraco <code>null</code> não tem chão e não se salta. Só tem ponte enquanto o outro segura o seu <code>new</code>.
-            As portas abrem quando os dois já estão do outro lado.
-          </dd>
+          <dd>Os buracos vermelhos não se conseguem saltar. A ponte por cima só aparece enquanto o outro está no botão. As portas abrem quando os dois já passaram.</dd>
           <dt>Recurso</dt>
-          <dd>Outra vez <code>null</code> e <code>new</code>, com <code>timeout</code>, duas caixas e o elevador. Só depois vem «Programaste bem».</dd>
+          <dd>Junta tudo: buracos, alavancas de 6 segundos, duas caixas e o elevador.</dd>
+          <dt>Salas</dt>
+          <dd>Cada nível tem duas salas. Se alguém morrer, «Repetir a cadeira» recomeça a sala onde estavam.</dd>
           <dt>Pausa</dt>
-          <dd>Esc para o jogo e abre o menu de pausa.</dd>
+          <dd>Esc pausa o jogo.</dd>
         </dl>
         <button id="btnMenu" class="btn-primario" type="button">Voltar ao menu</button>
       </div>
